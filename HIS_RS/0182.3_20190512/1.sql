@@ -1,0 +1,4 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+INSERT INTO HIS_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION) 
+VALUES ('MOS.HIS_TREATMENT.MUST_FINISH_ALL_EXAM_BEFORE_FINISH_TREATMENT', '1', '1: Bắt buộc kết thúc tất cả các yêu cầu khám trước khi kết thúc điều trị. Khác 1: không bắt buộc');

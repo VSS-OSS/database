@@ -1,0 +1,1 @@
+INSERT INTO SAR_PRINT_TYPE(PRINT_TYPE_CODE, PRINT_TYPE_NAME, FILE_PATTERN) VALUES ('Mps000381','Phiếu hủy giao dịch tạm ứng', 'Mps000381__PhieuHuyGiaoDichTamUng');

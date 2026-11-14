@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.IsAllowOpenMpsTemplate','','Cấu hình cho khóa chức năng mở tệp mẫu trong màn hình xem in. 1: Chỉ có tài khoản được gán với vai trò toàn quyền mới đc mở. Khác 1: cho phép người dùng mở như hiện tại.');

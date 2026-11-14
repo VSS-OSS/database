@@ -1,0 +1,100 @@
+create or replace PROCEDURE PRO_CHECK_CONFLIG_TIME_JSON (
+    P_FROM_TIME              IN NUMBER,
+    P_TO_TIME                IN NUMBER,
+    P_JSON_LIST              IN CLOB,
+    P_PATIENT_CONFLICT_CUR   OUT SYS_REFCURSOR,
+    P_DOCTOR_CONFLICT_CUR    OUT SYS_REFCURSOR
+)
+    IS
+BEGIN
+    OPEN P_PATIENT_CONFLICT_CUR FOR WITH REQ_RAW AS (
+        SELECT
+            *
+        FROM
+            JSON_TABLE ( P_JSON_LIST,'$[*]'
+                COLUMNS (
+                    TREATMENT_ID_STR VARCHAR2(50) PATH '$.TREATMENT_ID',
+                    SERE_SERV_ID_STR VARCHAR2(50) PATH '$.SERE_SERV_ID'
+                )
+            )
+    ),REQ AS (
+        SELECT
+            TO_NUMBER(TREATMENT_ID_STR) AS TREATMENT_ID,
+            TO_NUMBER(SERE_SERV_ID_STR) AS SERE_SERV_ID
+        FROM REQ_RAW
+        WHERE
+            REGEXP_LIKE(TREATMENT_ID_STR, '^\d+$')
+        AND REGEXP_LIKE(SERE_SERV_ID_STR, '^\d+$')
+    ),TIME_BASE AS (
+        SELECT
+            SS.ID AS SS_ID,
+            SS.TDL_TREATMENT_ID,
+            SS.SERVICE_ID,
+            SS.TDL_SERVICE_TYPE_ID
+        FROM
+            HIS_SERE_SERV_EXT EXT
+            JOIN HIS_SERE_SERV SS ON SS.ID = EXT.SERE_SERV_ID
+            JOIN HIS_SERVICE SV ON SV.ID = SS.SERVICE_ID
+        WHERE
+            (SS.IS_DELETE IS NULL OR SS.IS_DELETE = 0 )
+            AND (SS.IS_NO_EXECUTE IS NULL OR SS.IS_NO_EXECUTE = 0)
+            AND (SV.ALLOW_SIMULTANEITY IS NULL OR SV.ALLOW_SIMULTANEITY = 0)
+            AND SS.TDL_SERVICE_TYPE_ID IN (3,4,5,9,10,11,15)
+            AND EXT.VIR_BEGIN_TIME_MIN <= P_TO_TIME
+            AND EXT.VIR_END_TIME_MIN >= P_FROM_TIME
+    ) SELECT
+        B.SS_ID AS CONFLICT_SERE_SERV_ID
+      FROM
+        REQ R
+        JOIN TIME_BASE B ON B.TDL_TREATMENT_ID = R.TREATMENT_ID
+      WHERE
+          NOT EXISTS (SELECT 1 FROM REQ R2 WHERE R2.SERE_SERV_ID = B.SS_ID);
+-------------------------------------------------------------------------doctor
+    OPEN P_DOCTOR_CONFLICT_CUR FOR WITH REQ_RAW AS (
+        SELECT
+            *
+        FROM
+            JSON_TABLE ( P_JSON_LIST,'$[*]'
+                COLUMNS (
+                    SERE_SERV_ID_STR VARCHAR2(50) PATH '$.SERE_SERV_ID',
+                    LOGINNAME VARCHAR2 (50) PATH '$.LOGINNAME'
+                )
+            )
+    ),REQ AS (
+        SELECT
+            LOGINNAME,
+            TO_NUMBER(SERE_SERV_ID_STR) AS SERE_SERV_ID
+        FROM REQ_RAW
+        WHERE
+            LOGINNAME IS NOT NULL
+        AND REGEXP_LIKE(SERE_SERV_ID_STR, '^\d+$')
+    ),TIME_BASE AS (
+        SELECT
+            SS.ID AS SS_ID,
+            SS.EKIP_ID,
+            SS.SERVICE_REQ_ID
+        FROM
+            HIS_SERE_SERV_EXT EXT
+            JOIN HIS_SERE_SERV SS ON SS.ID = EXT.SERE_SERV_ID
+            JOIN HIS_SERVICE SV ON SV.ID = SS.SERVICE_ID
+        WHERE
+            (SS.IS_DELETE IS NULL OR SS.IS_DELETE = 0)
+            AND (SS.IS_NO_EXECUTE IS NULL OR SS.IS_NO_EXECUTE = 0)
+            AND (SV.ALLOW_SIMULTANEITY IS NULL OR SV.ALLOW_SIMULTANEITY = 0)
+            AND SS.TDL_SERVICE_TYPE_ID IN (3,4,5,9,10,11,15)
+            AND EXT.VIR_BEGIN_TIME_MIN <= P_TO_TIME
+            AND EXT.VIR_END_TIME_MIN >= P_FROM_TIME
+    ) SELECT
+        B.SS_ID AS CONFLICT_SERE_SERV_ID,
+        NVL(EU.LOGINNAME,REQ2.EXECUTE_LOGINNAME) AS LOGINNAME
+      FROM
+        REQ R
+        JOIN TIME_BASE B ON 1=1
+        LEFT JOIN HIS_EKIP_USER EU ON EU.EKIP_ID = B.EKIP_ID
+        LEFT JOIN HIS_SERVICE_REQ REQ2 ON REQ2.ID = B.SERVICE_REQ_ID
+      WHERE
+        (R.LOGINNAME IS NOT NULL AND (EU.LOGINNAME = R.LOGINNAME OR (B.EKIP_ID IS NULL AND REQ2.EXECUTE_LOGINNAME = R.LOGINNAME)))
+        AND NOT EXISTS (SELECT 1 FROM REQ R2 WHERE R2.SERE_SERV_ID = B.SS_ID)
+        ;
+
+END;

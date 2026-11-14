@@ -1,0 +1,57 @@
+-- =============================================================================
+-- 12.sql  -  SO THE BHYT 15 -> 17  |  PHAT HIEN  |  CHI DOC
+-- Nguon  : tach tu 00_DISCOVERY_ALL_SCHEMAS.sql, MUC 1
+-- Ngay   : 2026-07-28
+--
+-- MUC DICH: liet ke MOI cot so the BHYT tren MOI schema, kem do rong hien tai.
+--           Day la danh sach target THAT SU cua ca dot nang cap.
+--
+-- CHI DOC - khong sua gi. Chay duoc gio cao diem, khong can cua so bao tri.
+-- Chay lai bao nhieu lan cung duoc.
+--
+-- QUYEN   : can quyen doc dictionary toan cuc (DBA_*).
+--           Neu khong co, doi DBA_TAB_COLUMNS -> ALL_TAB_COLUMNS va chay lai
+--           bang tung schema owner (luc do chi thay schema minh doc duoc).
+--
+-- VI SAO PHAI HOI DB CHU KHONG DUNG DANH SACH TU REPO:
+--   Folder Database\ trong repo BAO THIEU. Vi du that: DKK_EXAMINATION va
+--   DKK_PATIENT co entity trong DKK.EFMODEL va co writer live
+--   (DKK.MANAGER\Core\DkkExamination\Register\RegisterExamServiceTypeHIS.cs:110)
+--   nhung 0 dong CREATE TABLE trong Database\DKK_RS. Chi DB live la su that.
+--
+-- KY VONG:
+--   - Cot nao da >= 17 -> de nguyen, khong lam gi.
+--   - Cot nao < 17     -> vao danh sach phai noi rong.
+--   - HIS_RS da xu ly xong 2026-07-28 nen 7 cot cua no phai la 17. Neu con cot
+--     HIS_RS nao < 17 thi do la cot THU 8 chua tung nam trong pham vi -> DUNG
+--     va bao lai.
+-- =============================================================================
+
+--SET PAGESIZE 200
+--SET LINESIZE 300
+
+--SELECT owner,
+  --     table_name,
+    --   column_name,
+      -- data_type,
+       --data_length,
+       --char_used,
+       --nullable,
+       --CASE WHEN data_length >= 17 THEN 'OK - de nguyen'
+         --   ELSE '>>> CAN NOI RONG'
+       --END AS ket_luan
+--FROM   dba_tab_columns
+--WHERE  (   column_name LIKE '%HEIN_CARD%'
+  --      OR column_name LIKE '%BHYT_NUMBER%'
+    --    OR column_name LIKE '%THE_BHYT%'
+      --  OR column_name LIKE '%MA_THE%')
+--AND    data_type LIKE 'VARCHAR2%'
+--AND    owner NOT IN ('SYS','SYSTEM','XDB','MDSYS','CTXSYS','OLAPSYS','WMSYS')
+--ORDER  BY CASE WHEN data_length >= 17 THEN 2 ELSE 1 END,
+  --        owner, table_name, column_name;
+
+-- =============================================================================
+-- SAU KHI CHAY: giu lai ket qua. Doi chieu voi MANIFEST.md de xem co schema nao
+-- ngoai du kien. Moi schema xuat hien o day ma chua co trong ke hoach = phai bo
+-- sung truoc khi chay bat cu lenh sua nao.
+-- =============================================================================

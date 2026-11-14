@@ -1,0 +1,4 @@
+INSERT INTO HIS_CONFIG (KEY,DESCRIPTION,CONFIG_CODE) SELECT 
+'HIS.Desktop.Plugins.Register.SuggestCardHolderInformationByUsingPhoneNumber','Cấu hình gợi ý thông tin chủ thẻ thẻ khám chữa bệnh thông minh căn cứ vào số điện thoại.'  || CHR(13) || CHR(10) || 
+'- 1: Tự động kiểm tra thông tin chủ thẻ trên hệ thống thẻ khi người dùng nhập số điện thoại tại màn hình tiếp đón trong trường hợp HIS chưa có thông tin.'  || CHR(13) || CHR(10) || 
+'- Khác 1: Không tự động','01018' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'HIS.Desktop.Plugins.Register.SuggestCardHolderInformationByUsingPhoneNumber');

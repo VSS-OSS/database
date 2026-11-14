@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,VALUE,DEFAULT_VALUE,DESCRIPTION) VALUES  ('HIS.UC.UCHein.IS_OBLIGATORY_TRANFER_MEDI_ORG','','0','Bắt buộc nhập nơi chuyển đến và tên bệnh chính trong trường hợp bệnh nhân đúng tuyến giới thiệu. Giá trị 1: Bắt buộc. Giá trị khác hoặc không khai báo: Không bắt buộc');

@@ -1,0 +1,3 @@
+ --them mau chi tiet MRS00553_1
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00553'),'MRS00553_1','Danh sách hóa đơn nhập nhà cung cấp','{"FILE_NAME":"MRS00553_1_DanhSachHoaDonNhapNCC_GroupByNCC.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00553_1_DanhSachHoaDonNhapNCC_GroupByNCC.xlsx","EXTENSION":""}' from dual where not exists (select 1 from sar_report_template where report_template_code = 'MRS00553_1');
+commit;

@@ -1,0 +1,2 @@
+ALTER TABLE HIS_ICD ADD (IS_CHRONIC NUMBER(1));
+COMMENT ON COLUMN HIS_ICD.IS_CHRONIC IS 'La benh man tinh (1 = co, null/0 = khong).';

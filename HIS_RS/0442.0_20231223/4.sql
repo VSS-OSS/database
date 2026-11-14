@@ -1,0 +1,5 @@
+UPDATE HIS_CONFIG SET DESCRIPTION = 'Tùy chọn kiểm tra quyền khi người dùng nhập thông tin tại màn hình “Xử lý phẫu thuật thủ thuật”.'|| CHR(13) || CHR(10) ||
+'- 1: Nếu dịch vụ là phẫu thuật thì cho phép nhân viên của khoa nội trú (không phải khoa mà phòng mổ thuộc về) được phép nhập tường trình phẫu thuật  ("Mô tả", "Ghi chú", "Lược đồ"), và không được phép nhập các thông tin xử trí khác, còn nhân viên của khoa gây mê (khoa mà phòng phẫu thuật thuộc về) chỉ được nhập các thông tin xử trí khác nhưng không được nhập thông tin tường trình.'|| CHR(13) || CHR(10) ||
+'- 2: Dịch vụ là phẫu thuật thì nhân viên  của khoa gây mê (khoa mà phòng phẫu thuật thuộc về) thì được nhập các thông tin “Kíp thực hiện”, “Phương pháp”,"Vô cảm", “Hình thức”, “Thời gian bắt đầu”, “Thời gian kết thúc”, “Thời gian xử lý”, “Phân loại”,  không được phép nhập các thông tin xử trí khác. Nhân viên của khoa nội trú (không phải khoa mà phòng mổ thuộc về)  thì được nhập các trường còn lại.'|| CHR(13) || CHR(10) ||
+'- Khác 1: Không áp dụng kiểm tra quyền.' 
+WHERE KEY = 'HIS.Desktop.Plugins.SurgServiceReqExecute.CheckingPermissionOption';

@@ -1,0 +1,3 @@
+update his_config 
+set description = 'Khai báo thời gian bắt buộc thời gian kết thúc dịch vụ cận lâm sàng phải nhỏ hơn thời gian ra viện (sau bao nhiêu phút). Xử lý nếu thời gian kết thúc dịch vụ CLS - thời gian ra viện/ Kê đơn ≥ Giá trị của cấu hình thì không được kê đơn/ kết thúc điều trị. Không áp dụng với các dịch vụ được khai báo tự động kết thúc theo key cấu hình MOS.HIS_TREATMENT.AUTO_FINISH_SERVICE_REQ.SERVICE_CODE'
+where key = 'MOS.HIS_TREATMENT.SERVICE_FINISH_TIME_MUST_BE_LESS_THAN_OUT_TIME_OPTION';

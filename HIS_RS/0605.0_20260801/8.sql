@@ -1,0 +1,1 @@
+drop sequence "HIS_RS"."SEQ_HIS_ECDS_MALARIA_MED";

@@ -1,0 +1,2 @@
+-- thêm nhóm báo cáo 636
+Insert into HIS_REPORT_TYPE_CAT (REPORT_TYPE_CODE,CATEGORY_NAME,CATEGORY_CODE)  select 'MRS00636','Xét nghiệm','XN' from dual where not exists( select 1 from his_report_type_cat where report_type_code='MRS00636' and category_code='XN');

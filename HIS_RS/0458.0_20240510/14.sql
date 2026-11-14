@@ -1,0 +1,1 @@
+drop type "HIS_RS"."T_SERVICE";

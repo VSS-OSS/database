@@ -1,0 +1,6 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,CONFIG_CODE, MODULE_LINKS) 
+SELECT 'MOS.ACS_USER.PasswordExpire.WarningDays', '', 
+'Số ngày cảnh báo đổi mk sau lần đổi gần nhất', '01416',  ''
+FROM DUAL 
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.ACS_USER.PasswordExpire.WarningDays');
+COMMIT;

@@ -1,0 +1,7 @@
+ALTER TABLE HIS_MEST_METY_DEPA
+ADD (
+    ROOM_IDS VARCHAR2(1000 BYTE)
+);
+
+COMMENT ON COLUMN HIS_MEST_METY_DEPA.ROOM_IDS IS 
+'Chan xuat cho khoa - Danh sách ROOM_ID, ngan cach boi dau ;';

@@ -1,0 +1,9 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+-- them dieu kien loc MRS578
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'MRS00578'),(select id from sar_form_field where form_field_code = 'FTHIS000019'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00578') ),'Lọc theo thời gian thanh toán','"IS_TRANSACTION_TIME_OR_INTRUCTION_TIME":{0}_OUTPUT0:true','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00578') and json_output like '"IS_TRANSACTION_TIME_OR_INTRUCTION_TIME":{0}%');
+--them dieu kien loc MRS464
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'MRS00464'),(select id from sar_form_field where form_field_code = 'FTHIS000031'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00464') ),'','"IS_TREAT_IN":{0}_OUTPUT0:true','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00464') and json_output like '"IS_TREAT_IN":{0}%');
+--cap nhat template 602
+update sar_report_template set report_template_url = '{"FILE_NAME":"MRS00602_TongHopThanhToanVienPhi.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00602_TongHopThanhToanVienPhi.xlsx","EXTENSION":""}' where report_template_code like 'MRS00602%';
+commit;

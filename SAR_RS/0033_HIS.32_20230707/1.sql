@@ -1,0 +1,1 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000493','PhieuKetQuaDieuTriCanThiepDongMachVanh___','Phiếu kết quả điều trị can thiệp động mạch vành',NULL);

@@ -1,0 +1,1 @@
+INSERT INTO LIS_CONFIG(KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('LIS.LIS_SAMPLE.SET_NULL_RESULT_WHEN_UNSAMPLE','0','Có tự động set kết quả về rỗng khi hủy lấy mẫu hay không. 1 - Có, 0 - Không. Mặc định 0');

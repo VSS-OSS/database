@@ -1,0 +1,3 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('MOS.HIS_SERE_SERV.IS_APPLY_ARISING_SURG_PRICE_POLICY_FOR_NON_BHYT', '0', '1: Với đối tượng thanh toán không phải là BHYT vẫn áp dụng cách tính giá đối với dịch vụ PTTT phát sinh tương tự như đối với đối tượng thanh toán là BHYT (vd: phẫu thuật phát sinh cùng kíp tính giá 50%, khác kíp tính giá 80%)');

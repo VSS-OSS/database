@@ -1,0 +1,1 @@
+INSERT INTO HIS_EINVOICE_TYPE (EINVOICE_TYPE_CODE, EINVOICE_TYPE_NAME, DESCRIPTION) VALUES ('05', 'MOBIFONE', '<Địa chỉ Webservice>|<Serial chứng thư số> - Địa chỉ server hóa đơn điện tử. serial chứng thư phục vụ ký phát hành được thiết lập trên cổng hóa đơn điện tử');

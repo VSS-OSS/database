@@ -1,0 +1,2 @@
+INSERT INTO HIS_CONFIG (KEY,VALUE,DEFAULT_VALUE,DESCRIPTION,MODULE_LINKS,CONFIG_CODE) VALUES ('MOS.HIS_SERE_SERV_EXT.AUTO_GATHER_DATA_SURG.DAY','','',
+'- Cấu hình ngày tự động Lấy dữ liệu,Hưởng chi phí thực hiện PTTT/CLS. ','HIS.Desktop.Plugins.SurgTreatmentList','01013');

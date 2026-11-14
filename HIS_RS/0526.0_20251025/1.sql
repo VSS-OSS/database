@@ -1,0 +1,8 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,CONFIG_CODE, MODULE_LINKS)
+SELECT 'MOS.HIS_SERE_SERV_EXT.ALLOW_GATHER_DATA_AND_FEE_WHEN_FINISH', '',
+'Cho phép lấy dữ liệu, tính chi phí PTTT khi y lệnh đã hoàn thành:'|| CHR(13) || CHR(10) ||
+'- Giá trị 1: Bắt buộc phải hoàn thành y lệnh' || CHR(13) || CHR(10) ||
+'- Giá trị khác 1: không bắt buộc', '01201',  ''
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_SERE_SERV_EXT.ALLOW_GATHER_DATA_AND_FEE_WHEN_FINISH');
+COMMIT;

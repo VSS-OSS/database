@@ -1,0 +1,5 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('His.Desktop.Plugins.ReqUser.IsShowingInTheSameDepartment','','1: Khi chỉ định DVKT, hay kê đơn, danh sách "người chỉ định" chỉ hiển thị các tài khoản thuộc khoa mà người dùng đang làm việc','');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.ServiceExecute.IsHideConcludeAndNoteByDefault','0','1: Mặc định ẩn vùng thông tin nhập ghi chú, kết luận ở màn hình xử lý. 0: không ẩn','HIS.Desktop.Plugins.ServiceExecute');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.Library.ElectronicBill.IsViewTreatmentCode','','1 - Hiển thị mã điều trị ở hóa đơn điện tử (sau tên khách hàng)
+Khác 1: chỉ hiển thị tên','HIS.Desktop.Plugins.TransactionBill, HIS.Desktop.Plugins.TransactionList');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('MOS.HIS_ROOM.UPDATE_RESPONSIBILITY_USER_OF_ROOM','0','1: Thực hiện cập nhật thông tin người chịu trách nhiệm khi người dùng (không phải là quản trị) thực hiện chọn phòng làm việc. 0: Không cập nhật','HIS.Desktop.Plugins.ChooseRoom'); 

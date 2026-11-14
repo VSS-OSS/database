@@ -1,0 +1,1 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME) values ('Mps000486','PhieuCongKhaiThuocTheoYLenh___','Công khai thuốc theo y lệnh');

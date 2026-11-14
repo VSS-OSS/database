@@ -1,0 +1,3 @@
+
+INSERT INTO HIS_EINVOICE_TYPE(ID, EINVOICE_TYPE_CODE, EINVOICE_TYPE_NAME, VALUE, DESCRIPTION) VALUES (4, '04','CTO',null,'<Địa chỉ server Proxy>' || CHR(13) || CHR(10) ||
+'VD: http://172.251.109.48:8889/PublicMainService');

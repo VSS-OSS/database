@@ -1,0 +1,1 @@
+UPDATE HIS_CONFIG SET DEFAULT_VALUE = '0' WHERE KEY = 'HIS.Desktop.Plugins.AssignService.IsSearchAll';

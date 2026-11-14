@@ -1,0 +1,105 @@
+BEGIN
+  NULL;   -- 17.sql tam bo qua
+END;
+
+-- =============================================================================
+-- 24.sql  -  SO THE BHYT 15 -> 17  |  PHAT HIEN  |  CHI DOC
+-- Nguon  : tach tu 00_DISCOVERY_ALL_SCHEMAS.sql, MUC 8
+-- Ngay   : 2026-07-28
+--
+-- MUC DICH: OBJECT TYPE co attribute so the.
+--
+-- Object type khong phai bang, nen 12.sql khong thay. Nhung neu app bind object
+-- type tu .NET (ODP.NET UDT) thi do rong attribute la cho THUC SU chan du lieu -
+-- khong phai cot bang, khong phai EDMX.
+--
+-- CHI DOC - khong sua gi. Chay lai bao nhieu lan cung duoc.
+--
+-- KY VONG: tren HIS_RS chi co T_HIS_SERE_SERV, va no da la 17 (xu ly 2026-07-28).
+--          Neu ra type khac < 17 -> bo sung vao ke hoach.
+--
+-- BA DIEU PHAI BIET TRUOC KHI SUA OBJECT TYPE - tra gia moi co ngay 2026-07-28:
+--
+--   (1) "Khong bang nao dung type nay" KHONG co nghia la type khong duoc dung.
+--       Query all_tab_columns tim cot co data_type = ten type se tra RONG, de
+--       gay hieu nham. Nhung MOS bind truc tiep tu .NET:
+--         MOS.OracleUdt\TSereServFactory.cs:10
+--             [OracleCustomTypeMapping("HIS_RS.T_SERE_SERV")]
+--         MOS.OracleUdt\THisSereServFactory.cs:10
+--             [OracleCustomTypeMappingAttribute("HIS_RS.T_HIS_SERE_SERV")]
+--       va truyen vao PL/SQL moi lan tao/sua y lenh dich vu:
+--         MOS.MANAGER\HisSereServ\Create\HisSereServCreateSql.cs:85-90
+--         MOS.MANAGER\HisSereServ\Update\HisSereServUpdateSql.cs:80-91
+--       Day la duong ghi nong nhat he thong.
+--
+--   (2) ALTER TYPE ... MODIFY ATTRIBUTE KHONG IDEMPOTENT.
+--       Chay lai khi attribute DA dung kich thuoc se nem
+--           ORA-22324 / PLS-00719: only widening of attribute constraints is allowed
+--       Oracle doi RONG HON HAN, bang nhau cung khong duoc. Khac ALTER TABLE
+--       MODIFY - cai do chay lai la no-op. => File sua type phai co guard:
+--       kiem tra do rong hien tai truoc, chi ALTER khi con < 17.
+--
+--   (3) Sau khi ALTER TYPE, type EVOLVE len version moi (all_type_versions se co
+--       ca version 1 va 2). ODP.NET cache metadata UDT theo connection VAT LY,
+--       va connection pool song xuyen qua lenh DDL. Connection mo TRUOC luc ALTER
+--       giu metadata cu -> lan bind tiep theo nem
+--           ORA-22337: the type of accessed object has been evolved
+--       => BAT BUOC recycle App Pool cua MOI app bind UDT nay, tren MOI instance.
+--       Loi nay bi mask thanh "tao y lenh that bai" chung chung tren UI, phai doc
+--       log moi thay. Chu dong recycle, dung de gap roi moi do.
+-- =============================================================================
+
+--SET PAGESIZE 200
+--SET LINESIZE 300
+
+-- 8A. Attribute so the tren cac object type
+--SELECT owner, type_name, attr_name, attr_type_name, length, char_used,
+ --      CASE WHEN length >= 17 THEN 'OK - de nguyen'
+--            ELSE '>>> CAN NOI RONG'
+--       END AS ket_luan
+--FROM   dba_type_attrs
+--WHERE  (   attr_name LIKE '%HEIN_CARD%'
+--        OR attr_name LIKE '%BHYT_NUMBER%'
+--        OR attr_name LIKE '%MA_THE%')
+--AND    attr_type_name LIKE 'VARCHAR2%'
+--AND    owner NOT IN ('SYS','SYSTEM','XDB','MDSYS','CTXSYS','OLAPSYS','WMSYS')
+--ORDER  BY CASE WHEN length >= 17 THEN 2 ELSE 1 END, owner, type_name;
+
+-- 8B. Version cua cac type do. Co version >= 2 nghia la type DA evolve
+--     -> App Pool cua app bind UDT BAT BUOC phai recycle.
+--SELECT owner, type_name, version#
+--FROM   dba_type_versions
+--WHERE  owner NOT IN ('SYS','SYSTEM','XDB','MDSYS','CTXSYS','OLAPSYS','WMSYS')
+--AND    type_name IN (SELECT DISTINCT type_name
+--                     FROM   dba_type_attrs
+ --                    WHERE  (   attr_name LIKE '%HEIN_CARD%'
+ --                            OR attr_name LIKE '%BHYT_NUMBER%'
+ --                           OR attr_name LIKE '%MA_THE%'))
+--ORDER  BY owner, type_name, version#;
+
+-- 8C. Doi tuong phu thuoc vao cac type do - de biet phai recompile nhung gi.
+--     LUU Y: all_dependencies chi ghi phu thuoc TRUC TIEP. Neu type A la
+--     "TABLE OF type B" thi package khai tham so kieu A se KHONG hien ra khi
+--     tra phu thuoc cua B. Phai tra CA HAI cap. Lan 2026-07-28: tra
+--     T_HIS_SERE_SERV chi thay 2 PACKAGE BODY; phai tra them T_SERE_SERV moi
+--     thay 2 PACKAGE SPEC.
+--SELECT d.referenced_owner, d.referenced_name AS type_name,
+--       d.owner, d.name, d.type
+--FROM   dba_dependencies d
+--WHERE  d.referenced_type = 'TYPE'
+--AND    d.referenced_owner NOT IN ('SYS','SYSTEM','XDB','MDSYS','CTXSYS',
+ --                                 'OLAPSYS','WMSYS')
+--AND    d.referenced_name IN (SELECT DISTINCT type_name
+ --                            FROM   dba_type_attrs
+  --                           WHERE  (   attr_name LIKE '%HEIN_CARD%'
+  --                                   OR attr_name LIKE '%BHYT_NUMBER%'
+ --                                    OR attr_name LIKE '%MA_THE%'))
+--ORDER  BY d.referenced_name, d.type, d.name;
+
+-- =============================================================================
+-- SAU KHI CHAY:
+--   8A co dong "CAN NOI RONG" -> can mot buoc ALTER TYPE, VOI GUARD do rong.
+--   8B co version >= 2        -> App Pool BAT BUOC recycle sau khi sua.
+--   8C -> danh sach phai recompile. Nho tra ca collection type trung gian
+--         (type dang "TABLE OF <type khac>") de khong bo sot PACKAGE SPEC.
+-- =============================================================================

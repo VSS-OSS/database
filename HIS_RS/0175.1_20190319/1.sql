@@ -1,0 +1,2 @@
+INSERT INTO "HIS_RS"."HIS_ROOM_TYPE_MODULE" (ROOM_TYPE_ID, MODULE_LINK) VALUES ('2', 'HIS.Desktop.Plugins.ContactDrugstore');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.ContactDrugstore__Address_Connect_DuocQuocGia','','Cấu hình địa chỉ và tài khoản liên thông nhà thuốc theo định dạng: {"Address":"https://daotao.duocquocgia.com.vn","Loginname":"admin_01820","Password":"123456a"}');

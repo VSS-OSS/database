@@ -1,0 +1,3 @@
+--them mau bao cao 002
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00002'),'MRS0000203','Hoạt động khám bệnh (tiếp đón, khám thêm)','{"FILE_NAME":"MRS00002_HoatDongKhamBenh_TiepDonKhamThem.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\MRS00002_HoatDongKhamBenh_TiepDonKhamThem.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0000203') ;
+commit;

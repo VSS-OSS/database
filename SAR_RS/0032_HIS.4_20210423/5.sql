@@ -1,0 +1,3 @@
+--them mau TKB00094
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'TKB00094'),'TKB0009405','Tổng hợp PTTT theo hình thức, tai biến và tử vong','{"FILE_NAME":"TKB00094_BaoCaoTongHopPTTT_TheoHinhThuc_TaiBien.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\TKB00094_BaoCaoTongHopPTTT_TheoHinhThuc_TaiBien.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='TKB0009405') ;
+commit;

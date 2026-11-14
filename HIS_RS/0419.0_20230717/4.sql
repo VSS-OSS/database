@@ -1,0 +1,4 @@
+ALTER TABLE HIS_EMPLOYEE 
+ADD (DO_NOT_ALLOW_SIMULTANEITY NUMBER(2) );
+
+COMMENT ON COLUMN HIS_EMPLOYEE.DO_NOT_ALLOW_SIMULTANEITY IS '1: Khong cho phep tai khoan thuc hien nhieu dich vu cung 1 thoi diem';

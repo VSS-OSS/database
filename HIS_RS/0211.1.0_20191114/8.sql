@@ -1,0 +1,8 @@
+--NEU CO LOI UNIQUE CONSTRAIN THI KO SAO
+
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.AssignService.IsAllowingChooseServiceWhichInAttachments','0','1: Cho phép chỉ định dịch vụ trùng với 1 dịch vụ đi kèm với 1 dịch vụ đã chọn trước đó. 0: Không cho phép','HIS.Desktop.Plugins.AssignService');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('MOS.HIS_TREATMENT.AUTO_LOCK_AFTER_FINISH_IF_HAS_NO_PATIENT_PRICE','0','1: Tự động khóa viện phí sau khi kết thúc điều trị nếu hồ sơ có số tiền bệnh nhân phải trả bằng 0. Khác 1: không tự động','HIS.Desktop.Plugins.Transaction');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.HIS_MEDI_STOCK.IS_JOIN_NAME_WITH_CONCENTRA','0','Có nối tên thuốc vs hàm lượng hiển thị trên các chức năng hay không. 1 - Có, 0 - Không. Mặc định không','HIS.Desktop.Plugins.ExpMestSaleCreate,HIS.Desktop.Plugins.ExpMestViewDetail,HIS.Desktop.Plugins.ImpMestViewDetail');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('MOS.HIS_EXP_MEST_REASON.EXP_MEST_REASON_CODE.INVENTORY','','Mã lý do xuất khác là "Xuất kiểm kê"','HIS.Desktop.Plugins.MediStockPeriod');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.Camera.IsSavingInLocal','0','1: Luôn lưu lại ảnh chụp tại thư mục His.Desktop\Img\Camera. 0: Không lưu lại','HIS.Desktop.Plugins.ServiceExecute,HIS.Desktop.Plugins.Camera');
+delete from HIS_CONFIG where key='MOS.HIS_TREATMENT.AUTO_LOCK_AFTER_FINISH_IF_HAS_NO_DEBT';

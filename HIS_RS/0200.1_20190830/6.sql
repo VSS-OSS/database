@@ -1,0 +1,9 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MRS.HIS_PTTT_PRIORITY.PTTT_PRIORITY_CODE.CAP_CUU','02','Mã hình thức mổ cấp cứu');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MRS.HIS_PTTT_PRIORITY.PTTT_PRIORITY_CODE.PHIEN','01','Mã hình thức mổ phiên');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MRS.HIS_PTTT_PRIORITY.PTTT_PRIORITY_CODE.YEU_CAU','03','Mã hình thức mổ theo yêu cầu');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.ImpMestCreate__IsShowMessDocument','0','Màn hình nhập thuốc vật tư, có cảnh báo ngay khi nhập trùng số chứng từ của nhà cung cấp khác hay không. Giá trị 0: Không thông báo. Giá trị khác 0: có thông báo');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('His.Desktop.Plugins.ImpMestCreate.SupplierImpMest.MustEnterDocumentNumberAndDocumentDate','0','""1: Bắt buộc nhập chứng từ, ngày chứng từ khi nhập NCC"". Mặc định giá trị là ""O"" (ko bắt buộc).
+- Khi nhập từ NCC, nếu người dùng nhập thiếu 1 trong 2 trường ""Số chứng từ"" hoặc ""Ngày chứng từ"" thì hiển thị cảnh báo.
+- Căn cứ vào key cấu hình, để cho phép lưu hay ko. Nếu cấu hình bật thì ko cho phép lưu, nếu cấu hình tắt thì vẫn cho phép lưu');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('His.Desktop.IsUsingWarningHeinFee','0','Cấu hình cảnh báo trần chi phí BHYT. Đăt 1: Có cảnh báo trần chi phí BHYT(khi mở màn hình chỉ định DVKT, và kê đơn, thực hiện lấy các dữ liệu cấu hình trần BHYT để kiểm tra (HIS_WARNING_FEE_CFG)- Nếu tổng chi phí BHYT của hồ sơ vượt quá định mức thì hiển thị cảnh báo. Nhưng vẫn cho phép người dùng lưu.). Đặt khác 1: Không cảnh báo.');
+UPDATE HIS_CONFIG SET DESCRIPTION = 'Cấu hình: có tự động hao phí khi kê ở PTTT, xử lý CLS  hay không?. Để 1: có, khác 1: không (mặc định có)' WHERE KEY = 'HIS.Desktop.Plugins.AssignPrescription.IsAutoTickExpendWithAssignPresPTTT';

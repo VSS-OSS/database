@@ -1,0 +1,24 @@
+delete From SAR_RETY_FOFI where report_type_id in (select id from sar_report_type where report_type_code = 'MRS00566');
+INSERT INTO SAR_RETY_FOFI(REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) values((SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00566'),(SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000001'),1,'','"TRANSACTION_TIME_FROM":{0},"TRANSACTION_TIME_TO":{1}',0);
+--Ngày 31 tháng 7 thêm các dịch vụ khám sức khỏe BC556
+INSERT INTO SAR_RETY_FOFI(REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) values((SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00556'),(SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000011'),1,'Mã Các dịch vụ khám sức khỏe','"SERVICE_CODE__KHAMSKs":["KSK06","KSK04","KSK05","KSK07","KSK02","KSK03","KSK01"]',0);
+
+-- thêm báo cáo 578
+INSERT INTO SAR_REPORT_TYPE (REPORT_TYPE_CODE,REPORT_TYPE_NAME,DESCRIPTION) VALUES ('MRS00578','Chi phí PTTT','Lấy chi phí PTTT theo nhóm Thủ thuật khoa tim mạch can thiệp theo thời gian thanh toán');
+INSERT INTO SAR_REPORT_TEMPLATE (REPORT_TEMPLATE_CODE,REPORT_TEMPLATE_NAME,REPORT_TYPE_ID,REPORT_TEMPLATE_URL) VALUES ('MRS0057801','Chi phí PTTT',(SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE ='MRS00578'),'{"FILE_NAME":"MRS00578_ChiPhiPTTT.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00578_ChiPhiPTTT.xlsx","EXTENSION":""}');
+INSERT INTO SAR_RETY_FOFI(REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) values((SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00578'),(SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000001'),1,'','"TRANSACTION_TIME_FROM":{0},"TRANSACTION_TIME_TO":{1}',0);
+INSERT INTO SAR_RETY_FOFI(REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) values((SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00578'),(SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000011'),0,'Mã nhóm dịch vụ Tim mạch can thiệp','"PARENT_SERVICE_CODE":"P18"',0);
+-- thêm báo cáo 579
+INSERT INTO SAR_REPORT_TYPE (REPORT_TYPE_CODE,REPORT_TYPE_NAME,DESCRIPTION) VALUES ('MRS00579','Danh sách bệnh nhân làm dịch vụ','Lấy các dịch vụ của các bệnh nhân. Lọc theo thời gian tạo dịch vụ, lọc theo  phòng chỉ định,các phòng thực hiện. Chỉ lấy các dịch vụ đã thanh toán hoặc tạm thu');
+INSERT INTO SAR_REPORT_TEMPLATE (REPORT_TEMPLATE_CODE,REPORT_TEMPLATE_NAME,REPORT_TYPE_ID,REPORT_TEMPLATE_URL) VALUES ('MRS0057901','Danh sách bệnh nhân làm dịch vụ',(SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE ='MRS00579'),'{"FILE_NAME":"MRS00579_DanhSachBenhNhanSuDungDichVuKyThuat.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00579_DanhSachBenhNhanSuDungDichVuKyThuat.xlsx","EXTENSION":""}');
+INSERT INTO SAR_RETY_FOFI(REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) values((SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00579'),(SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000001'),1,'','"CREATE_TIME_FROM":{0},"CREATE_TIME_TO":{1}',0);
+INSERT INTO SAR_RETY_FOFI(REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) values((SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00579'),(SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000009'),2,'Phòng thực hiện:','"EXACT_EXECUTE_ROOM_ID__EXE":{0}',0);
+INSERT INTO SAR_RETY_FOFI(REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) values((SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00579'),(SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000016'),3,'Phòng chỉ định:','"EXACT_EXECUTE_ROOM_IDs__REQ":{0}',0);
+update v_sar_report_template set report_template_url = '{"FILE_NAME":"MRS00019_ThongKeDichVuKyThuatThanhToanBHYT_1399_TachTuyen.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00019_ThongKeDichVuKyThuatThanhToanBHYT_1399_TachTuyen.xlsx","EXTENSION":""}
+' where report_type_code = 'MRS00019';
+update sar_report_type set report_type_name = 'Danh sách thuốc, vật tư xuất hao phí khoa phòng',
+description = 'Lấy các phiếu xuất hao phí khoa phòng đã xuất trong thời gian đã chọn. Hiển thị chi tiết danh sách các thuốc vật  tư đã xuất trong các phiếu đó. Cho phép lọc theo kho xuất'
+where report_type_code = 'MRS00389';
+update sar_report_template set report_template_name = 'Danh sách thuốc, vật tư xuất hao phí khoa phòng' where report_template_code = 'MRS0038901';
+update sar_rety_fofi set is_require ='1' where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00098')
+and  form_field_id =(select id from sar_form_field where form_field_code = 'FTHIS000019');

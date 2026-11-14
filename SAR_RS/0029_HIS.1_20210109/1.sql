@@ -1,0 +1,3 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, PRINT_LOG_ENABLE, GEN_SIGNATURE_ENABLE) select 'Mps000427','PhieuChamSocCapI___','Phiếu chăm sóc cấp 1', '08', 1, 1 from dual where not exists (select 1 from SAR_PRINT_TYPE where PRINT_TYPE_CODE = 'Mps000427');
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, PRINT_LOG_ENABLE, GEN_SIGNATURE_ENABLE) select 'Mps000428','PhieuLayMauGiaiPhauBenh___','Phiếu lấy mẫu giải phẫu bệnh', null, null, null from dual where not exists (select 1 from SAR_PRINT_TYPE where PRINT_TYPE_CODE = 'Mps000428');
+COMMIT;

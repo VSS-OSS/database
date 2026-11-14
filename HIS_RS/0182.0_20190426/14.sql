@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('MOS.HIS_SERVICE_REQ.ALLOW_CHANGING_PAID_EXAM_IF_NOT_BHYT_AND_SAME_PRICE', '0', '1: Cho phép đổi công khám trong trường hợp đã thanh toán nếu không phải là đối tượng BHYT và giá của 2 công khám là bằng nhau. 0: Không cho phép');

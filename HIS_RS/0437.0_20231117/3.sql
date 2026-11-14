@@ -1,0 +1,1 @@
+INSERT INTO HIS_EINVOICE_TYPE (ID, EINVOICE_TYPE_CODE, EINVOICE_TYPE_NAME, DESCRIPTION) VALUES (6, '06', 'CYBERBILL', '<Địa chỉ webservice>. VD: https://stg.ws.cyberbill.vn/');

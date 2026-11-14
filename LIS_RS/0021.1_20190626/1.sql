@@ -1,0 +1,1 @@
+INSERT INTO LIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('LIS.LIS_SAMPLE.PRINT_BARCODE.BY_BARTENDER','0','Có thực hiện in barcode bằng phần mềm bartender không? 1 - Có, 0 - Không. Mặc định là 0');

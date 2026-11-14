@@ -1,0 +1,3 @@
+INSERT INTO "HIS_RS"."HIS_BID_TYPE" (BID_TYPE_CODE, BID_TYPE_NAME) VALUES ('04', 'Bổ sung');
+
+commit;

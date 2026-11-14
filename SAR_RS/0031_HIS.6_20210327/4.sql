@@ -1,0 +1,3 @@
+--them dieu kien loc MRS00679
+insert into sar_rety_fofi (report_type_id,form_field_id,num_order,description,json_output,is_require) select (select id from sar_report_type where report_type_code = 'MRS00679' ), (select id from sar_form_field where form_field_code = 'FTHIS000016'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00679')), 'Trạng thái:', '"SERVICE_REQ_STT_IDs":{0}', 0 from dual where not exists (select 1 from sar_rety_fofi where (report_type_id = (select id from sar_report_type where report_type_code = 'MRS00679') and form_field_id = (select id from sar_form_field where form_field_code = 'FTHIS000016') and json_output = '"SERVICE_REQ_STT_IDs":{0}'));
+commit;

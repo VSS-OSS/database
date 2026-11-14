@@ -1,0 +1,12 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_TRANSACTION.SET_TREATMENT_FEE_INFO','1','1:Lưu lại chi tiết thông tin viện phí của hồ sơ khi tạo giao dịch. - Khác 1: Không lưu');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_SERVICE_REQ.ALLOW_UPDATE_SURG_INFO_AFTER_LOCKING_TREATMENT','0','1: Cho phép sửa thông tin xử lý PTTT khi hồ sơ đã khóa. Khác 1: Không cho phép');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_TREATMENT.MUST_FINISH_ALL_EXAM_BEFORE_FINISH_TREATMENT','1','1: Bắt buộc kết thúc tất cả các yêu cầu khám trước khi kết thúc điều trị. Khác 1: không bắt buộc');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_IMP_MEST.MOBA_PRES.MUST_APPROVE_BEFORE_TREATMENT_FINISHED','0','có bắt buộc duyệt phiếu nhập thu hồi đơn thuốc khi kết thúc điều trị hay không. 1 - Có. 0 - Không. Mặc định = 0.- Kết thúc điều trị thì phiếu thu hồi phải được duyệt.- Hồ sơ điều trị đã kết thúc thì không được hủy duyệt.Áp dụng cho thu hồi đơn điều trị và đơn tủ trực');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_MEDI_STOCK.CABINET.IS_USE_BASE_AMOUNT','0','có quản lý cơ số tủ trực hay không? 1 - có. 0 - không.');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_TREATMENT.ALLOW_FEE_LOCK_TIME_GREATER_THAN_SYSTEM_TIME','0','1: Cho phép thời gian duyệt khóa viện phí lớn hơn thời gian hiện tại của hệ thống. Khác 1: Không cho phép');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_TREATMENT.IS_USING_OUT_TIME_FOR_FEE_LOCK_TIME_IN_CASE_OF_AUTO','0','1: Lấy thời gian duyệt khóa viện phí theo thời gian ra viện trong trường hợp cấu hình tự động duyệt khóa viện phí. Khác 1: Không lấy;');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_TREATMENT.AUTO_LOCK_AFTER_FINISH_IF_HAS_NO_DEBT','0','1: Tự động khóa viện phí sau khi kết thúc điều trị nếu hồ sơ không còn nợ tiền. Khác 1: không tự động');
+update his_config set description = 'Có bắt buộc nhập thông tin thầu tại màn hình nhập thuốc/vật tư hay không?
+Khác 1: Không bắt buộc.1: Bắt buộc nhập thông tin thầu :+ Thuốc : Số QD thầu, nhóm thầu, gói thầu:+ Vật tư : Số QD thầu, năm thầu, gói thầu' where key = 'HIS.Desktop.Plugins.ImpMestCreate.ValidBid';
+
+INSERT INTO "HIS_RS"."HIS_ROOM_TYPE_MODULE" (ROOM_TYPE_ID, MODULE_LINK) VALUES ('4','HIS.Desktop.Plugins.TreatmentBedRoomList');

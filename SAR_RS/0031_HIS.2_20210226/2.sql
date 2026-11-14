@@ -1,0 +1,4 @@
+update sar_rety_fofi set JSON_OUTPUT='"RELATIONSHIP_METHOD":{0}_OUTPUT0:false'  where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00464') and json_output='"RELATIONSHIP_METHOD":{0}_OUTPUT0:true';
+update sar_rety_fofi set JSON_OUTPUT='"RELATIONSHIP_EXAM_EYE":{0}_OUTPUT0:false'  where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00464') and json_output='"RELATIONSHIP_EXAM_EYE":{0}_OUTPUT0:true';
+update sar_rety_fofi set JSON_OUTPUT='"RELATIONSHIP_APPOINT":{0}_OUTPUT0:false'  where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00464') and json_output='"RELATIONSHIP_APPOINT":{0}_OUTPUT0:true';
+commit;

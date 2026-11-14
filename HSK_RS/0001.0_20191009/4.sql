@@ -1,0 +1,1 @@
+insert into hsk_room_type (id,room_type_code, room_type_name) values (1,'QT','Quản trị');

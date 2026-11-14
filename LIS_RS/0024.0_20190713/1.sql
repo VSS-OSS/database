@@ -1,0 +1,1 @@
+INSERT INTO LIS_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('LIS.LIS_SAMPLE.WHEN_APPROVE_RESULT.IS_PRINT','0','Có thực hiện in phiếu trả kết quả lúc Duyệt kết quả xét nghiệm hay không. 1 - Có, 0 - Không, Mặc định không');

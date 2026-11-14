@@ -1,0 +1,1 @@
+COMMENT ON COLUMN HIS_SERVICE_REQ.PRESCRIPTION_TYPE_ID IS '1: don thuoc tan duoc; 2: don thuoc YHCT; 3: don CLS';

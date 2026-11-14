@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_TRANSACTION" add constraint HIS_TRANSACTION_FK25 foreign key("TRANSACTION_REASON_ID") references "HIS_TRANSACTION_REASON"("ID");

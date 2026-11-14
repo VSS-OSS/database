@@ -1,0 +1,10 @@
+update sar_report_type set report_type_group_id = (select id from sar_report_type_Group where report_type_group_code = 'TC') where report_type_code =  'CRS00001';
+update sar_report_type set report_type_group_id = (select id from sar_report_type_Group where report_type_group_code = 'TC') where report_type_code =  'CRS00002';
+update sar_report_type set report_type_group_id = (select id from sar_report_type_Group where report_type_group_code = 'TC') where report_type_code =  'CRS00003';
+update sar_report_type set report_type_group_id = (select id from sar_report_type_Group where report_type_group_code = 'TC') where report_type_code =  'CRS00004';
+update sar_report_type set report_type_group_id = (select id from sar_report_type_Group where report_type_group_code = 'TC') where report_type_code =  'CRS00005';
+update sar_report_type set report_type_group_id = (select id from sar_report_type_Group where report_type_group_code = 'TC') where report_type_code =  'CRS00006';
+update sar_report_type set report_type_group_id = (select id from sar_report_type_Group where report_type_group_code = 'TC') where report_type_code =  'CRS00007';
+update sar_report_type set report_type_group_id = (select id from sar_report_type_Group where report_type_group_code = 'TC') where report_type_code =  'CRS00008';
+update sar_report_type set report_type_group_id = (select id from sar_report_type_Group where report_type_group_code = 'TC') where report_type_code =  'CRS00009';
+update sar_report_type set report_type_group_id = (select id from sar_report_type_Group where report_type_group_code = 'TC') where report_type_code =  'CRS00010';

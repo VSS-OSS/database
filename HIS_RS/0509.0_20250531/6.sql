@@ -1,0 +1,9 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,CONFIG_CODE, MODULE_LINKS) 
+SELECT 'MOS.HIS_TRACKING.IS_READ_ONLY_SHEET_ORDER', '0', 
+'Cho phép sửa số phiếu tờ điều trị'|| CHR(13) || CHR(10) ||
+'1: Không cho phép sửa thông tin số phiếu trong tờ điều trị'|| CHR(13) || CHR(10) ||
+'0: Cho phép sửa', '01168',  ''
+FROM DUAL 
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_TRACKING.IS_READ_ONLY_SHEET_ORDER');
+    
+COMMIT;

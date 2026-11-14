@@ -1,0 +1,9 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,CONFIG_CODE, MODULE_LINKS)
+SELECT 'HIS.QD_130_BYT.XML3.NGAY_TH_YL_OPTION', '',
+'Cấu hình loại thời gian của y lệnh xét nghiệm lấy lên XML3 NGAY_TH_YL'|| CHR(13) || CHR(10) ||
+'1: Thời gian lấy mẫu (SAMPLE_TIME)' || CHR(13) || CHR(10) ||
+'2: Thời gian tiếp nhận mẫu (RECEIVE_SAMPLE_TIME)' || CHR(13) || CHR(10) ||
+'Khác 1, 2: Thời gian bắt đầu (START_TIME)', '01204',  ''
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'HIS.QD_130_BYT.XML3.NGAY_TH_YL_OPTION');
+COMMIT;

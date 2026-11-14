@@ -1,0 +1,2 @@
+UPDATE HIS_CONFIG SET DEFAULT_VALUE = NULL WHERE KEY = 'HIS.Desktop.Plugins.HisMachine_ShowOption';
+COMMIT;

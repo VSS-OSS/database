@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_BILL_GOODS" add constraint HIS_BILL_GOODS_FK5 foreign key("GOODS_TYPE_ID") references "HIS_GOODS_TYPE"("ID");

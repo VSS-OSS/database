@@ -1,0 +1,4 @@
+--them mau MRS00312
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00312'),'MRS0031202','Tổng xuất cho từng nơi sử dụng','{"FILE_NAME":"MRS00312_XuatThuoc.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\MRS00312_XuatThuoc.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0031202') ;
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00312'),'MRS0031208','Tổng xuất cho từng nơi sử dụng','{"FILE_NAME":"MRS00312_XuatVatTu.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\MRS00312_XuatVatTu.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0031208') ;
+commit;

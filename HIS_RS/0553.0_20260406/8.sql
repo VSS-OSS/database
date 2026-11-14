@@ -1,0 +1,4 @@
+UPDATE HIS_CONFIG
+SET DESCRIPTION = 'Khai báo các tham số phục vụ tạo mã QR thanh toán cho hệ thống PVcombank. Hỗ trợ 2 phương thức: LOCAL (tạo QR nội bộ) và OPEN_API (gọi API PVcombank). Các tham số theo định dạng JSON:' || CHR(13) || CHR(10) || '- Mode LOCAL: {"payLoad":"01","methodCode":"12","guid":"A000000727","acquierOrBnb":"970412","merchantOrConsumer":"2900621130","qrType":"QRIBFTTA","ccy":"704","CounttryCode":"VN"}' || CHR(13) || CHR(10) || '- Mode OPEN_API: {"GenQrMethod":"OPEN_API","payLoad":"01","methodCode":"12","guid":"A000000727","acquierOrBnb":"970412","merchantOrConsumer":"2900621130","qrType":"QRIBFTTA","ccy":"704","CounttryCode":"VN","merchantCode":"BVBACHMAI01","merchantName":"Benh vien Bach Mai","accountNo":"10300230259443","terminalId":"Q1760002"}' || CHR(13) || CHR(10) || 'Khi GenQrMethod trống hoặc không khai báo → mặc định dùng LOCAL.'
+WHERE KEY = 'HIS.Desktop.Plugins.PaymentQrCode.PVCBInfo';
+commit;

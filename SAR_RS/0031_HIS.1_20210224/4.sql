@@ -1,0 +1,3 @@
+ -- thêm mau bao cao MRS436
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00436'),'MRS0043602','NỘP TIỀN TỔNG HỢP TẠI KHOA KHÁM BỆNH THEO YÊU CẦU','{"FILE_NAME":"MRS00436__NopTienTongHopTaiKhoaKhamTheoYeuCau","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00436__NopTienTongHopTaiKhoaKhamTheoYeuCau.xlsx","EXTENSION":""}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0043602') ;
+commit;

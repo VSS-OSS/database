@@ -1,0 +1,7 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,CONFIG_CODE, MODULE_LINKS)
+SELECT 'MOS.HIS_TREATMENT.IS_USING_STORE_CHECK', '',
+'Bật/tắt chức năng đánh dấu hồ sơ đã kiểm tra tại màn Tủ bệnh án (mới)'|| CHR(13) || CHR(10) ||
+'1 = bật · khác 1 hoặc không khai báo = tắt', '01383',  ''
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_TREATMENT.IS_USING_STORE_CHECK');
+COMMIT;

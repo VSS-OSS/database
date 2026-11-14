@@ -1,0 +1,2 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.ExpMestSaleCreate.IsUsingFunctionKeyInsteadOfCtrlKey','0',' 1: Sử dụng các phím F thay cho tổ hợp phím Ctrl S, Ctrl I... ở màn hình xuất bán." ( giá trị mặc định là 0 )');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.MedicineSaleBill.IsUsingFunctionKeyInsteadOfCtrlKey','0','1: Sử dụng các phím F thay cho tổ hợp phím Ctrl S, Ctrl I... ở màn hình thanh toán phiếu xuất bán.Ctrl S --> F5.Ctrl I --> F9.Ctrl N --> F8. Giá trị khác 1 sử dụng phím ctrl');

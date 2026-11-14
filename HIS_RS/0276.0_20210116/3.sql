@@ -1,0 +1,3 @@
+INSERT INTO HIS_CONFIG(KEY, DESCRIPTION, MODULE_LINKS) VALUES ('HIS.Desktop.Plugins.Register.AutoCheckPrintExam.PatientTypeCode', 'Khai báo các mã đối tượng bệnh nhân ngăn cách bằng dấu phẩy. Trong trường hợp khai báo giá trị thì khi tiếp đón các đối tượng được khai báo sẽ mặc định tick vào checkbox "In phiếu khám" và các đối tượng không được khai báo sẽ mặc định bỏ tick', 'HIS.Desktop.Plugins.RegisterV2');
+
+commit;

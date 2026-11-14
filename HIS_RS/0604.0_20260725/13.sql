@@ -1,0 +1,2 @@
+ALTER TABLE HIS_RS.HIS_VACCINE_TYPE ADD (TYPE_VACCINE NUMBER(2,0));
+COMMENT ON COLUMN HIS_RS.HIS_VACCINE_TYPE.TYPE_VACCINE IS 'Loai cua vaccine (1-Tiem chung co ban cho tre em, 2-Tiem chung ngoai TCMR, 3-Tiem chung UV cho phu nu co thai)';

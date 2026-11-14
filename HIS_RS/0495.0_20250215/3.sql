@@ -1,0 +1,8 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,CONFIG_CODE, MODULE_LINKS) 
+SELECT 'MOS.HIS_SERE_SERV.PATIENT_TYPE_NOT_APPLY_BHYT_EXAM_POLICY', null, 
+'Cấu hình khai báo các mã đối tượng thanh toán không áp dụng chính sách tính giá công khám của đối tượng BHYT theo cấu hình MOS.HIS_SERE_SERV.APPLY_BHYT_EXAM_POLICY_FOR_NON_BHYT_OPTION.'|| CHR(13) || CHR(10) ||
+'Giữa các mã đối tượng ngăn cách nhau bởi dấu phẩy.', '01151',  ''
+FROM DUAL 
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_SERE_SERV.PATIENT_TYPE_NOT_APPLY_BHYT_EXAM_POLICY');
+
+COMMIT;

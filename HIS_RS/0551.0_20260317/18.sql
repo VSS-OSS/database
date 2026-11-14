@@ -1,0 +1,1 @@
+drop package "HIS_RS"."PKG_INSERT_MATERIAL_TYPE";

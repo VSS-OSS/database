@@ -1,0 +1,3 @@
+-- them dieu kien loc MRS346
+insert into sar_rety_fofi (report_type_id,form_field_id,num_order,description,json_output,is_require) select (select id from sar_report_type where report_type_code = 'MRS00346' ), (select id from sar_form_field where form_field_code = 'FTHIS000007'), (select max(num_order)+1 from sar_rety_fofi where report_type_id in (select id from sar_report_type where report_type_code='MRS00346')), 'Chưa khóa VP,Đã khóa VP', '"IS_ACTIVE":{0}_OUTPUT0:true', 0 from dual where not exists (select 1 from sar_rety_fofi where (report_type_id = (select id from sar_report_type where report_type_code = 'MRS00346') and form_field_id = (select id from sar_form_field where form_field_code = 'FTHIS000007') and json_output = '"IS_ACTIVE":{0}'));
+commit;

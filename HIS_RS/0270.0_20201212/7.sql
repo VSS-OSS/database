@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.ExamServiceReqExecute.AllowToEditIcdName','0','Cấu hình có cho phép sửa,xóa tên ICD được thiết lập trong danh mục hay không. 0-có,1-không.Mặc định=0','HIS.Desktop.Plugins.ExamServiceReqExecute');

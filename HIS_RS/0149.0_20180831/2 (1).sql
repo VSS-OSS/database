@@ -1,0 +1,105 @@
+CREATE OR REPLACE PACKAGE PKG_UPDATE_SERE_SERV__SERVICE AS
+
+  /*
+  VERSION: 2.0
+  MODIFIER: TIENNV
+  MODIFY_TIME: 15/08/2018
+  DESCRIPTION: CAP NHAT SERE_SERV LIEN QUAN DEN SERVICE
+  */
+
+  PROCEDURE PRO_UPDATE_SERE_SERV__SERVICE(P_IS_UPDATE_SERE_SERV    NUMBER,
+                                          P_ID                     HIS_SERVICE.ID%TYPE,
+                                          P_SERVICE_CODE           V_HIS_SERVICE.SERVICE_CODE%TYPE,
+                                          P_SERVICE_NAME           V_HIS_SERVICE.SERVICE_NAME%TYPE,
+                                          P_HEIN_SERVICE_BHYT_CODE V_HIS_SERVICE.HEIN_SERVICE_BHYT_CODE%TYPE,
+                                          P_HEIN_SERVICE_BHYT_NAME V_HIS_SERVICE.HEIN_SERVICE_BHYT_NAME%TYPE,
+                                          P_HEIN_ORDER             V_HIS_SERVICE.HEIN_ORDER%TYPE,
+                                          P_SERVICE_TYPE_ID        V_HIS_SERVICE.SERVICE_TYPE_ID%TYPE,
+                                          P_SERVICE_UNIT_ID        V_HIS_SERVICE.SERVICE_UNIT_ID%TYPE,
+                                          P_HEIN_SERVICE_TYPE_ID   V_HIS_SERVICE.HEIN_SERVICE_TYPE_ID%TYPE,
+                                          P_ACTIVE_INGR_BHYT_CODE  V_HIS_SERVICE.ACTIVE_INGR_BHYT_CODE%TYPE,
+                                          P_ACTIVE_INGR_BHYT_NAME  V_HIS_SERVICE.ACTIVE_INGR_BHYT_NAME%TYPE,
+                                          P_SPECIALITY_CODE        V_HIS_SERVICE.SPECIALITY_CODE%TYPE,
+                                          P_HST_BHYT_CODE          V_HIS_SERVICE.HEIN_SERVICE_TYPE_BHYT_CODE%TYPE,
+                                          P_PACS_TYPE_CODE         V_HIS_SERVICE.PACS_TYPE_CODE%TYPE,
+                                          P_MODIFIER               HIS_SERE_SERV.MODIFIER%TYPE,
+                                          P_RESULT                 OUT NUMBER);
+
+END PKG_UPDATE_SERE_SERV__SERVICE;
+
+/
+
+
+CREATE OR REPLACE PACKAGE BODY PKG_UPDATE_SERE_SERV__SERVICE IS
+
+  -- PRIVATE TYPE DECLARATIONS
+  TYPE T_TREATMENT_ID IS TABLE OF NUMBER;
+  V_TREATMENT_ID T_TREATMENT_ID;
+
+  PROCEDURE PRO_UPDATE_SERE_SERV__SERVICE(P_IS_UPDATE_SERE_SERV    NUMBER,
+                                          P_ID                     HIS_SERVICE.ID%TYPE,
+                                          P_SERVICE_CODE           V_HIS_SERVICE.SERVICE_CODE%TYPE,
+                                          P_SERVICE_NAME           V_HIS_SERVICE.SERVICE_NAME%TYPE,
+                                          P_HEIN_SERVICE_BHYT_CODE V_HIS_SERVICE.HEIN_SERVICE_BHYT_CODE%TYPE,
+                                          P_HEIN_SERVICE_BHYT_NAME V_HIS_SERVICE.HEIN_SERVICE_BHYT_NAME%TYPE,
+                                          P_HEIN_ORDER             V_HIS_SERVICE.HEIN_ORDER%TYPE,
+                                          P_SERVICE_TYPE_ID        V_HIS_SERVICE.SERVICE_TYPE_ID%TYPE,
+                                          P_SERVICE_UNIT_ID        V_HIS_SERVICE.SERVICE_UNIT_ID%TYPE,
+                                          P_HEIN_SERVICE_TYPE_ID   V_HIS_SERVICE.HEIN_SERVICE_TYPE_ID%TYPE,
+                                          P_ACTIVE_INGR_BHYT_CODE  V_HIS_SERVICE.ACTIVE_INGR_BHYT_CODE%TYPE,
+                                          P_ACTIVE_INGR_BHYT_NAME  V_HIS_SERVICE.ACTIVE_INGR_BHYT_NAME%TYPE,
+                                          P_SPECIALITY_CODE        V_HIS_SERVICE.SPECIALITY_CODE%TYPE,
+                                          P_HST_BHYT_CODE          V_HIS_SERVICE.HEIN_SERVICE_TYPE_BHYT_CODE%TYPE,
+                                          P_PACS_TYPE_CODE         V_HIS_SERVICE.PACS_TYPE_CODE%TYPE,
+                                          P_MODIFIER               HIS_SERE_SERV.MODIFIER%TYPE,
+                                          P_RESULT                 OUT NUMBER) AS
+  
+  BEGIN
+    IF P_IS_UPDATE_SERE_SERV = 1 THEN
+      SELECT DISTINCT (TDL_TREATMENT_ID) BULK COLLECT
+        INTO V_TREATMENT_ID
+        FROM HIS_SERE_SERV
+       WHERE (IS_DELETE IS NULL OR IS_DELETE <> 1)
+         AND SERVICE_ID = P_ID;
+    ELSE
+      SELECT ID BULK COLLECT
+        INTO V_TREATMENT_ID
+        FROM HIS_TREATMENT
+       WHERE IS_ACTIVE = 1;
+    END IF;
+  
+    IF V_TREATMENT_ID.COUNT > 0 THEN
+    
+      FORALL i IN V_TREATMENT_ID.FIRST .. V_TREATMENT_ID.LAST
+        UPDATE HIS_SERE_SERV
+           SET TDL_SERVICE_CODE           = P_SERVICE_CODE,
+               TDL_SERVICE_NAME           = P_SERVICE_NAME,
+               TDL_HEIN_SERVICE_BHYT_CODE = P_HEIN_SERVICE_BHYT_CODE,
+               TDL_HEIN_SERVICE_BHYT_NAME = P_HEIN_SERVICE_BHYT_NAME,
+               TDL_HEIN_ORDER             = P_HEIN_ORDER,
+               TDL_SERVICE_TYPE_ID        = P_SERVICE_TYPE_ID,
+               TDL_SERVICE_UNIT_ID        = P_SERVICE_UNIT_ID,
+               TDL_HEIN_SERVICE_TYPE_ID   = P_HEIN_SERVICE_TYPE_ID,
+               TDL_ACTIVE_INGR_BHYT_CODE  = P_ACTIVE_INGR_BHYT_CODE,
+               TDL_ACTIVE_INGR_BHYT_NAME  = P_ACTIVE_INGR_BHYT_NAME,
+               TDL_SPECIALITY_CODE        = P_SPECIALITY_CODE,
+               TDL_HST_BHYT_CODE          = P_HST_BHYT_CODE,
+               TDL_PACS_TYPE_CODE         = P_PACS_TYPE_CODE,
+               MODIFIER                   = P_MODIFIER
+         WHERE (IS_DELETE IS NULL OR IS_DELETE <> 1)
+           AND SERVICE_ID = P_ID
+           AND TDL_TREATMENT_ID IN V_TREATMENT_ID(i);
+      COMMIT;
+      P_RESULT := 1;
+    END IF;
+  EXCEPTION
+    WHEN OTHERS THEN
+      P_RESULT := 0;
+      ROLLBACK;
+      PRO_INSERT_DB_LOG('PKG_UPDATE_SERE_SERV__SERVICE',
+                        SQLCODE || ':' || SQLERRM || ':',
+                        'ERROR');
+  END PRO_UPDATE_SERE_SERV__SERVICE;
+END PKG_UPDATE_SERE_SERV__SERVICE;
+
+/

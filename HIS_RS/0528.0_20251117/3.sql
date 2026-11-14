@@ -1,0 +1,8 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,CONFIG_CODE, MODULE_LINKS)
+SELECT 'MOS.HIS_ANTIBIOTIC_REQ.GET_BY_DATE', '',
+'Mô tả: Lấy phiếu yêu cầu sử dụng kháng sinh theo'|| CHR(13) || CHR(10) ||
+'1: Lấy theo ngày dự trù' || CHR(13) || CHR(10) ||
+'Khác 1: lấy theo ngày y lệnh', '01204',  ''
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_ANTIBIOTIC_REQ.GET_BY_DATE');
+COMMIT;

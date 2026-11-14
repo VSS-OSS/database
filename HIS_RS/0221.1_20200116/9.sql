@@ -1,0 +1,5 @@
+INSERT INTO "HIS_RS"."HIS_ROOM_TYPE_MODULE" (ROOM_TYPE_ID, MODULE_LINK) VALUES ('6', 'HIS.Desktop.Plugins.SessionInfo');
+----------------------------------
+
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.AssignPrescription.OutStockListItemInCaseOfNoStockChosenOption','1','Tùy chọn hiển thị danh mục thuốc/vật tư khi kê ngoài kho trong trường hợp không chọn kho. 1: Hiển thị toàn bộ danh mục thuốc vật tư và không hiển thị tồn. 2: Hiển thị thông tin thuốc/vật tư theo dữ liệu khả dụng ở tất cả các nhà thuốc','HIS.Desktop.Plugins.AssignPrescriptionPK');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.ShowDecimalOption','1','0: Luôn hiển thị số chữ số phần thập phân cố định theo key cấu hình tài khoản CONFIG_KEY__DESKTOP_COMMON_NUMBER_SEPERATE. 1: Chỉ hiển thị phần thập phân nếu có giá trị thập phân, và hiển thị số chữ số thập phân theo key cấu hình tài khoản CONFIG_KEY__DESKTOP_COMMON_NUMBER_SEPERATE, nếu không có giá trị thập phân thì không hiển thị','');

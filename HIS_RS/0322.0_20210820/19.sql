@@ -1,0 +1,28 @@
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('01','Vắc xin phòng Lao');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('02','Vắc xin phòng Viêm gan B');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('03','Vắc xin phòng 6 bệnh: Ho gà, bạch hầu, uốn ván, bại liệt, viêm gan B và các bệnh do HIB');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('04','Vắc xin phòng 5 bệnh: Ho gà, bạch hầu, uốn ván, bại liệt và các bệnh do HIB');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('05','Vắc xin phòng sởi');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('06','Vắc xin phòng 3 bệnh: Sởi, quai bị, rubella');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('07','Vắc xin phòng viêm gan A');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('08','Vắc xin phòng viêm gan A+B');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('09','Vắc xin phòng thủy đậu');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('10','Vắc xin phòng viêm màng não, viêm phổi, nhiễm khuẩn huyết, viêm tai giữa do H. Influenzae không định tuýp.');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('11','Vắc xin phòng viêm màng não do não mô cầu B+C');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('12','Vắc xin phòng viêm màng não mô cầu ACYW');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('13','Vắc xin phòng viêm não Nhật Bản B');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('14','Vắc xin phòng tiêu chảy do Rota virus');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('15','Vắc xin phòng cúm');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('16','Vắc xin phòng ung thư cổ tử cung');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('17','Vắc xin phòng thương hàn');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('18','Vắc xin phòng uốn ván');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('19','Vắc xin phòng dại');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('20','Vắc xin phòng bạch hầu – ho gà – uốn ván');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('21','Vắc xin phòng bạch hầu – ho gà – uốn ván – bại liệt');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('22','Vắc xin phòng uốn ván – bạch hầu');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('23','Vắc xin phòng bệnh tả');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('24','Vắc xin phòng HIB');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('25','Vắc xin phòng bệnh sốt vàng');
+insert into his_vaccine_type(vaccine_type_code, vaccine_type_name) values ('26','Huyết thanh uốn ván');
+
+COMMIT;

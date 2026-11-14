@@ -1,0 +1,15 @@
+--Chay bang account sys
+
+CREATE SMALLFILE TABLESPACE "LIS_RS"
+ DATAFILE
+ 'LIS_RS' SIZE 100M AUTOEXTEND ON NEXT 100M
+ LOGGING
+ DEFAULT NOCOMPRESS
+ ONLINE
+ EXTENT MANAGEMENT LOCAL AUTOALLOCATE
+ SEGMENT SPACE MANAGEMENT AUTO;
+ 
+create user "LIS_RS" identified by LIS_RS profile "DEFAULT" account unlock default tablespace  "LIS_RS" temporary tablespace "TEMP";
+        
+grant "RAW_SCHEMA_ROLE" to "LIS_RS";
+grant UNLIMITED TABLESPACE to "LIS_RS";

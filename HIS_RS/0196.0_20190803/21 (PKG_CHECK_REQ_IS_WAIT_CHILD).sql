@@ -1,0 +1,90 @@
+CREATE OR REPLACE PACKAGE PKG_CHECK_REQ_IS_WAIT_CHILD IS
+
+  /*
+  VERSION: 1.0
+  MODIFIER: NINHDD
+  MODIFY_TIME: 06/05/2019
+  DESCRIPTION: DA HOAN THANH CAC Y LENH PHAT SINH(CLS) HAY CHUA
+  */
+
+  PROCEDURE PRO_EXECUTE;
+
+END PKG_CHECK_REQ_IS_WAIT_CHILD;
+
+/
+
+
+CREATE OR REPLACE PACKAGE BODY PKG_CHECK_REQ_IS_WAIT_CHILD IS
+  TYPE T_SERVICE_REQ_IDS IS TABLE OF HIS_SERVICE_REQ.ID%TYPE;
+
+  PROCEDURE PRO_EXECUTE AS
+    V_TIME_NOW NUMBER;
+    V_REQ_ID_1 T_SERVICE_REQ_IDS := T_SERVICE_REQ_IDS();
+    V_REQ_ID_2 T_SERVICE_REQ_IDS := T_SERVICE_REQ_IDS();
+    V_EXISTS   NUMBER;
+  BEGIN
+    --1. Lay gio hien tai (sysdate)
+    EXECUTE IMMEDIATE 'SELECT TO_NUMBER(TO_CHAR(SYSDATE, ''YYYYMMDDHH24MISS'')) FROM DUAL'
+      INTO V_TIME_NOW;
+  
+    --Lui 2s tranh th insert trong 1% giay
+    V_TIME_NOW := V_TIME_NOW - 2;
+    PRO_INSERT_DB_LOG('PKG_CHECK_REQ_IS_WAIT_CHILD',
+                      'LOG BAT DAU V_TIME_NOW:' || V_TIME_NOW,
+                      'PRO_EXECUTE');
+  
+    --2. Lay tat ca du lieu trong HIS_SERE_IS_WAIT_CHILD co create_time < gio hien tai  
+    --3. Thuc hien vong lap xu ly voi tung service_req_id 
+    FOR ITEM IN (SELECT DISTINCT (SERVICE_REQ_ID)
+                   FROM HIS_SERE_IS_WAIT_CHILD
+                  WHERE CREATE_TIME < V_TIME_NOW) LOOP
+      SELECT COUNT(1)
+        INTO V_EXISTS
+        FROM HIS_SERVICE_REQ
+       WHERE PARENT_ID = ITEM.SERVICE_REQ_ID
+         AND (IS_NO_EXECUTE IS NULL OR IS_NO_EXECUTE <> 1)
+         AND SERVICE_REQ_STT_ID IN (1, 2)
+         AND IS_DELETE = 0
+         AND SERVICE_REQ_TYPE_ID NOT IN (6, 7, 14, 15, 16, 17); -- ko tinh don thuoc/vat tu, giuong, suat an
+    
+      IF V_EXISTS = 0 THEN
+        --DUA SERVICE_REQ_ID VAO <<danh sach 1>>
+        V_REQ_ID_1.EXTEND;
+        V_REQ_ID_1(V_REQ_ID_1.LAST) := ITEM.SERVICE_REQ_ID;
+      ELSE
+        --DUA SERVICE_REQ_ID VAO <<danh sach 2>>
+        V_REQ_ID_2.EXTEND;
+        V_REQ_ID_2(V_REQ_ID_2.LAST) := ITEM.SERVICE_REQ_ID;
+      END IF;
+    END LOOP;
+  
+    --4. Ket thuc vong lap, update cho 2 danh sach
+    IF V_REQ_ID_1.COUNT > 0 THEN
+      FORALL I IN V_REQ_ID_1.FIRST .. V_REQ_ID_1.LAST
+        UPDATE HIS_SERVICE_REQ
+           SET IS_WAIT_CHILD = NULL
+         WHERE ID = V_REQ_ID_1(I)
+           AND IS_WAIT_CHILD IS NOT NULL;
+      COMMIT;
+    END IF;
+  
+    IF V_REQ_ID_2.COUNT > 0 THEN
+      FORALL I IN V_REQ_ID_2.FIRST .. V_REQ_ID_2.LAST
+        UPDATE HIS_SERVICE_REQ
+           SET IS_WAIT_CHILD = 1
+         WHERE ID = V_REQ_ID_2(I)
+           AND IS_WAIT_CHILD IS NULL;
+      COMMIT;
+    END IF;
+  
+    --5. Xoa cac du lieu vua xu ly
+    DELETE FROM HIS_SERE_IS_WAIT_CHILD WHERE CREATE_TIME < V_TIME_NOW;
+    COMMIT;
+  EXCEPTION
+    WHEN OTHERS THEN
+      PRO_INSERT_DB_LOG('PKG_CHECK_REQ_IS_WAIT_CHILD',
+                        SQLCODE || ':' || SQLERRM || ':' || ' V_TIME_NOW:' || V_TIME_NOW,
+                        'ERROR OTHERS PRO_EXECUTE');
+  END PRO_EXECUTE;
+END PKG_CHECK_REQ_IS_WAIT_CHILD;
+/

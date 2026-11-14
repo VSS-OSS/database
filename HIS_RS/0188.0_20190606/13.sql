@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('MOS.HIS_SERE_SERV.ALLOW_ASSIGN_PRICE', '0', '1: Cho phép người dùng nhập giá khi chỉ địnhh dịch vụ (áp dụng với gói dịch vụ hoặc dịch vụ phẫu thuật)');

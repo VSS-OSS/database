@@ -1,0 +1,3 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.ImpMestCreate.ChangeInterface','0',('Thay đổi giao diện màn hình nhập thuốc vật tư.' || CHR(13) || CHR(10) || 
+'1: Thứ tự nhập thông tin: "Số lượng" -> "Giá gốc" -> "VAT"' || CHR(13) || CHR(10) || 
+'0: Thứ tự nhập thông tin: "Số lượng" -> "Tổng tiền chưa VAT" -> "VAT"'),'HIS.Desktop.Plugins.ImpMestCreate');

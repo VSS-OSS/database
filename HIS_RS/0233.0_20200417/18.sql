@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('EMR.Desktop.DocumentViewer.IsNotShowingSignInformation','0','có ẩn trang thông tin ký hay không.1: Không hiển thị thông tin ký ở màn hình hiển thị văn bản.giá trị khác có hiển thị','');

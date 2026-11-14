@@ -1,0 +1,2 @@
+INSERT INTO HIS_MEDICINE_GROUP(ID, MEDICINE_GROUP_CODE, MEDICINE_GROUP_NAME) values (10,'HCGN','Thuốc có chứa dược chất gây nghiện');
+INSERT INTO HIS_MEDICINE_GROUP(ID, MEDICINE_GROUP_CODE, MEDICINE_GROUP_NAME) values (11,'HCHT','Thuốc có chứa dược chất hướng thần');

@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('MRS.IS_NEGATIVE_AMOUNT_ELIMINATION', '0', '1: Báo cáo MRS105 sẽ bổ sung thêm phần xử lý gộp các lô có cùng giá và loại để "khử" các dòng bị âm do lỗi dữ liệu');

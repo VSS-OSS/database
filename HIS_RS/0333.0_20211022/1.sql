@@ -1,0 +1,4 @@
+ALTER TABLE HIS_TRANS_REQ 
+ADD (BANK_JSON_DATA VARCHAR2(4000) );
+
+COMMENT ON COLUMN HIS_TRANS_REQ.BANK_JSON_DATA IS 'Du lieu ngan hang gui trong truong hop thanh toan QR';

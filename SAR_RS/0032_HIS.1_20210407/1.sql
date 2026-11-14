@@ -1,0 +1,5 @@
+ -- them bao cao mrs296a
+ insert into sar_report_type (report_type_code,report_type_name,dll_code) select 'MRS00296a',report_type_name,'MRS00296' from sar_Report_type where report_type_code='MRS00296';
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00296a'),'MRS00296a01','Thu tiền các phòng khám','{"FILE_NAME":"MRS00296_ThuTienTheoCacPhongKham.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\MRS00296_ThuTienTheoCacPhongKham.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS00296a01') ;
+insert into sar_rety_fofi  (report_type_id,form_field_id,num_order,description,json_output,is_require)  select (select id from sar_report_type where report_type_code='MRS00296a'),form_field_id,num_order,description,json_output,is_require from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code='MRS00296');
+commit;

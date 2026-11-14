@@ -1,0 +1,5 @@
+update his_config set key = 'MOS.HIS_TREATMENT.CHECK_PREVIOUS_DEBT_OPTION', description = 'Có hiển thị cảnh báo hồ sơ điều trị cũ còn nợ viện phí hay không' || CHR(13) || CHR(10) ||
+'1: Hiển thị cảnh báo' || CHR(13) || CHR(10) ||
+'2: Hiển thị chặn đối với hồ sơ BHYT còn nợ viện phí' || CHR(13) || CHR(10) ||
+'0 hoặc không khai báo: Không hiển thị cảnh báo'  where key = 'MOS.HIS_TREATMENT.IS_CHECK_PREVIOUS_DEBT';
+

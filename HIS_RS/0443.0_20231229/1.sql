@@ -1,0 +1,7 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,CONFIG_CODE, MODULE_LINKS) 
+SELECT 'MOS.HIS_TREATMENT_FINISH_DHST_REQUIRED_WEIGHT', '', 
+'Bắt buộc nhập cân nặng khi kết thúc điều trị hay không'|| CHR(13) || CHR(10) ||
+'1-  bắt buộc nhập' || CHR(13) || CHR(10) ||
+'Khác 1 -Không bắt buộc', '01084',  'HIS.Desktop.Plugins.TreatmentFinish'
+FROM DUAL 
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_TREATMENT_FINISH_DHST_REQUIRED_WEIGHT');

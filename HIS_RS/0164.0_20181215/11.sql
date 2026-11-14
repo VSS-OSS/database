@@ -1,0 +1,9 @@
+--chạy tay lưu ý
+--thêm 1 số constraint vào các bảng đã có dữ liệu. Nếu constraint nào bị lỗi thì báo lại TiếnCB để được hỗ trợ
+ALTER TABLE "HIS_RS"."HIS_EXECUTE_ROOM" ADD CONSTRAINT "HIS_EXECUTE_ROOM_CHK1" CHECK (MAX_REQUEST_BY_DAY >= 0) ENABLE;
+ALTER TABLE "HIS_RS"."HIS_EXECUTE_ROOM" ADD CONSTRAINT "HIS_EXECUTE_ROOM_CHK2" CHECK (MAX_REQ_BHYT_BY_DAY >= 0) ENABLE;
+ALTER TABLE "HIS_RS"."HIS_EXECUTE_ROOM" ADD CONSTRAINT "HIS_EXECUTE_ROOM_CHK3" CHECK (NUM_ORDER >= 0) ENABLE;
+ALTER TABLE "HIS_RS"."HIS_EXECUTE_ROOM" ADD CONSTRAINT "HIS_EXECUTE_ROOM_CHK4" CHECK (AVERAGE_ETA >= 0) ENABLE;
+
+
+--kết thúc: không viết tiếp vào script này để dễ theo dõi cho người thực hiện

@@ -1,0 +1,8 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,CONFIG_CODE, MODULE_LINKS) 
+SELECT 'MOS.EXPORT_XML.XML_CHECK_IN.PATIENT_TYPE_CODES', (SELECT LISTAGG(PATIENT_TYPE_CODE, '|') WITHIN GROUP (ORDER BY PATIENT_TYPE_CODE)
+FROM HIS_PATIENT_TYPE), 
+'Cấu hình đối tượng bệnh nhân xuất XML check-in khi có thiết lập tự động xuất XML theo cấu hình MOS.EXPORT_XML.IS_AUTO_EXPORT_XML_CHECK_IN.'|| CHR(13) || CHR(10) ||
+'Giá trị là mã đối tượng bệnh nhân phân cách nhau bởi dấu gạch đứng(|)', 
+'01080',  'HIS.Desktop.Plugins.ExecuteRoom,HIS.Desktop.Plugins.AssignService'
+FROM DUAL 
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.EXPORT_XML.XML_CHECK_IN.PATIENT_TYPE_CODES');

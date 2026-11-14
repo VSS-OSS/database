@@ -1,0 +1,5 @@
+BEGIN
+
+DBMS_SCHEDULER.enable(name=>'"HIS_RS"."J_CHECK_STOCK_INVENTORY"');
+END; 
+/

@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('MOS.HIS_SERVICE_REQ.IS_ALLOWING_PROCESSING_SUBCLINICAL_AFTER_LOCKING_TREATMENT', '0', 'Cho phép xử lý chỉ định CLS sau khi khóa hồ sơ điều trị hay không. 1: Cho phép. Khác 1: Không cho phép');

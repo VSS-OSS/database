@@ -1,0 +1,4 @@
+ALTER TABLE HIS_SERVICE_REQ 
+ADD (IS_REQUEST_SKIN_CARE NUMBER(2) );
+
+COMMENT ON COLUMN HIS_SERVICE_REQ.IS_REQUEST_SKIN_CARE IS '1-Nhan chi dan ho tro dieu tri bang cac san pham cham soc da';

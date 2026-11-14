@@ -1,0 +1,1 @@
+UPDATE HIS_CONFIG SET DEFAULT_VALUE = 1 WHERE KEY = 'HIS.Desktop.TransactionBillSelect';

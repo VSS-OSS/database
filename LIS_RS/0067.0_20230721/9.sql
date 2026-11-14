@@ -1,0 +1,1 @@
+drop type "LIS_RS"."T_RESULT";

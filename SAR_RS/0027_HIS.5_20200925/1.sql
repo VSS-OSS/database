@@ -1,0 +1,3 @@
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000416', 'Sơ kết bệnh án trước phẫu thuật (Biểu mẫu khác)', '20', 'Mps000416_SoKetBenhAnTruocPhauThuat');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000417', 'Sơ kết bệnh án trước thủ thuật (Biểu mẫu khác)', '20', 'Mps000417_SoKetBenhAnTruocThuThuat');
+COMMIT;

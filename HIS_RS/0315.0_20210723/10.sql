@@ -1,0 +1,5 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION, MODULE_LINKS) VALUES ('MOS.HIS_EXP_MEST.SPECIAL_MEDICINE_NUM_ORDER_OPTION', '0', 'Tùy chọn đánh số đối với phiếu lĩnh/trả các thuốc đặc biệt' || CHR(13) || CHR(10) || CHR(13) || CHR(10) ||
+'- 1: Đánh số đối với các phiếu lĩnh (trả) thuốc gây nghiện/ hướng thần và thuốc độc căn cứ theo khoa yêu cầu, năm yêu cầu. Thuốc độc và thuốc gây nghiện/hướng thần sẽ được đánh thành 2 dãy. Khi bật giá trị này thì khi kê, đơn sẽ được tự động tách để đảm bảo đơn chỉ chứa thuốc gây nghiện/hướng thần hoặc thuốc độc hoặc các thuốc/vật tư khác chứ không cho phép đơn chứa hơn một loại trong ba loại đó.' || CHR(13) || CHR(10) ||
+'- 0: Không đánh số', 'HIS.Desktop.Plugins.ExpMestAggregate,HIS.Desktop.Plugins.ImpMestAggregate,HIS.Desktop.Plugins.AssignPrescriptionPK');
+
+COMMIT;

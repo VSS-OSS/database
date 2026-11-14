@@ -1,0 +1,2 @@
+INSERT INTO HIS_CONFIG (KEY,VALUE,DEFAULT_VALUE,DESCRIPTION) VALUES 
+('HIS.Desktop.Plugins.ExamServiceReqExecute.AutoSetIsMainForAdditionExam','','','- 1: Tự động cập nhật công khám xử trí khám thêm là công khám chính'  || CHR(13) || CHR(10) || '- khác 1: Không tự động cập nhật');

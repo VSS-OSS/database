@@ -1,0 +1,4 @@
+delete from HIS_CONFIG where key='HIS.DESKTOP.AUTO_CHECK_PRINT_BORDEREAU_BY_TREATMENT_TYPE';
+
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.DESKTOP.AUTO_CHECK_PRINT_BORDEREAU_BY_PATIENT_TYPE ','','Tự động check in bảng kê ở màn hình kết thúc điều trị ở xử lý khám và kết thúc điều trị theo đối tượng bệnh nhân ngăn cách nhau bởi dấu "," VD: 01,02,03)');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS_DESKTOP_REGISTER__ROOM_CODES__PATIENT_TYPE ','','Tiếp đón 2: khai báo các mã phòng tiếp đón cho phép chọn đối tượng thanh toán khi đăng ký khám. Các phòng ngăn cách nhau bởi dấu ,');

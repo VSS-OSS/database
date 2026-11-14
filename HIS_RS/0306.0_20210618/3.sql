@@ -1,0 +1,3 @@
+INSERT INTO HIS_EMR_FORM (EMR_FORM_CODE, EMR_FORM_NAME) VALUES ('PXNVKL', 'Phiếu xét nghiệm vi khuẩn lao');
+INSERT INTO HIS_EMR_FORM (EMR_FORM_CODE, EMR_FORM_NAME) VALUES ('PXNVKLMM', 'Phiếu xét nghiệm vi khuẩn lao 1 mặt');
+COMMIT;

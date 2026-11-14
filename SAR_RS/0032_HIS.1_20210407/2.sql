@@ -1,0 +1,6 @@
+ -- them bao cao mrs062a
+ insert into sar_report_type (report_type_code,report_type_name,dll_code) select 'MRS00062a',report_type_name,'MRS00062' from sar_Report_type where report_type_code='MRS00062';
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00062a'),'MRS00062a01','Báo cáo tình hình ngày','{"FILE_NAME":"MRS00062_BaoCaoTinhHinhNgay.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\MRS00062_BaoCaoTinhHinhNgay.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS00062a01') ;
+insert into sar_rety_fofi  (report_type_id,form_field_id,num_order,description,json_output,is_require)  select (select id from sar_report_type where report_type_code='MRS00062a'),form_field_id,num_order,description,json_output,is_require from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code='MRS00062');
+update sar_rety_fofi set  json_output = replace(json_output,'DATE_OF_WEEK','IN_TIME'),form_field_id=(select id from sar_form_field where form_field_code='FTHIS000035') where form_field_id=(select id from sar_form_field where form_field_code='FTHIS000001') and report_type_id=(select id from sar_report_type where report_type_code='MRS00062a');
+commit;

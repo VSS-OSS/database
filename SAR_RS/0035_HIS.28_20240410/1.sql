@@ -1,0 +1,15 @@
+ --them bieu bao cao
+insert into SAR_REPORT_TYPE(REPORT_TYPE_CODE,REPORT_TYPE_NAME,DESCRIPTION) values('TKB0000019','Báo cáo chi tiết xuất đơn Nhà thuốc','');
+ --them mau chi tiet TKB0000019
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'TKB0000019'),'TKB000001901','Báo cáo chi tiết xuất đơn Nhà thuốc','{"FILE_NAME":"TKB0000019_Báo cáo chi tiết xuất đơn Nhà thuốc.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\TKB0000019_Báo cáo chi tiết xuất đơn Nhà thuốc.xlsx","EXTENSION":""}' from dual where not exists (select 1 from sar_report_template where report_template_code = 'TKB0000019');
+commit;
+ -- them dieu kien loc TKB0000019
+INSERT INTO SAR_RETY_FOFI (REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) SELECT (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'TKB0000019' ), (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000001'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'TKB0000019') ), '', '"TIME_FROM":{0},"TIME_TO":{1}', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM SAR_RETY_FOFI WHERE (REPORT_TYPE_ID = (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'TKB0000019') AND FORM_FIELD_ID = (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000001') AND JSON_OUTPUT like '%"TIME_FROM":{0},"TIME_TO":{1}%'));
+
+ --them dieu kien loc TKB0000019
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'TKB0000019'),(select id from sar_form_field where form_field_code = 'FTHIS000016'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'TKB0000019')),'loại phiếu','"EXP_MEST_TYPE_IDs":{0}_OUTPUT0:01,02,03','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'TKB0000019') and json_output like '"EXP_MEST_TYPE_IDs":{0}%');
+commit;
+
+ --them dieu kien loc TKB0000019
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'TKB0000019'),(select id from sar_form_field where form_field_code = 'FTHIS000016'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'TKB0000019')),'kho','"MEDI_STOCK_IDs":{0}_OUTPUT0:KCT','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'TKB0000019') and json_output like '"MEDI_STOCK_IDs":{0}%');
+commit;

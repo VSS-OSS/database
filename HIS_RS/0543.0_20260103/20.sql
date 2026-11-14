@@ -1,0 +1,4 @@
+ALTER TABLE HIS_MEDICINE_TYPE 
+ADD (SUPPLIER_IDS VARCHAR2(500) );
+
+COMMENT ON COLUMN HIS_MEDICINE_TYPE.SUPPLIER_IDS IS 'Danh sach nha cung cap phan cach nhau boi dau phay(,)';

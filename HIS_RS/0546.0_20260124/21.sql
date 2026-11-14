@@ -1,0 +1,2 @@
+update his_medicine me set TDL_DOCUMENT_NUMBER =(select imp.document_number from HIS_IMP_MEST imp where imp.imp_mest_code = me.tdl_imp_mest_code) where me.tdl_document_number is null;commit;
+update his_material ma set TDL_DOCUMENT_NUMBER =(select imp.document_number from HIS_IMP_MEST imp where imp.imp_mest_code = ma.tdl_imp_mest_code) where ma.tdl_document_number is null;commit;

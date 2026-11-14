@@ -1,0 +1,3 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES  ('HIS.EXECUTE_ROOM.CALL_PATIENT_NAME__DISABLE','0','Có đọc tên bệnh nhân ở phòng xử lý hay không ?
+1 :  Không
+0 : Có');

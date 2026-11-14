@@ -1,0 +1,5 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+INSERT INTO HIS_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION, MODULE_LINKS) VALUES ('HIS.Desktop.Plugins.AssignPrescription.OutStockListItemInCaseOfNoStockChosenOption', '1', 'Tùy chọn hiển thị danh mục thuốc/vật tư khi kê ngoài kho trong trường hợp không chọn kho. 1: Hiển thị toàn bộ danh mục thuốc vật tư và không hiển thị tồn. 2: Hiển thị thông tin thuốc/vật tư theo dữ liệu khả dụng ở tất cả các nhà thuốc', 'HIS.Desktop.Plugins.AssignPrescriptionPK');
+
+INSERT INTO HIS_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION, MODULE_LINKS) VALUES ('HIS.Desktop.Plugins.AssignService.ShowDefaultExecuteRoom', '0', '1: Hiển thị phòng xử lý mặc định ở màn hình chỉ định dịch vụ (nếu có nhiều hơn 1 phòng thì hiển thị ưu tiên theo: cùng phòng làm việc --> cùng khoa --> cùng chi nhánh). 0: Không hiển thị mặc định', 'HIS.Desktop.Plugins.AssignService');

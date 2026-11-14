@@ -1,0 +1,2 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.AssignPrescription.DefaultDrugStoreCode','','Kê đơn ngoài kho mặc định hiển thị nhà thuốc.Nếu có cấu hình mặc định nhà thuốc, thì điền mã kho của nhà thuốc vào key này. Còn nếu điền null thì được hiểu là ko mặc định chọn nhà thuốc');
+delete from HIS_CONFIG where key='HIS.Desktop.Plugins.AssignPrescription.IsChooseDrugstore';

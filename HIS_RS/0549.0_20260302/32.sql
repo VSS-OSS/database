@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_MACHINE_INSPECTION" add constraint HIS_MACHINE_INSPECTION_FK1 foreign key("MACHINE_ID") references "HIS_MACHINE"("ID");

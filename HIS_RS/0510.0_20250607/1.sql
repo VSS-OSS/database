@@ -1,0 +1,2 @@
+INSERT INTO HIS_EINVOICE_TYPE (ID, EINVOICE_TYPE_CODE, EINVOICE_TYPE_NAME, DESCRIPTION) VALUES (8, '08', 'MINVOICE', '<Địa chỉ webservice>|<mã đơn vị>. VD: https://hoadon.minvoice.com.vn/|VP');
+COMMIT;

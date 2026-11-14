@@ -1,0 +1,2 @@
+INSERT INTO HIS_EXE_SERVICE_MODULE (ID,EXE_SERVICE_MODULE_NAME,MODULE_LINK)
+VALUES  (7,'Xử lý xét nghiệm','HIS.Desktop.Plugins.TestServiceExecute');

@@ -1,0 +1,8 @@
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000403', 'Bản cam kết nằm giường tự nguyện (Biểu mẫu khác)', '20', 'Mps000403_BanCamKetNamGiuongTuNguyen');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000404', 'Phiếu chuẩn bị và bàn giao người bệnh trước PTTT (Biểu mẫu khác)', '20', 'Mps000404_PhieuChuanBiBanGiaoNguoiBenhPTTT');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000405', 'Phiếu khai thác tiền sử dị ứng (Biểu mẫu khác)', '20', 'Mps000405_PhieuKhaiThacTienSuDiUng');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000406', 'Phiếu xét nghiệm đường máu mao mạch (Biểu mẫu khác)', '20', 'Mps000406_PhieuXetNghiemDuongMauMaoMach');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000407', 'Phiếu khám bệnh - Chuyển khám phòng PTTT (Biểu mẫu khác)', '20', 'Mps000407_PhieuKhamBenhChuyenKhamPhongPTTT');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000408', 'Bảng kiểm an toán phẫu thuật (Biểu mẫu khác)', '20', 'Mps000408_BangKiemAnToanPhauThuat');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000409', 'Phiếu sàng lọc dinh dưỡng người bệnh (Biểu mẫu khác)', '20', 'Mps000409_PhieuSangLocDinhDuongNguoiBenh');
+COMMIT;

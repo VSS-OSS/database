@@ -1,0 +1,1 @@
+INSERT INTO "HIS_RS"."HIS_PAY_FORM" (PAY_FORM_CODE, PAY_FORM_NAME) VALUES ('05', 'Quẹt thẻ ngân hàng');

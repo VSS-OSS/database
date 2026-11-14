@@ -1,0 +1,4 @@
+ INSERT INTO HIS_CONFIG (KEY,VALUE,DEFAULT_VALUE,DESCRIPTION) VALUES  ('HIS.Desktop.Plugins.DepositService.HideServiceCheckbox.AutoCheckAndDisableOption','','',
+ 'Cấu hình tự động tích và disable các check “Ẩn dịch vụ BHYT”, “Ẩn dịch vụ không có chi phí” và “Ẩn dịch vụ không có chi phí bệnh nhân trả” tại chức năng Tạm ứng dịch vụ' || CHR(13) || CHR(10) || 
+'- 1: Luôn tick “Ẩn dịch vụ BHYT”, “Ẩn dịch vụ không có chi phí”, “Ẩn dịch vụ không có chi phí bệnh nhân trả” và disable không cho sửa.' || CHR(13) || CHR(10) || 
+'- Khác 1: Enable check và mặc định hiển thị theo trạng thái sử dụng trước đó.');

@@ -1,0 +1,2 @@
+-- them mau bao cao tkb00021
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) values((select id from sar_report_type where report_type_code = 'TKB00021'),'TKB0002102','chi tiết khám cấp cứu','{"FILE_NAME":"TKB0002101_HoatDongChuyenMon.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\TKB0002101_HoatDongChuyenMon.xlsx","EXTENSION":""}');

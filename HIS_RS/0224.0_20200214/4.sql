@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('MOS.HIS_SERVICE_REQ.SPLIT_STAR_MARK_PRESCRIPTION','0','1: Tách đơn thuốc/phiếu lĩnh thuốc dấu sao. Giá trị khác: Không tách','');

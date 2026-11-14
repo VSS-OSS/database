@@ -1,0 +1,3 @@
+INSERT INTO HIS_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('MOS.HIS_TREATMENT.DO_NOT_ALLOW_DELETING_IF_EXIST_TRANSACTION', '1', '1: Cấu hình không cho phép xóa hồ sơ điều trị trong trường hợp có tồn tại giao dịch (nhằm phục vụ cho các viện triển khai sử dụng biên lai làm hóa đơn đỏ chứ không dùng làm phiếu phiếu thu). 0: Cho phép.');
+
+update his_config set default_value ='300000' where key = 'HIS.EXECUTE_ROOM.MAX_TIME_AUTO_RELOAD';

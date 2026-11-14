@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.AggrExpMestPrint.ParentMety','','Cấu hình điền mã cha, với các thuốc cùng mã cha đó thì luôn tin tách phiếu lĩnh(Mps000049).Các mã cha phân cách nhau bởi dấu phẩy(,) và không chứa dấu cách');

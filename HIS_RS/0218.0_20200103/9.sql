@@ -1,0 +1,4 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.HIS_PATIENT.PATIENT_CODE_OPTION','0','0: Cấp mã tự tăng liên tục. 1: Cấp mã bệnh nhân theo dạng: 00XXNNNNNN, trong đó: XX là 2 số cuối của năm tạo hồ sơ bệnh nhân, NNNNNN là số tự tăng','');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.HIS_TREATMENT.TREATMENT_CODE_OPTION','0','0: Cấp mã tự tăng liên tục. 1: Cấp mã bệnh nhân theo dạng: 0000XXNNNNNN, trong đó: XX là 2 số cuối của năm tạo hồ sơ điều trị, NNNNNN là số tự tăng','');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.SurgServiceReqExecute.IsRequiredPtttPriority','0','1: Bắt buộc nhập "hình thức" ở màn hình xử lý phẫu thuật thủ thuật. 0: Không bắt buộc','HIS.Desktop.Plugins.SurgServiceReqExecute');
+

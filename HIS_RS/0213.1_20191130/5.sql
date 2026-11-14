@@ -1,0 +1,3 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.ChooseRoom.MustChooseWorkingShift','0','1: Bắt buộc chọn ca làm việc khi chọn phòng làm việc. 0: Không bắt buộc','HIS.Desktop.Plugins.ChooseRoom');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.ServiceReq.PrintOption.IsUsingDifferenceTempForDifferenceSubTypes','0','1: Khi in các phiếu chỉ định DVKT, sử dụng các biểu mẫu khác nhau nếu các phiếu chỉ định thuộc các "nhóm con" khác nhau. 0: Dùng chung biểu mẫu','HIS.Desktop.Plugins.AssignService,HIS.Desktop.Plugins.ServiceReqList');
+INSERT INTO "HIS_RS"."HIS_ROOM_TYPE_MODULE" (ROOM_TYPE_ID, MODULE_LINK) VALUES ('1', 'HIS.Desktop.Plugins.CallPatientVer5');

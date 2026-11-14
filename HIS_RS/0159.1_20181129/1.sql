@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.AssignService.ServiceHasPaymentLimitBHYT','','Dịch vụ có giới hạn thanh toán BHYT, các mã dịch vụ cách nhau bởi dấu phẩy.');

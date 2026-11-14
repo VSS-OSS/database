@@ -1,0 +1,1 @@
+INSERT INTO "HIS_RS"."HIS_ROOM_TYPE_MODULE" (ROOM_TYPE_ID, MODULE_LINK) VALUES ('3', 'HIS.Desktop.Plugins.ConsultationRegList');

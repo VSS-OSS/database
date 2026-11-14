@@ -1,0 +1,1 @@
+COMMENT ON COLUMN HIS_KSK_DRIVER.CONCLUSION IS 'Ma ket luan. A0-1: Du dieu kien suc khoe lai xe; A0-2: Khong du dieu kien suc khoe lai xe; A0-3: Dai tieu chuan suc khoe lai xe, nhung yeu cau kham lai';

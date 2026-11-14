@@ -1,0 +1,1 @@
+update his_patient set own_branch_ids = '[' || branch_id || ']' where branch_id is not null and own_branch_ids is null;

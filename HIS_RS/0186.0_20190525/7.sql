@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.EXP_MEST.AUTO_SET_IS_NOT_TAKEN.PRERIOD_BY_HOUR','0','Cấu hình thời gian tính theo giờ.Thực hiện cập nhật trạng thái đơn thành "bệnh nhân ko lấy" và trả lại khả dụng cho kho của các đơn được tick "ko thực hiện" và (thời gian hiện tại - thời gian tạo đơn) > thời gian cấu hình.');

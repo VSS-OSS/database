@@ -1,0 +1,3 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+INSERT INTO HIS_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('HIS.Desktop.Plugins.ShowDecimalOption', '1', '0: Luôn hiển thị số chữ số phần thập phân cố định theo key cấu hình tài khoản CONFIG_KEY__DESKTOP_COMMON_NUMBER_SEPERATE. 1: Chỉ hiển thị phần thập phân nếu có giá trị thập phân, và hiển thị số chữ số thập phân theo key cấu hình tài khoản CONFIG_KEY__DESKTOP_COMMON_NUMBER_SEPERATE, nếu không có giá trị thập phân thì không hiển thị');

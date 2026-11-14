@@ -1,0 +1,1 @@
+drop table "HIS_RS"."HIS_ECDS_MALARIA_MEDICINE" ;

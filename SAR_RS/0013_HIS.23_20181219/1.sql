@@ -1,0 +1,2 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000276','Mps000276__inphieuhuongdanBNthuchienCLS','In Phiếu hướng dẫn bệnh nhân thực hiện CLS',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000277','Mps000277__bieumaukhacHSDT','biểu mẫu khác HSĐT',null);

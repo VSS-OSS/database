@@ -1,0 +1,7 @@
+ --them mau chi tiet MRS00105_1
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00105'),'MRS00105_1','Nhập xuất tồn kho','{"FILE_NAME":"MRS00738_LichSuGiuong.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00105_1_BaoCaoSoLuongNhapXuatTon_10.xlsx","EXTENSION":""}' from dual where not exists (select 1 from sar_report_template where report_template_code = 'MRS00105_1');
+commit;
+
+ -- them dieu kien loc MRS00105
+INSERT INTO SAR_RETY_FOFI (REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE) SELECT (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00105' ), (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000011'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00105') ), 'Các kho trạm y tế', ''||chr(34)||'MEDI_STOCK_CODE__TRAMYTEs'||chr(34)||':{0}_OUTPUT0:31178,31141,31179,31177,31176,31148,31140,31139,31144,31138,31145,31175,31137,31146', null, 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM SAR_RETY_FOFI WHERE (REPORT_TYPE_ID = (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00105') AND FORM_FIELD_ID = (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000011') AND JSON_OUTPUT like '%'||chr(34)||'MEDI_STOCK_CODE__TRAMYTEs'||chr(34)||':{0}_OUTPUT0:31178,31141,31179,31177,31176,31148,31140,31139,31144,31138,31145,31175,31137,31146%'));
+commit;

@@ -1,0 +1,4 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000317','MPS000317__PhieuBienLaiThanhToan_001','Phiếu biên lai thanh toán',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000318','MPS000318__PhieuHoaDonThanhToan_001','Phiếu hóa đơn thanh toán',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000310','MPS000310__TraKetQuaSieuAmGangSuc','Trả kết quả Siêm âm tim gắng sức',null);
+INSERT INTO SAR_FORM_TYPE(FORM_TYPE_CODE,FORM_TYPE_NAME,IS_ONE) VALUES ('Frd000007','Trả kết quả Siêm âm tim gắng sức',NULL);

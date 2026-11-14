@@ -1,0 +1,1 @@
+create or replace TYPE          "T_RESULT" AS TABLE OF T_LIS_RESULT;

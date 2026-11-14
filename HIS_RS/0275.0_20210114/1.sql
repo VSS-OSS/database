@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.TreatmentFinish.WarningOptionIncaseOfHavingUnsignDocument','','Tùy chọn cảnh báo trong trường hợp có văn bản chưa ký khi kết thúc điều trị theo diện điều trị. Các mã diện điều trị ngăn cách nhau bằng dầu phẩy.','HIS.Desktop.Plugins.TreatmentFinish');

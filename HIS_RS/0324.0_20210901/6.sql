@@ -1,0 +1,4 @@
+INSERT INTO HIS_CONFIG (KEY,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.AssignPrescription.OderOption','Tùy chọn sắp xếp thứ tự trong đơn thuốc: '  || CHR(13) || CHR(10) ||
+'- 1: Sắp xếp theo thứ tự được thiết lập trong đường dùng (STT lớn hiển thị trước). Nếu thứ tự đường dùng giống nhau sắp xếp theo thứ tự kê của bác sỹ (kê trước hiển thị trước).'  || CHR(13) || CHR(10) ||
+'- 2: Sắp xếp theo thứ tự được thiết lập trong đường dùng (STT nhỏ hiển thị trước). Nếu thứ tự đường dùng giống nhau sắp xếp theo thứ tự kê của bác sỹ (kê trước hiển thị trước).'  || CHR(13) || CHR(10) ||
+'- khác 2 giá trị trên thì sắp xếp theo thứ tự kê của bác sỹ.','HIS.Desktop.Plugins.ConnectionTest');

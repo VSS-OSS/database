@@ -1,0 +1,4 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_TRANSACTION.BILL_TWO_BOOK.OPTION','1','Cấu hình cách tính biên lai viện phí và hóa đơn dịch vu của ""Thanh toán hai sổ"".
+1 - Theo BV Trung ương Cần thơ. 2 - Theo bệnh viện 115 Hồ chí minh. 3 - Theo bệnh viên Việt Nam - Cuba Quảng bình');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.HIS_ICD_SERVICE.HAS_REQUIRE_CHECK','','Cấu hình có bắt buộc check theo phác đồ hay không. Đặt 1: Check mới mọi trường hợp:cả có phác đồ và không có phác đồ. Đặt khác 1: Chỉ check mới trường hợp có phác đồ');
+update his_config set description = 'Tự động tích chọn checkbox Sửa ở ô ICD.1: Tự động check.0: Không tự động. 2: ẩn checkbox Sửa' where key = 'HIS.Desktop.Plugins.AutoCheckIcd';

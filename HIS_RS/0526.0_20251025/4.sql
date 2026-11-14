@@ -1,0 +1,8 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,CONFIG_CODE, MODULE_LINKS) 
+SELECT 'MOS.HIS_TRACKING.CREATE_FOR_EXAM_DEPARTMENT', '', 
+'Mô tả: cho phép tạo tờ điều trị cho khoa được mời khám khi “duyệt khám chuyên khoa”'|| CHR(13) || CHR(10) ||
+'- 1: Cho phép' || CHR(13) || CHR(10) ||
+'Khác 1: không cho phép', '01202',  ''
+FROM DUAL 
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_TRACKING.CREATE_FOR_EXAM_DEPARTMENT');
+COMMIT;

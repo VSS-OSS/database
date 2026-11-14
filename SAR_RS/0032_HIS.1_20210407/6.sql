@@ -1,0 +1,4 @@
+-- them bao cao MRS00715
+insert into sar_report_type (report_type_code,report_type_name,report_type_group_id) select 'MRS00715','Bổ sung mẫu thiếu','' from dual where not exists (select 1 from sar_report_type where report_type_code = 'MRS00715') ;
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00715'),'MRS0071501','Bổ sung mẫu thiếu','{"FILE_NAME":"MRS00715_KhongCoMau.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\MRS00715_KhongCoMau.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0071501') ;
+commit;

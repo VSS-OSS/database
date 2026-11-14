@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,VALUE,DEFAULT_VALUE,DESCRIPTION) VALUES  ('HIS.DESKTOP.LIBRARY.ELECTRONIC_BILL.SERVICE_INDEPENDENT_DISPLAY','','',' Hiển thị dịch vụ thu phí hiển thị 1 dòng riêng trong hóa đơn điện tử, giá trị là mã dịch vụ, cách nhau bởi dấu |');

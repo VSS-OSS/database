@@ -1,0 +1,1 @@
+drop package "HIS_RS"."PKG_UPDATE_SESE_AMOUNT_TEMP";

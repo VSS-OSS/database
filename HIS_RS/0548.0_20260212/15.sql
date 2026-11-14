@@ -1,0 +1,5 @@
+create or replace TYPE T_REQ_ROW AS OBJECT (
+    TREATMENT_ID   NUMBER(19,0),
+    SERE_SERV_ID   NUMBER(19,0),
+    LOGINNAME      VARCHAR2(50)
+);

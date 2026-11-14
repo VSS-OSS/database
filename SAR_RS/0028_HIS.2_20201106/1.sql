@@ -1,0 +1,4 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'MRS00040'),(select id from sar_form_field where form_field_code = 'FTHIS000014'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00040') ),'Đối tượng:;Tất cả;Đã thanh toán hoặc đối tượng bảo hiểm;Chưa thanh toán và không phải đối tượng bảo hiểm','"HAS_BILL_OR_BHYT":{0}','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00040') and json_output like '"HAS_BILL_OR_BHYT":{0}%');
+commit;

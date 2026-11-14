@@ -1,0 +1,3 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+INSERT INTO HIS_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION, MODULE_LINKS) VALUES ('MOS.HIS_TREATMENT.MUST_SET_PROGRAM_WHEN_FINISHING', '0', '1: Bắt buộc gán chương trình cho bệnh nhân khi kết thúc điều trị. 0: Không bắt buộc', 'HIS.Desktop.Plugins.TreatmentFinish,HIS.Desktop.Plugins.ExamServiceReqExecute,HIS.Desktop.Plugins.AssignPrescriptionPK,HIS.Desktop.Plugins.AssignPrescriptionYHCT');

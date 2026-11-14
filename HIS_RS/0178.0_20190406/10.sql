@@ -1,0 +1,4 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.INTERGRATION_EMR_SHARE_IP','[{"Ip":"Ip","User":"User","Password":"Password"}]','Key cấu hình địa chỉ máy chủ emr his tích hợp share folder');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_SERE_SERV.IS_SET_PRIMARY_PATIENT_TYPE','0','Cấu hình để cho phép có xử lý nghiệp vụ "sử dụng đối tượng thanh toán phụ thu (đối tượng kết hợp) hay không".
+Nếu bật cấu hình này, thì lúc chỉ định dịch vụ hệ thống sẽ tự động kiểm tra để gán đối tượng phụ thu và đối tượng thanh toán cho dịch vụ. 1: Bật, 0: Tắt');
+update his_config set description = 'Có chặn không cho thanh toán các dịch vụ khi chưa khóa điều trị:Giá trị 1: chỉ bắt bn BHYT. Giá trị 2: bắt buộc với tất cả các đối tượng bệnh nhân.Mặc định null không bắt buộc' where key = 'MOS.HIS_BILL.BHYT.MUST_FINISH_TREATMENT_BEFORE_BILLING';

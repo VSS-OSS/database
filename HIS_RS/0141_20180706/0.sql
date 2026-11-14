@@ -1,0 +1,1 @@
+delete from his_room_type_module where room_type_id = 1 and module_link = 'HIS.Desktop.Plugins.HisSampleRoom';

@@ -1,0 +1,1 @@
+create or replace TYPE T_VARCHAR2 AS TABLE OF VARCHAR2(4000);

@@ -1,0 +1,3 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.Desktop.Plugins.ExamServiceReqExecute.IsRequiredWeightOption','1','Cấu hình tùy chọn bắt buộc nhập "Cân nặng" trong màn hình "Xử lý khám".'|| CHR(13) || CHR(10) ||
+'-1: Bắt buộc nhập với bệnh nhân dưới 12 tháng tuổi '|| CHR(13) || CHR(10) ||
+'-2: Bắt buộc nhập với bệnh nhân dưới 72 tháng tuổi  '|| CHR(13) || CHR(10),'HIS.Desktop.Plugins.ExamServiceReqExecute');

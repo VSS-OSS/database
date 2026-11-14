@@ -1,0 +1,3 @@
+--them mau MRS00062
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) values((select id from sar_report_type where report_type_code = 'MRS00062'),'MRS0006202','Số liệu bảo hiểm hộ nghèo cận nghèo','{"FILE_NAME":"MRS00062_SoLieuBaoHienHoNgheoCanNgheo.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00062_SoLieuBaoHienHoNgheoCanNgheo.xlsx","EXTENSION":""}');
+commit;

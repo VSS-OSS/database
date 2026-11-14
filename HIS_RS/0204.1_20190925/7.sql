@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.Library.Bordereau.IsGroupReqDepartment','0','Cấu hình có gom tất cả các dịch vụ theo khoa chỉ định hay không.1: có.khác 1: không (khám, pttt, dvktc gom theo khoa thực hiện)');

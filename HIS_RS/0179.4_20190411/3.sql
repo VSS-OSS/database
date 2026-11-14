@@ -1,0 +1,3 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.DESKTOP.REGISTER.VALIDATE__ETHNIC','0','Bắt buộc nhập dân tộc hay không? Giá trị 1: bắt buộc.');
+update his_config set description = '1: Hiển thị đúng số tiền bệnh nhân trả theo mức hưởng. 2: BN tạm ứng toàn bộ theo giá dịch vụ. Giá trị khác: Tính theo số tiền bệnh nhân phải trả tương ứng với dịch vụ' where key = 'HIS_RS.HIS_DEPOSIT.DEFAULT_PRICE_FOR_BHYT_OUT_PATIENT';
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS_DESKTOP_REGISTER__SEARCH_CODE__X/H/T','0','Giá trị: 1 : cho phép người dùng gõ tắt theo thứ tự xã/huyện/tỉnh ở tiếp đón 2.VD: Trung Hòa, Cầu giấy, Hà Nội thì gõ "THCGHN" để tìm, khác 1 thì ngược lại tỉnh/huyện/xã');

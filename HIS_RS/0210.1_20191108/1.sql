@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION, MODULE_LINKS) VALUES ('HIS.Desktop.Plugins.ImpMestCreate.WarningExpiredDate', '0', 'Số ngày cảnh báo nếu nhập NCC với các thuốc vật tư sắp hết HSD. Vd: Nếu cấu hình cảnh báo là 180 ngày. Khi nhập thuốc X có HSD là 01/01/2020 và ngày nhập là 30/10/2019 thì PM sẽ hiện cảnh báo', 'HIS.Desktop.Plugins.ImpMestCreate');

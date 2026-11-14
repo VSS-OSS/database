@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_GOODS_TYPE" add constraint HIS_GOODS_TYPE_UK1 unique("GOODS_TYPE_CODE");

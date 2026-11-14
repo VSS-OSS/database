@@ -1,0 +1,5 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_SERE_SERV.ALLOW_ASSIGN_PRICE','0','1: Cho phép người dùng nhập giá khi chỉ địnhh dịch vụ (áp dụng với gói dịch vụ hoặc dịch vụ phẫu thuật)');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.HIS_BRANCH.IS_ISOLATION','0','1: Các chi nhánh độc lập nhau về dữ liệu (không cho phép xem dữ liệu bệnh nhân, hồ sơ điều trị của nhau)');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('LIS.LIS_SAMPLE.MUST_APPROVE_SAMPLE','0','có bặt buộc duyệt mẫu trước khi chạy xét nghệm hay không 1: Có. 0: Không. Mặc định 0.');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.TrackingPrint.IsNotShowOutMediAndMate','1','1: Hiển thị thuốc - vật tư mua ngoài khi in tờ điều trị');
+update his_config set description = '1: Bật,2: Bật, và tự động set đối tượng phụ thu (được thiết lập ở đối tượng bệnh nhân lúc tiếp đón, dòng thời gian), Không cho người dùng sửa lúc chỉ định.0: Tắt'  where key = 'MOS.HIS_SERE_SERV.PRIMARY_PATIENT_TYPE.IS_AUTO_SET';

@@ -1,0 +1,9 @@
+ALTER TABLE HIS_MEDI_STOCK 
+ADD (DO_NOT_IMP_MEDICINE NUMBER(2) );
+
+ALTER TABLE HIS_MEDI_STOCK 
+ADD (DO_NOT_IMP_MATERIAL NUMBER(2) );
+
+COMMENT ON COLUMN HIS_MEDI_STOCK.DO_NOT_IMP_MEDICINE IS '1 - Khong cho phep nhap thuoc o chuc nang Nhap thuoc vat tu';
+
+COMMENT ON COLUMN HIS_MEDI_STOCK.DO_NOT_IMP_MATERIAL IS '1 - Khong cho phep nhap vat tu o chuc nang Nhap thuoc vat tu';

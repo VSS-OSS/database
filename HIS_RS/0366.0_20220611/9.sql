@@ -1,0 +1,1 @@
+DELETE FROM HIS_CONFIG WHERE  KEY ='HIS.Desktop.Plugins.AssignService.AllowShowingAnapathology';COMMIT;

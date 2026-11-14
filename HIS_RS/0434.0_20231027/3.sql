@@ -1,0 +1,1 @@
+insert into his_room_type_module(room_type_id,module_link) values (1,'HIS.Desktop.Plugins.SurgServiceReqExecute2');

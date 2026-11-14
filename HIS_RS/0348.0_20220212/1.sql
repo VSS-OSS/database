@@ -1,0 +1,4 @@
+ALTER TABLE HIS_TREATMENT_TYPE 
+ADD (UNSIGN_DOC_FINISH_OPTION NUMBER(2) );
+
+COMMENT ON COLUMN HIS_TREATMENT_TYPE.UNSIGN_DOC_FINISH_OPTION IS 'Tuy chon khi ket thuc dieu tri neu co van ban chua ky het. 1: Canh bao; 2: Chan';

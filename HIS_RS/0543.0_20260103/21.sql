@@ -1,0 +1,4 @@
+ALTER TABLE HIS_MATERIAL_TYPE 
+ADD (SUPPLIER_IDS VARCHAR2(500) );
+
+COMMENT ON COLUMN HIS_MATERIAL_TYPE.SUPPLIER_IDS IS 'Danh sach nha cung cap phan cach nhau boi dau phay(,)';

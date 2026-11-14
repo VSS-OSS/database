@@ -1,0 +1,1 @@
+UPDATE HIS_CONFIG SET DESCRIPTION = 'Cho phép người dùng tự nhập số ra viện hay không. 1: Cho phép. Khác 1: Không cho phép' WHERE KEY = 'MOS.HIS_TREATMENT.IS_MANUAL_END_CODE';

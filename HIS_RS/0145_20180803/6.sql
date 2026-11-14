@@ -1,0 +1,2 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES  ('MOS.SYNC_YDT_FSS_URI','','Địa chỉ server FSS của hệ thống YDT (Hồ sơ sức khỏe');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES  ('MOS.SYNC_YDT_FTP_ADRRESS','','Thông tin cấu hính của Server FTP của hệ thống YDT (hồ sơ sức khỏe');

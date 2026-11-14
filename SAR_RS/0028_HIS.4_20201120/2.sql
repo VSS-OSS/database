@@ -1,0 +1,3 @@
+--them mau mrs398
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00398'),'MRS0039806','Danh sách bệnh nhân nội trú ra viện','{"FILE_NAME":"MRS00398_DanhSachBenhNhanNoiTruRaVien.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00398_DanhSachBenhNhanNoiTruRaVien.xlsx","EXTENSION":""}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0039806') ;
+commit;

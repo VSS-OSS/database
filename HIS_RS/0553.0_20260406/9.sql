@@ -1,0 +1,1 @@
+Insert into HIS_ROOM_TYPE_MODULE (ROOM_TYPE_ID,MODULE_LINK) values (1,'HIS.Desktop.Plugins.CallPatientDepartmentV1');

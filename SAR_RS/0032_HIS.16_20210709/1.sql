@@ -1,0 +1,39 @@
+
+ -- them dieu kien loc mrs072,73
+INSERT INTO SAR_RETY_FOFI (REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) SELECT (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00072' ), (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000019'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00072') ), 'Tách đúng tuyến cấp cứu và thông tuyến', '"SPLIT_RIGHT_ROUTE":{0}', null FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM SAR_RETY_FOFI WHERE (REPORT_TYPE_ID = (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00072') AND FORM_FIELD_ID = (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000019') AND JSON_OUTPUT like '%SPLIT_RIGHT_ROUTE%'));
+commit;
+INSERT INTO SAR_RETY_FOFI (REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) SELECT (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00073' ), (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000019'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00073') ), 'Tách đúng tuyến cấp cứu và thông tuyến', '"SPLIT_RIGHT_ROUTE":{0}', null FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM SAR_RETY_FOFI WHERE (REPORT_TYPE_ID = (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00073') AND FORM_FIELD_ID = (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000019') AND JSON_OUTPUT like '%SPLIT_RIGHT_ROUTE%'));
+commit;
+--them dieu kien loc loai thuoc, vat tu MRS327
+insert into sar_rety_fofi (report_type_id,form_field_id,num_order,description,json_output,is_require) select (select id from sar_report_type where report_type_code = 'MRS00327' ), (select id from sar_form_field where form_field_code = 'FTHIS000006'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00327') ), 'Các Thuốc:', '"MEDICINE_TYPE_CODEs":{0}', 0 from dual where not exists (select 1 from sar_rety_fofi where (report_type_id = (select id from sar_report_type where report_type_code = 'MRS00327') and form_field_id = (select id from sar_form_field where form_field_code = 'FTHIS000006') and json_output = '"MEDICINE_TYPE_CODEs":{0}'));
+insert into sar_rety_fofi (report_type_id,form_field_id,num_order,description,json_output,is_require) select (select id from sar_report_type where report_type_code = 'MRS00327' ), (select id from sar_form_field where form_field_code = 'FTHIS000006'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00327') ), 'Các Vật Tư:', '"MATERIAL_TYPE_CODEs":{0}', 0 from dual where not exists (select 1 from sar_rety_fofi where (report_type_id = (select id from sar_report_type where report_type_code = 'MRS00327') and form_field_id = (select id from sar_form_field where form_field_code = 'FTHIS000006') and json_output = '"MATERIAL_TYPE_CODEs":{0}'));
+commit;
+
+-- them mau tkb085
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'TKB00085'),'TKB0008504','Giao ban khám nhập viện','{"FILE_NAME":"TKB00085_GiaoBanKhamChuaBenh.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\TKB00085_GiaoBanKhamChuaBenh.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='TKB0008504') ;
+commit;
+
+ -- them dieu kien loc mrs042
+INSERT INTO SAR_RETY_FOFI (REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) SELECT (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00042' ), (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000009'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00042') ), 'Loại thời gian:', '"INPUT_DATA_ID_TIME_TYPE":{0},"TIME_TYPE_DATA":"Kết thúc,Chỉ định,Thanh toán,Bắt đầu"_OUTPUT0:002', null FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM SAR_RETY_FOFI WHERE (REPORT_TYPE_ID = (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00042') AND FORM_FIELD_ID = (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000009') AND JSON_OUTPUT like '%INPUT_DATA_ID_TIME_TYPE%'));
+
+update sar_rety_fofi set is_active=0 where report_type_id=(select id from sar_report_type where report_type_code='MRS00042') and json_output like '%IS_BILL_TIME%';
+commit;
+
+-- them mau mrs059
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00059'),'MRS0005902','Tổng hợp hóa đơn ra viện','{"FILE_NAME":"MRS00059_TongHopHoaDonTheoThoiGianKhoaVienPhi.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\MRS00059_TongHopHoaDonTheoThoiGianKhoaVienPhi.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0005902') ;
+
+insert into sar_rety_fofi (report_type_id,form_field_id,num_order,description,json_output,is_require) select (select id from sar_report_type where report_type_code = 'MRS00059' ), (select id from sar_form_field where form_field_code = 'FTHIS000016'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00059') ), 'Diện điều trị:', '"TDL_TREATMENT_TYPE_IDs":{0}', 0 from dual where not exists (select 1 from sar_rety_fofi where (report_type_id = (select id from sar_report_type where report_type_code = 'MRS00059') and form_field_id = (select id from sar_form_field where form_field_code = 'FTHIS000016') and json_output = '"TDL_TREATMENT_TYPE_IDs":{0}'));
+
+insert into sar_rety_fofi (report_type_id,form_field_id,num_order,description,json_output,is_require) select (select id from sar_report_type where report_type_code = 'MRS00059' ), (select id from sar_form_field where form_field_code = 'FTHIS000016'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00059') ), 'Người Khóa VP:', '"LOGINNAMEs":{0}', 0 from dual where not exists (select 1 from sar_rety_fofi where (report_type_id = (select id from sar_report_type where report_type_code = 'MRS00059') and form_field_id = (select id from sar_form_field where form_field_code = 'FTHIS000016') and json_output = '"LOGINNAMEs":{0}'));
+commit;
+
+
+-- them mau tkb085
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'TKB00085'),'TKB0008505','Số liệu phục vụ giao ban','{"FILE_NAME":"TKB00085_SoHopGiaoBan.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\TKB00085_SoHopGiaoBan.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='TKB0008505') ;
+commit;
+--sua mrs707
+update v_sar_rety_fofi set is_active=0 where report_type_code='MRS00707' and json_output like '%IS_CANCEL%';
+commit;
+-- them mau mrs099
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00099'),'MRS0009903','Chẩn đoán hình ảnh group theo dịch vụ','{"FILE_NAME":"MRS00099_SoChanDoanHinhAnh_GroupTheoDichVu.xlsx","URL":"\\Upload\\SAR\\ReportTemplate\\MRS00099_SoChanDoanHinhAnh_GroupTheoDichVu.xlsx","EXTENSION":"xlsx"}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0009903') ;
+commit;

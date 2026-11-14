@@ -1,0 +1,3 @@
+-- them dieu kien loc MRS698
+insert into sar_rety_fofi (report_type_id,form_field_id,num_order,description,json_output,is_require) select (select id from sar_report_type where report_type_code = 'MRS00698' ), (select id from sar_form_field where form_field_code = 'FTHIS000009'), (select max(num_order)+1 from sar_rety_fofi where report_type_id in (select id from sar_report_type where report_type_code='MRS00698')), 'Khoa chỉ định:', '"REQUEST_DEPARTMENT_ID":{0}', 0 from dual where not exists (select 1 from sar_rety_fofi where (report_type_id = (select id from sar_report_type where report_type_code = 'MRS00698') and form_field_id = (select id from sar_form_field where form_field_code = 'FTHIS000009') and json_output = '"REQUEST_DEPARTMENT_ID":{0}'));
+commit;

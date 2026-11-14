@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BA655571-0A1B-4501-ABDB-E5EE3265AFEE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IMSys.DbConfig.HIS_RS</RootNamespace>
+    <AssemblyName>IMSys.DbConfig.HIS_RS</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CANCEL_REQ_STT.cs" />
+    <Compile Include="COMMON.cs" />
+    <Compile Include="TEST_INDEX_TYPE.cs" />
+    <Compile Include="HIS_ANTIBIOTIC_REQUEST_STT.cs" />
+    <Compile Include="HIS_AGE_TYPE.cs" />
+    <Compile Include="HIS_BABY.cs" />
+    <Compile Include="HIS_EMR_DOCUMENT_STT.cs" />
+    <Compile Include="HIS_CONTACT_POINT.cs" />
+    <Compile Include="HIS_KSK_DRIVER.cs" />
+    <Compile Include="HIS_LIB_TYPE.cs" />
+    <Compile Include="HIS_MEDICINE_SERVICE.cs" />
+    <Compile Include="HIS_PERMISSION_TYPE.cs" />
+    <Compile Include="HIS_TEST_TYPE.cs" />
+    <Compile Include="HIS_BORN_TYPE.cs" />
+    <Compile Include="HIS_EINVOICE_TYPE.cs" />
+    <Compile Include="HIS_SERVICE_REQ.cs" />
+    <Compile Include="HIS_EXE_SERVICE_MODULE.cs" />
+    <Compile Include="HIS_EYE_SURGRY_DESC.cs" />
+    <Compile Include="HIS_DEBATE.cs" />
+    <Compile Include="HIS_TRANSACTION.cs" />
+    <Compile Include="HIS_MEDI_RECORD_TYPE.cs" />
+    <Compile Include="HIS_TRANS_REQ_STT.cs" />
+    <Compile Include="HIS_TRANS_REQ_TYPE.cs" />
+    <Compile Include="HIS_USER_GROUP_TEMP_TYPE.cs" />
+    <Compile Include="HIS_RATION_SUM_STT.cs" />
+    <Compile Include="HIS_FUEX_TYPE.cs" />
+    <Compile Include="HIS_DIIM_TYPE.cs" />
+    <Compile Include="HIS_DISPENSE_TYPE.cs" />
+    <Compile Include="HIS_EXP_MEST.cs" />
+    <Compile Include="HIS_HORE_HANDOVER_STT.cs" />
+    <Compile Include="HIS_MEDICINE_TYPE.cs" />
+    <Compile Include="HIS_MEDI_STOCK.cs" />
+    <Compile Include="HIS_OWE_TYPE.cs" />
+    <Compile Include="HIS_PTTT_APPROVAL_STT.cs" />
+    <Compile Include="HIS_ADR.cs" />
+    <Compile Include="HIS_ADR_MEDICINE_TYPE.cs" />
+    <Compile Include="HIS_MEDICINE_GROUP.cs" />
+    <Compile Include="HIS_REPAY_REASON.cs" />
+    <Compile Include="HIS_SALE_TYPE.cs" />
+    <Compile Include="HIS_SERVICE.cs" />
+    <Compile Include="HIS_TRAN_PATI_FORM.cs" />
+    <Compile Include="HIS_TREATMENT_END_TYPE_EXT.cs" />
+    <Compile Include="HIS_TREATMENT_STT.cs" />
+    <Compile Include="HIS_BLOOD_RH.cs" />
+    <Compile Include="HIS_BLOOD_ABO.cs" />
+    <Compile Include="HIS_TREATMENT_RESULT.cs" />
+    <Compile Include="HIS_TREATMENT_LOG_TYPE.cs" />
+    <Compile Include="HIS_HEIN_SERVICE_TYPE.cs" />
+    <Compile Include="HIS_TREATMENT_TYPE.cs" />
+    <Compile Include="HIS_TREATMENT_END_TYPE.cs" />
+    <Compile Include="HIS_TRANSACTION_TYPE.cs" />
+    <Compile Include="HIS_SERVICE_TYPE.cs" />
+    <Compile Include="HIS_SERVICE_REQ_TYPE.cs" />
+    <Compile Include="HIS_SERVICE_REQ_STT.cs" />
+    <Compile Include="HIS_ROOM_TYPE.cs" />
+    <Compile Include="HIS_PAY_FORM.cs" />
+    <Compile Include="HIS_MEDICINE_LINE.cs" />
+    <Compile Include="HIS_IMP_MEST_TYPE.cs" />
+    <Compile Include="HIS_IMP_MEST_STT.cs" />
+    <Compile Include="HIS_GENDER.cs" />
+    <Compile Include="HIS_EXP_MEST_TYPE.cs" />
+    <Compile Include="HIS_EXP_MEST_STT.cs" />
+    <Compile Include="HIS_SERE_SERV_TEIN.cs" />
+    <Compile Include="HIS_TREATMENT.cs" />
+    <Compile Include="HIS_VACCINATION_REACT.cs" />
+    <Compile Include="HIS_VACCINATION_RESULT.cs" />
+    <Compile Include="HIS_VACCINATION_STT.cs" />
+    <Compile Include="HIS_VACC_HEALTH_STT.cs" />
+    <Compile Include="HIS_VITAMIN_A.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

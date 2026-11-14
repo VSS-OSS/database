@@ -1,0 +1,1 @@
+drop trigger "HIS_RS"."HIS_ECDS_TRAVEL_HISTORY_2";

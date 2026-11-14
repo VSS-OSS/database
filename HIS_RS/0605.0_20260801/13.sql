@@ -1,0 +1,46 @@
+-- =============================================================================
+-- 13.sql  -  SO THE BHYT 15 -> 17  |  PHAT HIEN  |  CHI DOC
+-- Nguon  : tach tu 00_DISCOVERY_ALL_SCHEMAS.sql, MUC 1B
+-- Ngay   : 2026-07-28
+--
+-- MUC DICH: bat cac cot so the DAT TEN LA ma 12.sql bo sot.
+--           12.sql tim theo TEN COT (%HEIN_CARD%, %BHYT_NUMBER%...). File nay
+--           tim theo COMMENT cua cot, nen bat duoc nhung cai ten kieu
+--           CARD_CODE, TDL_*, UUID_* ma ban chat van la so the BHYT.
+--
+-- CHI DOC - khong sua gi. Chay lai bao nhieu lan cung duoc.
+--
+-- VI SAO CAN: DKK_RS/CDK_RS co cot CARD_CODE VARCHAR2(16) - nhin ten khong biet
+--             la the BHYT hay the benh nhan / the can cuoc. Doc comment moi ro.
+--             Nguoc lai cung dung: UUID_BHYT_NUMBER (MaxLength 15 trong model
+--             MOS) KHONG phai so the - no la UUID tra cuu cong BHXH. DUNG noi
+--             rong cai do.
+--
+-- KY VONG: it dong. Moi dong tra ve phai doc comment roi TU QUYET DINH no co
+--          phai so the BHYT khong. Day la buoc can nguoi doc, khong tu dong.
+-- =============================================================================
+
+--SET PAGESIZE 200
+--SET LINESIZE 300
+
+--SELECT c.owner, c.table_name, c.column_name, tc.data_length, tc.char_used,
+  --     c.comments
+--FROM   dba_col_comments c
+  --     JOIN dba_tab_columns tc
+    --     ON  tc.owner = c.owner
+      --   AND tc.table_name = c.table_name
+        -- AND tc.column_name = c.column_name
+--WHERE  (   UPPER(c.comments) LIKE '%SO THE%'
+  --      OR UPPER(c.comments) LIKE '%THE BHYT%'
+    --    OR UPPER(c.comments) LIKE '%MA THE%'
+      --  OR UPPER(c.comments) LIKE '%BHYT%')
+--AND    tc.data_type LIKE 'VARCHAR2%'
+--AND    tc.data_length < 17
+--AND    c.owner NOT IN ('SYS','SYSTEM','XDB','MDSYS','CTXSYS','OLAPSYS','WMSYS')
+--ORDER  BY c.owner, c.table_name, c.column_name;
+
+-- =============================================================================
+-- SAU KHI CHAY: gop cac cot THAT SU la so the vao danh sach cua 12.sql.
+-- Cot nao khong phai so the thi ghi ro ly do loai, de lan sau khong phai
+-- quyet dinh lai.
+-- =============================================================================

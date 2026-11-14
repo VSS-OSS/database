@@ -1,0 +1,3 @@
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000447', 'Bảng kiểm an toàn điện quang', '20', 'Mps000447_BangKiemAnToanDienQuang');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE, PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, FILE_PATTERN) VALUES ('Mps000448', 'Giấy cam đoan chấp nhận phẫu thuật thủ thuật và gây mê hồi sức (word)', '20', 'Mps000448_GiayCamDoanChapNhanPtttVaGayMe');
+COMMIT;

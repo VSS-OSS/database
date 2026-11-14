@@ -1,0 +1,2 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.ApprovalExportPrescription.NotAutoApproval','0','Thực xuất thuốc: Giá trị = 1 sẽ không tự động duyệt và sẽ enable nút duyệt. Giá trị khác 1 sẽ tự động duyệt và disable nút duyệt.');
+update his_config set description = 'Giá trị loại ra viện khi kết thúc điều trị tại màn hình XỬ LÝ KHÁM, KÊ ĐƠN- Giá trị 0 hoặc không khai báo: mặc định để trống- Giá trị 1: mặc định là hẹn khám- Giá trị 2: Mặc định cấp toa cho về' where key = 'HIS.Desktop.Plugins.TreatmentFinish.TreatmentEndTypeDefault';

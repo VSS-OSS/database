@@ -1,0 +1,6 @@
+UPDATE HIS_CONFIG
+  SET DESCRIPTION = 'Khai báo các tham số phục vụ tạo mã QR thanh toán do BIDV cung cấp. Các tham số phân cách nhau bởi dấu , theo định dạng sau:'|| CHR(13) || CHR(10) ||
+'{"PayLoad":"mã phiên bản(01)", "PointOTMethod": "phương thức khởi tạo(12)", "Guid":"Mã định danh ngân hàng BIDV(970488)", "MerchantCode":"Mã merchant(123321124)", "MCC":" Merchant category code(7041)", "MerchantName":" Tên merchant", "MerchantCity":"mã thành phố (HANOI)", "Ccy":"mã tiền tệ (704)", "CountryCode":" Mã code quốc gia (VN)", "TerminalLabel":" BV198", "StoreLabel":" BENH VIEN 198", "PostalCode":" Mã bưu chính của thành phố(10000)"}'|| CHR(13) || CHR(10) ||
+'VD:'|| CHR(13) || CHR(10) ||
+'{"PayLoad":"01","PointOTMethod":"12","Guid":"970488","MerchantCode":"123321124","MCC":"7041","MerchantName":"Trung tam the test","MerchantCity":"HANOI","Ccy":"704","CountryCode":"VN","TerminalLabel":"BV198","StoreLabel":"BENH VIEN 198","PostalCode":"10000"}'
+  WHERE KEY = 'HIS.Desktop.Plugins.PaymentQrCode.BIDVInfo';

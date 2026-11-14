@@ -1,0 +1,14 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+REM INSERTING into HIS_RS.HIS_EINVOICE_TYPE
+SET DEFINE OFF;
+INSERT INTO HIS_EINVOICE_TYPE(ID, EINVOICE_TYPE_CODE, EINVOICE_TYPE_NAME, VALUE, DESCRIPTION) VALUES (1, '01','BKAV',null,'<Địa chỉ Webservice>|<Địa chỉ trang hóa đơn>' || CHR(13) || CHR(10) ||
+'VD: https://wsdemo.ehoadon.vn/WSPublicEHoaDon.asmx|https://wsdemo.ehoadon.vn/');
+INSERT INTO HIS_EINVOICE_TYPE(ID, EINVOICE_TYPE_CODE, EINVOICE_TYPE_NAME, VALUE, DESCRIPTION) VALUES (2, '02','VIETEL',null,'<Địa chỉ webservice>' || CHR(13) || CHR(10) ||
+'VD: https://demo-sinvoice.viettel.vn:8443');
+INSERT INTO HIS_EINVOICE_TYPE(ID, EINVOICE_TYPE_CODE, EINVOICE_TYPE_NAME, VALUE, DESCRIPTION) VALUES (3, '03','VNPT',null,'<Địa chỉ Webservice>|<Tài khoản>|<Mật khẩu>' || CHR(13) || CHR(10) ||
+'VD: https://bvdkeakaradmindemo.vnpt-invoice.com.vn|bvdkeakarservice|123456aA@');
+
+SELECT HIS_EINVOICE_TYPE_SEQ.NEXTVAL FROM DUAL;
+SELECT HIS_EINVOICE_TYPE_SEQ.NEXTVAL FROM DUAL;
+SELECT HIS_EINVOICE_TYPE_SEQ.NEXTVAL FROM DUAL;

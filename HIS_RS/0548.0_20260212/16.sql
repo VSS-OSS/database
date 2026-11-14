@@ -1,0 +1,1 @@
+create or replace TYPE TT_REQ_ROW AS TABLE OF T_REQ_ROW;

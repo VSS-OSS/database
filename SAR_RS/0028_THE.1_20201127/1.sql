@@ -1,0 +1,4 @@
+--them dieu kien loc crs13
+insert into sar_rety_fofi (report_type_id,form_field_id,num_order,description,json_output,is_require) select (select id from sar_report_type where report_type_code = 'CRS00013' ), (select id from sar_form_field where form_field_code = 'FTHIS000006'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'CRS00013') ), 'Nạp thành công:', '"RESULT_CODE":{0}_OUTPUT0:000', 0 from dual where not exists (select 1 from sar_rety_fofi where (report_type_id = (select id from sar_report_type where report_type_code = 'CRS00013') and form_field_id = (select id from sar_form_field where form_field_code = 'FTHIS000006') and json_output like '"RESULT_CODE":{0}%'));
+update sar_rety_fofi set json_output = '"RESULT_CODE":{0}_OUTPUT0:00' where report_type_id=(select id from sar_report_type where report_type_code='CRS00013') and json_output = '"RESULT_CODE":{0}_OUTPUT0:000';
+commit;

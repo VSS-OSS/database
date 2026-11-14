@@ -1,0 +1,11 @@
+ALTER TABLE HIS_ALERT 
+ADD (ALERT_TYPE NUMBER(2,0) );
+
+
+
+
+
+
+
+
+

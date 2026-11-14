@@ -1,0 +1,21 @@
+--drop cac bang backup (thua), neu bang nao k ton tai thi cung k sao
+drop table HIS_FUEX_SERVICE_REQ_BK;
+drop table HIS_EXAM_SERVICE_REQ_BK;
+drop table HIS_ENDO_SERVICE_REQ_BK;
+drop table HIS_DIIM_SERVICE_REQ_BK;
+drop table HIS_SERE_SERV_PTTT_BK;
+drop table HIS_SUIM_SERVICE_REQ_BK;
+drop table HIS_DEPOSIT_BK;
+drop table HIS_TREATMENT_BK;
+drop table HIS_EXP_MEST_BK;
+drop table HIS_REPAY_BK;
+drop table HIS_BED_SERVICE_REQ_BK;
+drop table HIS_TRANSACTION_BK;
+drop table HIS_BILL_BK;
+drop table HIS_IMP_MEST_BK;
+drop table HIS_PRESCRIPTION_BK;
+drop table HIS_OTHER_SERVICE_REQ_BK;
+drop table HIS_MISU_SERVICE_REQ_BK;
+drop table HIS_SERVICE_REQ_BK;
+drop table HIS_TEST_SERVICE_REQ_BK;
+drop table HIS_SURG_SERVICE_REQ_BK;

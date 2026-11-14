@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,VALUE,DEFAULT_VALUE,DESCRIPTION) VALUES  ('HIS.Desktop.Plugins.TransactionBill_Depo_Repa.IsEditTransactionTime','','0',' 1: cho phép sửa thời gian giao dịch ở màn hình thanh toán, tạm ứng, hoàn ứng  0: không cho phép sửa thời gian giao dịch  ở màn hình thanh toán, tạm ứng, hoàn ứng');

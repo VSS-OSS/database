@@ -1,0 +1,50 @@
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00001';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00002';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00003';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00004';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00005';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00006';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00007';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00008';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00009';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00010';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00011';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00012';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00013';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00014';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00015';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = '00016';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = 'Mps000129';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = 'Mps000144';
+delete SAR_PRINT_TYPE where PRINT_TYPE_CODE = 'Mps000157';
+
+Update SAR_PRINT_TYPE set PRINT_TYPE_CODE = 'Mps000235' where PRINT_TYPE_CODE = 'MPS000235';
+
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Cps000003','Cps000003__','In giao dịch tiền mặt (THE)',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000196','Mps000196_BangKeNgoaiTru_VienPhi___','Bảng kê ngoại trú viện phí - TPTB',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000197','Mps000197_BangKeNoiTru_VienPhi___','Bảng kê nội trú viện phí - TPTB',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000231','MauPhieuXetNghiemPhieuKetQua___Mau1','Biểu mẫu xét nghiệm khác',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000232','YeuCauNoiSoiDaiTrang___001','Biểu mẫu phiếu nội soi khác',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000233','Mps000233_InPhieuHen','In phiếu hẹn',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000236','Mps000236_PhieuLinhThuocDoc','Phiếu lĩnh thuốc độc',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000237','Mps000237_InPX','In đơn thuốc Phóng xạ',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000238','Mps000238_InD','In đơn thuốc Độc',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000239','Mps000239_PX','Phiếu lĩnh thuốc phóng xạ',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000240','Mps000240_PX','Phiếu trả thuốc phóng xạ',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000241','Mps000241_TD','Phiếu trả thuốc độc',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000242','Mps000242_P','Phiếu theo dõi thuốc-VTYT hao phí',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000244','Mps000244_PhieuXuatBaoCheThuoc','Phiếu xuất bào chế thuốc',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000245','Mps000245_PhieuTraThuocBenhNhan','Phiếu trả thuốc theo bệnh nhân',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000246','Mps000246_BieuMauKhac__','Biểu mẫu khác PHCN',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000247','Mps000247__','In phiếu tra đối tổng hợp',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000248','Mps000248___','In phản ứng có hại của thuốc',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000249','Mps000249_BangKeBHYTNgoaiTruChuaThanhToan___','Bảng kê BHYT ngoại trú chưa thanh toán',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000250','Mps000250_BangKeBHYTNoiTruChuaThanhToan___','Bảng kê BHYT nội trú chưa thanh toán',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000251','Mps000251_BangKeVienPhiNgoaiTruChuaThanhToan___','Bảng kê viện phí ngoại trú chưa thanh toán',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000252','Mps000252_BangKeVienPhiNoiTruChuaThanhToan___','bảng kê viện phí nội trú chưa thanh toán',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000253','Mps000253_InTheDiUng','In thẻ dị ứng',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000254','Mps000254___','Phiếu xuất bù cơ số GN_HT',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000255','Mps000255_InPhieuXetNghiemTachTheoNhom___','In tách phiếu xét nghiệm theo nhóm cha',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000256','Mps000256___','Xuất Excel dịch vụ kỹ thuật',null);
+
+

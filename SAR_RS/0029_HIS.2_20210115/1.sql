@@ -1,0 +1,3 @@
+-- them dieu kien lọc tkb90
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'TKB00090'),(select id from sar_form_field where form_field_code = 'FTHIS000012'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'TKB00090') ),';Đã duyệt kế toán;Đang điều trị;Đã ra viện;Đã duyệt GĐBHYT','"STATUS_TREATMENT":{0}','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'TKB00090') and json_output like '"STATUS_TREATMENT":{0}%');
+commit;

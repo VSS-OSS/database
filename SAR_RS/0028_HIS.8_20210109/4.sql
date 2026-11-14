@@ -1,0 +1,6 @@
+--them mau mrs21
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00021'),'MRS0002102','Nội trú bảo hiểm theo khoa','{"FILE_NAME":"MRS00021_BhytNoiTruTheoKhoa.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00021_BhytNoiTruTheoKhoa.xlsx","EXTENSION":""}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0002102');
+commit;
+--them mau mrs20
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00020'),'MRS0002002','Ngoại trú bảo hiểm theo khoa','{"FILE_NAME":"MRS00020_BhytNgoaiTruTheoKhoa.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00020_BhytNgoaiTruTheoKhoa.xlsx","EXTENSION":""}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0002002');
+commit;

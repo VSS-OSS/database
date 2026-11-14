@@ -1,0 +1,3 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Cps000013','Cps000013_PhieuXacNhanThayDoiThongTinChuThe','PhieuXacNhanThayDoiThongTinChuThe',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Cps000011','Cps000011_DeNghiXacThucYeuCauPhatHanhLaiThe','Giấy xác thực yêu cầu phát hành lại thẻ',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Cps000012','Cps000012_PhieuXacNhanDongMoCapLaiPinPhatHanhLaiThe','PhieuXacNhanDongMoCapLaiPinPhatHanhLaiThe',null);

@@ -1,0 +1,2 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000322','MPS000322__Benhansuytim','Bệnh án suy tim',null);
+INSERT INTO SAR_FORM_TYPE(FORM_TYPE_CODE,FORM_TYPE_NAME,IS_ONE) VALUES ('Frd000008','Bệnh án bệnh nhân chương trình suy tim',NULL);

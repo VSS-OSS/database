@@ -1,0 +1,4 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000279','Mps000279_BangKeNgoaiTruBHYT__','Bảng kê ngoại trú BHYT (6556/QĐ-BYT)',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000280','Mps000280_BangKeNoiTruBHYT__','Bảng kê nội trú BHYT (6556/QĐ-BYT)',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000281','Mps000281_BangKeNoiTruVienPhi__','Bảng kê ngoại trú Viện phí(6556/QĐ-BYT)',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000282','Mps000282_BangKeNoiTruVienPhi__','Bảng kê nội trú Viện phí(6556/QĐ-BYT)',null);

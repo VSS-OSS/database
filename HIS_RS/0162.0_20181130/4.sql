@@ -1,0 +1,85 @@
+INSERT INTO "HIS_RS"."HIS_VACCINATION_STT" (ID, VACCINATION_STT_CODE, VACCINATION_STT_NAME) VALUES ('1', '01', 'Chưa xử lý');
+INSERT INTO "HIS_RS"."HIS_VACCINATION_STT" (ID, VACCINATION_STT_CODE, VACCINATION_STT_NAME) VALUES ('2', '02', 'Đang xử lý');
+INSERT INTO "HIS_RS"."HIS_VACCINATION_STT" (ID, VACCINATION_STT_CODE, VACCINATION_STT_NAME) VALUES ('3', '03', 'Hoàn thành');
+
+update his_vaccination set vaccination_stt_id = 3 where vaccination_stt_id is null and execute_time is not null;
+update his_vaccination set vaccination_stt_id = 1 where vaccination_stt_id is null;
+
+ALTER TABLE HIS_VACCINATION  
+MODIFY (VACCINATION_STT_ID NOT NULL);
+
+alter table HIS_VACCINATION modify (PATIENT_ID invisible);
+alter table HIS_VACCINATION modify (BRANCH_ID invisible);
+alter table HIS_VACCINATION modify (NUM_ORDER invisible);
+alter table HIS_VACCINATION modify (REQUEST_TIME invisible);
+alter table HIS_VACCINATION modify (REQUEST_DATE invisible);
+alter table HIS_VACCINATION modify (REQUEST_ROOM_ID invisible);
+alter table HIS_VACCINATION modify (REQUEST_DEPARTMENT_ID invisible);
+alter table HIS_VACCINATION modify (REQUEST_LOGINNAME invisible);
+alter table HIS_VACCINATION modify (REQUEST_USERNAME invisible);
+alter table HIS_VACCINATION modify (EXECUTE_TIME invisible);
+alter table HIS_VACCINATION modify (EXECUTE_DATE invisible);
+alter table HIS_VACCINATION modify (EXECUTE_ROOM_ID invisible);
+alter table HIS_VACCINATION modify (EXECUTE_DEPARTMENT_ID invisible);
+alter table HIS_VACCINATION modify (EXECUTE_LOGINNAME invisible);
+alter table HIS_VACCINATION modify (EXECUTE_USERNAME invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_CODE invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_NAME invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_FIRST_NAME invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_LAST_NAME invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_DOB invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_IS_HAS_NOT_DAY_DOB invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_ADDRESS invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_GENDER_ID invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_GENDER_NAME invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_CAREER_NAME invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_WORK_PLACE invisible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_WORK_PLACE_NAME invisible);
+alter table HIS_VACCINATION modify (VACCINATION_REACT_ID invisible);
+alter table HIS_VACCINATION modify (REACT_TIME invisible);
+alter table HIS_VACCINATION modify (PATHOLOGICAL_HISTORY invisible);
+alter table HIS_VACCINATION modify (FOLLOW_LOGINNAME invisible);
+alter table HIS_VACCINATION modify (FOLLOW_USERNAME invisible);
+alter table HIS_VACCINATION modify (DEATH_TIME invisible);
+alter table HIS_VACCINATION modify (PATIENT_TYPE_ID invisible);
+alter table HIS_VACCINATION modify (VACCINATION_EXAM_ID invisible);
+alter table HIS_VACCINATION modify (IS_YDT_UPLOAD invisible);
+
+alter table HIS_VACCINATION modify (PATIENT_ID visible);
+alter table HIS_VACCINATION modify (BRANCH_ID visible);
+alter table HIS_VACCINATION modify (NUM_ORDER visible);
+alter table HIS_VACCINATION modify (REQUEST_TIME visible);
+alter table HIS_VACCINATION modify (REQUEST_DATE visible);
+alter table HIS_VACCINATION modify (REQUEST_ROOM_ID visible);
+alter table HIS_VACCINATION modify (REQUEST_DEPARTMENT_ID visible);
+alter table HIS_VACCINATION modify (REQUEST_LOGINNAME visible);
+alter table HIS_VACCINATION modify (REQUEST_USERNAME visible);
+alter table HIS_VACCINATION modify (EXECUTE_TIME visible);
+alter table HIS_VACCINATION modify (EXECUTE_DATE visible);
+alter table HIS_VACCINATION modify (EXECUTE_ROOM_ID visible);
+alter table HIS_VACCINATION modify (EXECUTE_DEPARTMENT_ID visible);
+alter table HIS_VACCINATION modify (EXECUTE_LOGINNAME visible);
+alter table HIS_VACCINATION modify (EXECUTE_USERNAME visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_CODE visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_NAME visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_FIRST_NAME visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_LAST_NAME visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_DOB visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_IS_HAS_NOT_DAY_DOB visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_ADDRESS visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_GENDER_ID visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_GENDER_NAME visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_CAREER_NAME visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_WORK_PLACE visible);
+alter table HIS_VACCINATION modify (TDL_PATIENT_WORK_PLACE_NAME visible);
+alter table HIS_VACCINATION modify (VACCINATION_REACT_ID visible);
+alter table HIS_VACCINATION modify (REACT_TIME visible);
+alter table HIS_VACCINATION modify (PATHOLOGICAL_HISTORY visible);
+alter table HIS_VACCINATION modify (FOLLOW_LOGINNAME visible);
+alter table HIS_VACCINATION modify (FOLLOW_USERNAME visible);
+alter table HIS_VACCINATION modify (DEATH_TIME visible);
+alter table HIS_VACCINATION modify (PATIENT_TYPE_ID visible);
+alter table HIS_VACCINATION modify (VACCINATION_EXAM_ID visible);
+alter table HIS_VACCINATION modify (IS_YDT_UPLOAD visible);
+
+

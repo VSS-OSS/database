@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_NONE_MEDI_SERVICE" add constraint HIS_NONE_MEDI_SERVICE_FK2 foreign key("GOODS_TYPE_ID") references "HIS_GOODS_TYPE"("ID");

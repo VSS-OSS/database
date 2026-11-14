@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.SurgTreatmentList.ListRole','','Danh sách mã vai trò thực hiện pttt hiển thị theo thứ tự và cách nhau bởi dấu ";". Tối đa 10 mã');

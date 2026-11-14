@@ -1,0 +1,35 @@
+CREATE OR REPLACE TYPE T_HIS_MEDICINE_BEAN AS OBJECT
+(
+  AMOUNT                      NUMBER(19, 2),
+  APP_CREATOR                 VARCHAR2(50 BYTE),
+  APP_MODIFIER                VARCHAR2(50 BYTE),
+  CREATE_TIME                 NUMBER(14, 0),
+  CREATOR                     VARCHAR2(50 BYTE),
+  DETACH_AMOUNT               NUMBER(19, 2),
+  DETACH_KEY                  VARCHAR2(50 BYTE),
+  EXP_MEST_MEDICINE_ID        NUMBER(19, 0),
+  GROUP_CODE                  VARCHAR2(50 BYTE),
+  ID                          NUMBER(19, 0),
+  IS_ACTIVE                   NUMBER(2, 0),
+  IS_CK                       NUMBER(2, 0),
+  IS_DELETE                   NUMBER(2, 0),
+  IS_TH                       NUMBER(2, 0),
+  IS_USE                      NUMBER(2, 0),
+  MEDICINE_ID                 NUMBER(19, 0),
+  MEDI_STOCK_ID               NUMBER(19, 0),
+  MODIFIER                    VARCHAR2(50 BYTE),
+  MODIFY_TIME                 NUMBER(14, 0),
+  SESSION_KEY                 VARCHAR2(200 BYTE),
+  SESSION_TIME                NUMBER(14, 0),
+  SOURCE_ID                   NUMBER(19, 0),
+  TDL_IS_SALE_EQUAL_IMP_PRICE NUMBER(2, 0),
+  TDL_MEDICINE_EXPIRED_DATE   NUMBER(14, 0),
+  TDL_MEDICINE_IMP_PRICE      NUMBER(19, 4),
+  TDL_MEDICINE_IMP_TIME       NUMBER(14, 0),
+  TDL_MEDICINE_IMP_VAT_RATIO  NUMBER(19, 4),
+  TDL_MEDICINE_IS_ACTIVE      NUMBER(2, 0),
+  TDL_MEDICINE_TYPE_ID        NUMBER(19, 0),
+  TDL_SERVICE_ID              NUMBER(19, 0)
+)
+;
+/

@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('MOS.HIS_TREATMENT.IS_CHECK_TODAY_FINISH_TREATMENT', '0', 'Cấu hình có cảnh báo hồ sơ kết thúc trong ngày hay không. 1: có, 0: không');

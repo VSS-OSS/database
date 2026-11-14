@@ -1,0 +1,2 @@
+--them mau MRS00684
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) values((select id from sar_report_type where report_type_code = 'MRS00684'),'MRS0068402','BẢNG KÊ THANH TOÁN VIỆN PHÍ NỘI TRÚ THÊM GIAO DỊCH HỦY VÀ LẤY THEO THỜI GIAN GIAO DỊCH','{"FILE_NAME":"MRS00684_BangKeThanhToanVienPhiNoiTru_ThemGiaoDichHuyVaLayTheoThoiGianGiaoDich.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00684_BangKeThanhToanVienPhiNoiTru_ThemGiaoDichHuyVaLayTheoThoiGianGiaoDich.xlsx","EXTENSION":""}');

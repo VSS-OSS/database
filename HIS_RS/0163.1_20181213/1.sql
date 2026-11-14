@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.AssignPrescription.IsBlockWhileAcinByMedicineType','1','Bổ sung key cấu hình hệ thống có chặn hay không khi kê đơn thuốc tương tác với nhau: giá trị 1: chặn không cho bổ sung, giá trị #1: chỉ hiển thị cảnh báo');

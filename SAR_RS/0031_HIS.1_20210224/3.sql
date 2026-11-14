@@ -1,0 +1,3 @@
+ -- thêm mau bao cao MRS581
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00581'),'MRS0058106','Thống kê dịch vụ kỹ thuật thanh toán group theo nhóm cha','{"FILE_NAME":"MRS00581_BaoCaoThongKeDichVuThanhToanGroupNhomCha","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00581_BaoCaoThongKeDichVuThanhToanGroupNhomCha.xlsx","EXTENSION":""}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0058106') ;
+commit;

@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_TREATMENT_XML" add constraint HIS_TREATMENT_XML_UK1 unique("XML_TYPE","TREATMENT_ID");

@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.DESKTOP.PLUGINS.LIBRARY.PRINTBORDEREAU.IS_PRICE_WITH_DIFFERENCE','1','Có lấy giá chênh lệch vào đơn giá BV của loại dịch vụ: khám trong bảng kê 6556. Giá trị 1: có. Giá trị 0: không');

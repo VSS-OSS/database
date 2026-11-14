@@ -1,0 +1,1 @@
+drop trigger "HIS_RS"."HIS_MEDI_RECORD_6";

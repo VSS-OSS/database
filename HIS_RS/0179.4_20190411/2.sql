@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('MOS.IS_USING_SERVER_TIME', '0', 'Cấu hình bắt buộc sử dụng thời gian của server khi lưu các dữ liệu liên quan đến các chức năng: tiếp đón, chỉ định dịch vụ, kê đơn, giao dịch (thanh toán, hoàn ứng, tạm ứng), nhập viện, kết thúc điều trị. 1: bắt buộc. 0: không bắt buộc');

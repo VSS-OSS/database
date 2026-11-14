@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_PAY_FORM_BANK_FEE" add constraint HIS_PAY_FORM_BANK_FEE_FK1 foreign key("PAY_FORM_ID") references "HIS_PAY_FORM"("ID");

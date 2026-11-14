@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('MOS.HIS_TREATMENT.MINIMUM_TIMES_FOR_EXAM_WITH_SUBCLINICALS','','Khai báo số phút tối thiểu cho phép kết thúc điều trị đối với diện điều trị khám','HIS.Desktop.Plugins.AssignPrescriptionPK,HIS.Desktop.Plugins.ExamServiceReqExecute');

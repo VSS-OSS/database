@@ -1,0 +1,6 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.HIS_EXP_MEST.BCS.APPROVE.IS_AUTO_REPLACE','0','Có tự động duyệt thay thế thuốc/vật tư phiếu bù cơ số theo thuốc/vật tư được thay thế gần nhất hay không. 1 - Có, 0 - không.
+Mặc định 0. Chú ý: Cấu hình này chỉ hoạt động khi cấu hình cho phép duyệt thay thế phiếu bù cơ số được mở.');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.DESKTOP.PLUGINS.SURGSERVICEREQEXECUTE.BIG_START_TIME_CURRENT_TIME','0','Cấu hình cho phép nhập thời gian xử lý (bắt đầu/kết thúc) lớn hơn thời gian hiện tại ở màn hình xử  lý PTTT ,Giá trị 1 : Cho phép,Giá trị # 1 Không cho phép');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.FeeHospitalWarning.WarningHeinPrice','03:1500000;3000000;5000000:red;blue;green|02:200000;400000;600000:GreenYellow;Maroon;Orange','Cấu hình mức cảnh báo số tiền bhyt thanh toán cho bệnh nhân');
+
+INSERT INTO "HIS_RS"."HIS_ROOM_TYPE_MODULE" (ROOM_TYPE_ID, MODULE_LINK) VALUES ('2', 'HIS.Desktop.Plugins.MedicineMediStockSummary');

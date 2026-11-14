@@ -1,0 +1,3 @@
+-- them mau MRS00555
+insert into sar_report_template(report_type_id, report_template_code, report_template_name,REPORT_TEMPLATE_URL) select (select id from sar_report_type where report_type_code = 'MRS00555'),'MRS0055504','Tổng hợp điều trị nội trú','{"FILE_NAME":"MRS00555_TongHopDieuTriNoiTru.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\MRS00555_TongHopDieuTriNoiTru.xlsx","EXTENSION":""}' from dual where not exists (select 1 from sar_report_template where report_template_code='MRS0055504');
+commit;

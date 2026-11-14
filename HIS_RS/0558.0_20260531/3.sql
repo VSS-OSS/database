@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_PATIENT_PACKAGE" add constraint HIS_PATIENT_PACKAGE_FK1 foreign key("PACKAGE_ID") references "HIS_PACKAGE"("ID");

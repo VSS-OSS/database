@@ -1,0 +1,1 @@
+update his_sere_serv_temp set service_ids = to_char(service_id) where service_ids is null; commit;

@@ -1,0 +1,3 @@
+-- them dieu kien loc mrs531
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'MRS00531'),(select id from sar_form_field where form_field_code = 'FTHIS000011'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00531') ),'Các kho NGT_YC:','"UUCLN_MEDI_STOCK_CODEs":["KNGT"]','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00531') and json_output like '"UUCLN_MEDI_STOCK_CODEs":["KNGT"]%');
+commit;

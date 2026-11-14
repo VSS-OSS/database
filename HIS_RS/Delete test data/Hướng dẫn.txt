@@ -1,0 +1,4 @@
+Bộ script xóa dữ liệu test khi dựng hệ thống mới bao gồm
+6 file từ 1.sql đến 6.sql phục vụ xóa dữ liệu trên DB HIS_RS. Cần chạy lần lượt các file theo thứ tự
+1 file 7.sql xóa dữ liệu trên hệ thống xét nhiệm DB LIS_RS. Chạy trước hay chạy sau các script khác đều được chỉ cần đúng DB là được. Không test có thể bỏ qua
+1 file 8.sql xóa dữ liệu trên hệ thống văn bản điện tử EMR_RS. Chạy trước hay chạy sau các script khác đều được chỉ cần đúng DB là được. Không test có thể bỏ qua

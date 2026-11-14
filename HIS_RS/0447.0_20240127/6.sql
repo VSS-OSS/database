@@ -1,0 +1,4 @@
+ALTER TABLE HIS_PATIENT_TYPE 
+ADD (TREATMENT_TYPE_IDS VARCHAR2(500) );
+
+COMMENT ON COLUMN HIS_PATIENT_TYPE.TREATMENT_TYPE_IDS IS 'danh sach dien dieu tri bat buoc. Phan cach nhau boi dau phay(,)';

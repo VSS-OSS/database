@@ -1,0 +1,2 @@
+drop view "HIS_RS"."V_HIS_SERE_SERV_0";
+DROP TYPE "HIS_RS"."T_V_HIS_SERE_SERV_0";

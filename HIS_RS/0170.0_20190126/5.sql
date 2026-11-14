@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('MOS.LIS.ROCHE.FILE_FORMAT.ORDER_PREFIX', 'IN', 'Quy định tiền tố của tên file gửi yêu cầu xét nghiệm sang hệ thống Roche');

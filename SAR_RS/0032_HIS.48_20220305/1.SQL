@@ -1,0 +1,6 @@
+ -- them dieu kien loc MRS00296
+INSERT INTO SAR_RETY_FOFI (REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) SELECT (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00296' ), (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000019'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00296') ), 'Lấy cả giao dịch 0 đồng', '"TAKE_ZERO_PRICE":{0}_OUTPUT0:false', null FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM SAR_RETY_FOFI WHERE (REPORT_TYPE_ID = (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00296') AND FORM_FIELD_ID = (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000019') AND JSON_OUTPUT like '%"TAKE_ZERO_PRICE":{0}_OUTPUT0:false%'));
+commit;
+-- sua dieu kien loc MRS00289
+update sar_rety_fofi set json_output= replace(json_output,'""','"') where report_type_id=(select id from sar_report_type where report_type_code='MRS00289') and json_output like '%""CHANGE_TYPE_TO_TYPE""%';
+commit;

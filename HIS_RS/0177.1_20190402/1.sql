@@ -1,0 +1,8 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.AssignService.DepartmentCodeNoDifference','','Danh sách các mã khoa (khoa chỉ định) tự động tích "Không tính chênh lệch" khi chỉ dịnh dịch vụ. Cách nhau bởi dấu ,');
+update his_config set description = 'Ở màn hình chỉ định dịch vụ, có cho phép chọn 1 hay nhiều dịch vụ cha trên cây danh sách dịch vụ hay không. Giá trị 1 cho phép chọn 1 dịch vụ cha. Giá trị khác 1 cho phép chọn nhiều dịch vụ' where key = 'HIS.Desktop.Plugins.AssignService.IsSingleCheckservice';
+update his_config set description = 'Khi kết thúc điều trị với bệnh nhân điều trị nội trú có check đã chỉ định giường hoặc số ngày giường khác với số ngày điều trị hay không? 1 - Kiểm tra.
+0 - Không kiểm tra' where key = 'HIS.DESKTOP.TREATMENT_FINISH.CHECK_ASSIGN_SERVICE_BED';
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.CHECK_HEIN_CARD.BHXH__ADDRESS','https://egw.baohiemxahoi.gov.vn',' Bổ sung cấu hình hệ thống để cho phép cấu hình địa chỉ API check thông tuyến BHYT.');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('MOS.EXP_MEST.EXPORT_SALE.MUST_BILL','0','Cấu hình có bắt buộc thanh toán mới cho thực xuất phiếu xuất bán hay không
+1 - Có bắt. Giá trị khác - Không bắt buộc');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.Desktop.Plugins.AssignService.IsSearchAll','1','Màn hình chỉ định dịch vụ,Key cấu hình Option tìm kiếm. Đặt 1: Tìm kiếm luôn tìm kiếm trong tất cả dịch vụ. Đặt 0: tìm kiếm trong số các dịch vụ của nhóm đã được chọn. (chưa chọn nhóm nào thì tìm kiếm trong toàn bộ danh mục dịch vụ');

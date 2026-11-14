@@ -1,0 +1,2 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME, EMR_DOCUMENT_TYPE_CODE, PRINT_LOG_ENABLE, GEN_SIGNATURE_ENABLE) select 'Mps000429','ToDieuTriTrongBenhAn___','Tờ điều trị trong bệnh án', NULL, 1, 1 from dual where not exists (select 1 from SAR_PRINT_TYPE where PRINT_TYPE_CODE = 'Mps000429');
+COMMIT;

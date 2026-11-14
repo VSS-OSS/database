@@ -1,0 +1,2 @@
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION)
+VALUES ('MOS.TREATMENT.IS_ALLOW_MANY_TREATMENT_OPENING', '0', 'Cấu hình cho phép mở nhiều hồ sơ điều trị của cùng 1 bệnh nhân hay không. 1: Cho phép. Khác 1: không cho phép');

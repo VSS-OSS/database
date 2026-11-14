@@ -1,0 +1,7 @@
+--script của ninhdd
+
+Insert into HIS_REPORT_TYPE_CAT (REPORT_TYPE_CODE,CATEGORY_CODE,CATEGORY_NAME) values ('MRS00439','SURG','PT');
+-- Thêm Nhóm báo cáo MRS00556
+Insert into HIS_REPORT_TYPE_CAT (REPORT_TYPE_CODE,CATEGORY_CODE,CATEGORY_NAME) values ('MRS00556','BONE','Đo mật độ xương');
+Insert into HIS_REPORT_TYPE_CAT (REPORT_TYPE_CODE,CATEGORY_CODE,CATEGORY_NAME) values ('MRS00556','EEG','Điện não');
+update HIS_REPORT_TYPE_CAT set category_name = 'Điện tim' where REPORT_TYPE_CODE='MRS00556' AND CATEGORY_CODE='ECG';

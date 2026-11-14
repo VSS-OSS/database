@@ -1,0 +1,1 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('HIS.DESKTOP.REGISTER.VALIDATE__T_H_X','0','Tiếp đón 2 có bắt buộc nhập THX hay không. 1: Bắt buộc. Giá trị khác: Không bắt buộc');

@@ -1,0 +1,1 @@
+INSERT INTO LIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('LIS.LIS_SAMPLE.MUST_APPROVE_RESULT_BEFORE_RETURN','0','Cấu hình có bắt buộc duyệt kết quả trước khi trả kết quả hay không. 1 - Bắt buộc, 0 - Không. Mặc định 0');

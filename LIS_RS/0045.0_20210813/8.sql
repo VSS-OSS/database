@@ -1,0 +1,4 @@
+ALTER TABLE LIS_SAMPLE 
+ADD (IS_GENERATE_PATIENT_CODE NUMBER(2, 0) );
+
+COMMENT ON COLUMN LIS_SAMPLE.IS_GENERATE_PATIENT_CODE IS '1- Tu dong sinh ma benh nhan khi mau benh pham co thong tin BN';

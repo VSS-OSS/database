@@ -1,0 +1,5 @@
+-- Xóa sequence hiện tại
+DROP SEQUENCE HIS_CAREER_TITLE_SEQ;
+
+-- Tạo sequence mới bắt đầu từ 11
+CREATE SEQUENCE HIS_CAREER_TITLE_SEQ START WITH 11 INCREMENT BY 1;

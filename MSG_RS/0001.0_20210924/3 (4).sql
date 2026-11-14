@@ -1,0 +1,7 @@
+create or replace TRIGGER "MSG_RS"."MSG_ROOM_3" BEFORE INSERT ON MSG_ROOM FOR EACH ROW
+DECLARE 
+    v_code          MSG_ROOM.ROOM_CODE%TYPE;
+BEGIN
+    SELECT SYS_GUID() INTO v_code FROM DUAL;
+    :NEW.ROOM_CODE := v_code;
+END;

@@ -1,0 +1,7 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+INSERT INTO HIS_CONFIG(KEY, DESCRIPTION, DEFAULT_VALUE, MODULE_LINKS) VALUES ('MOS.HIS_SERVICE_REQ.EXAM_USER_MUST_HAS_DIPLOMA', '1: Tài khoản xử lý khám bắt buộc phải có thông tin chứng chỉ hành nghề. Khác: Không bắt buộc', '1', 'HIS.Desktop.Plugins.ExamServiceReqExecute');
+
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) SELECT 'MOS.HIS_MOBA_IMP_MEST.CABINET.MOBA_INTO_MEDI_STOCK_EXPORT','0','Có cho phép nhập thu hồi đơn tủ trực về tủ trực hay không: 1-Có; 0-Không','HIS.Desktop.Plugins.MobaCabinetCreate' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_MOBA_IMP_MEST.CABINET.MOBA_INTO_MEDI_STOCK_EXPORT');
+
+COMMIT;

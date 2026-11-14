@@ -1,0 +1,20 @@
+1. Backup bảng his_icd
+2. Tạo cột old_icd_code và old_icd_main_text, icd_sub_code_bk trong treatment, service_req
+3. Update 2 bảng trong mục 2 (update full) dữ liệu như sau
+icd_code (từ icd) vào old_icd_code
+icd_main_text (nếu khác null) vào old_icd_main_text - còn nếu null thì:
+icd_name (từ icd) vào old_icd_main_text
+icd_sub_code --> icd_sub_code_bk
+4. Update dữ liệu bảng icd (sửa, thêm, xóa)
+5. Update treatment, service_req, tracking (sử dụng icd mới theo 4210) trường old_icd_code & old_icd_main_text về = null
+6. Update treatment, service_req, tracking (sử dụng icd mới theo 4210) trường icd_sub_code
+update ; vào đầu & cuối icd_sub_code nếu chưa tồn tại
+replace(icd_sub_code, ma_cu, ma_moi)
+8. Sửa lại các view dunglh gửi, đoạn lấy ra icd_code và icd_main_text thì sử dụng câu lệnh case when để truy vấn dữ liệu từ bảng icd hoặc lấy từ trường old_icd_
+
+------------
+Các bước xử lý sau khi nâng cấp lên HIS6
+1. Copy dữ liệu từ old_icd_code và old_icd_main_text vào icd_code và icd_main_text (trong bảng tương ứng) nếu 2 cột này có dữ liệu
+2. Drop 2 cột old_icd_ này đi
+3. Drop cột icd_sub_code_bk
+4. Xóa bảng icd_bk & sequence

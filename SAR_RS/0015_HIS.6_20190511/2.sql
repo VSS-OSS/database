@@ -1,0 +1,2 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000301','Mps000301__CongKhaiDichVuTheoKhoa','Phiếu Công Khai Dịch Vụ Theo Khoa',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000302','Mps000302__Bangketonghop6556','Bảng kê tổng hợp 6556',null);

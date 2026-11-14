@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_CUSTOMER_SOURCE_DT" add constraint HIS_CUSTOMER_SOURCE_DT_FK1 foreign key("CUSTOMER_SOURCE_ID") references "HIS_CUSTOMER_SOURCE"("ID");

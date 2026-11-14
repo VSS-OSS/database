@@ -1,0 +1,5 @@
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000311','Mps000311_PhieuSuDungVatTuGiaTriLon','Phiếu sử dụng vật tư giá trị lớn',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000312','Mps000312_Bangetonghopgoi','Bảng kê tổng hợp gói',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000313','Mps000313_Bangketonghopgoi6556','Bảng kê tổng hợp 6556 gói.',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000314','Mps000314_BangketonghopchiphidichvuCCT','Bảng kê tổng hợp chi phí cùng chi trả',null);
+Insert into SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME,IS_NO_GROUP) values ('Mps000315','Mps000315_PhieukiemtraSKdinhki','Phiếu kiểm tra sức khỏe định kỳ',null);

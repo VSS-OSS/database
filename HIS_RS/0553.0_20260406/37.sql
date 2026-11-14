@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_DISEASE_DETAIL_RESULT" add constraint HIS_DISEASE_DETAIL_RESULT_FK1 foreign key("DISEASE_DETAIL_ID") references "HIS_DISEASE_DETAIL"("ID");

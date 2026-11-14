@@ -1,0 +1,4 @@
+ALTER TABLE HIS_DEBATE 
+ADD (SURG_GROUP_TYPE NUMBER(19) );
+
+COMMENT ON COLUMN HIS_DEBATE.SURG_GROUP_TYPE IS 'phan nhom mo: 1-cap cuu, 2-ban cap, 3- chuong trinh';

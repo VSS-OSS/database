@@ -1,0 +1,1 @@
+alter table "HIS_RS"."HIS_KSK_RELATION" add constraint HIS_KSK_RELATION_FK1 foreign key("KSK_PROFILE_ID") references "HIS_KSK_PROFILE"("ID");

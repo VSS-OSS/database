@@ -1,0 +1,1 @@
+create or replace TYPE "T_SERE_SERV" IS TABLE OF T_HIS_SERE_SERV;

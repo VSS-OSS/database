@@ -1,0 +1,12 @@
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME) VALUES ('Mps000465','Mps000465_PhieuYeuCauXetNghiemTest','Phiếu yêu cầu xét nghiệm Test');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME) VALUES ('Mps000466','Mps000466_PhieuYeuCauXetNghiemGiaiPhauBenh','Phiếu yêu cầu xét nghiệm Giải phẫu bệnh');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME) VALUES ('Mps000467','Mps000467_PhieuYeuCauXetNghiemNuocTieu','Phiếu yêu cầu xét nghiệm Nước tiểu');
+
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME) VALUES ('Mps000468','Mps000468_PhieuKetQuaXetNghiemTest','Phiếu kết quả Xét nghiệm Test');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME) VALUES ('Mps000469','Mps000469_PhieuKetQuaXetNghiemGiaiPhauBenh','Phiếu kết quả Xét nghiệm Giải phẫu bệnh');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME) VALUES ('Mps000470','Mps000470_PhieuKetQuaXetNghiemNuocTieu','Phiếu kết quả Xét nghiệm Nước tiểu');
+
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME) VALUES ('Mps000471','Mps000471_PhieuKetQuaCanLamSangTongHop','Phiếu kết quả cận lâm sàng tổng hợp');
+INSERT INTO SAR_PRINT_TYPE (PRINT_TYPE_CODE,FILE_PATTERN,PRINT_TYPE_NAME) VALUES ('Mps000472','Mps000472_BangKiemThucHienQuyCheHoSoBenhAn','Bảng kiểm thực hiện quy chế hồ sơ bệnh án');
+
+COMMIT;

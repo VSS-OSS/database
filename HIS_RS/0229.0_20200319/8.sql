@@ -1,0 +1,4 @@
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('HIS.HIS_PAY_FORM.DEFAULT_OPTION','0','1 - Măc định chọn hình thức giao dịch "Một thẻ quốc gia" khi mở chức năng "Tạm thu dịch vụ" từ chức năng "Chỉ định dịch vụ kỹ thuật" và không cho phép sửa đổi.','');
+INSERT INTO HIS_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('MOS.HIS_TREATMENT.MUST_SET_PROGRAM_WHEN_FINISHING_IN_PATIENT','0','1: Bắt buộc nhập chương trình khi kết thúc điều trị đối với bệnh nhân điều trị nội trú','');
+
+update his_config set description = 'Tùy chọn chặn xử lý y lệnh đối với các hồ sơ BHYT không phải nội trú: 1 - Không chặn, 2 - Chặn với bệnh nhân BHYT diện Khám và dịch vụ có ĐTTT không phải là BHYT. 0 - Có chặn' where key = 'MOS.HIS_SERVICE_REQ.NOT_REQUIRE_FEE_FOR_BHYT';

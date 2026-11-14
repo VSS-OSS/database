@@ -1,0 +1,32 @@
+--them dieu kien loc MRS00021
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'MRS00021'),(select id from sar_form_field where form_field_code = 'FTHIS000019'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00021') ),'Tách khoa chỉ định','"IS_SPLIT_DEPA":{0}_OUTPUT0:false','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00021') and json_output like '%"IS_SPLIT_DEPA"%');
+commit;
+--xóa điều kiện lọc khoa chỉ định MRS00371
+delete from sar_rety_fofi where report_type_id in (select id from sar_report_type where report_type_code='MRS00371') and json_output like '%REQUEST_DEPARTMENT_ID%';
+commit;
+--them dieu kien loc MRS00371
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'MRS00371'),(select id from sar_form_field where form_field_code = 'FTHIS000016'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00371') ),'khoa chỉ định','"REQUEST_DEPARTMENT_IDs":{0}','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00371') and json_output like '%"REQUEST_DEPARTMENT_IDs"%');
+commit;
+--them dieu kien loc MRS00371
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'MRS00371'),(select id from sar_form_field where form_field_code = 'FTHIS000016'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00371') ),'bác sĩ chỉ định','"REQUEST_LOGINNAMEs":{0}','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00371') and json_output like '%"REQUEST_LOGINNAMEs"%');
+commit;
+--them dieu kien loc MRS00371
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'MRS00371'),(select id from sar_form_field where form_field_code = 'FTHIS000016'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00371') ),'khoa chỉ định','"REQUEST_DEPARTMENT_IDs":{0}','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00371') and json_output like '%"REQUEST_DEPARTMENT_IDs"%');
+commit;
+--them dieu kien loc MRS00652
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'MRS00652'),(select id from sar_form_field where form_field_code = 'FTHIS000019'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00652') ),'check tỉnh từ mã DKKCBBD','"IS_PROVINCE_FROM_MEDI_ORG":{0}_OUTPUT0:false','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00652') and json_output like '%"IS_PROVINCE_FROM_MEDI_ORG"%');
+commit;
+
+--them dieu kien loc MRS00287
+insert into sar_rety_fofi (report_type_id,form_field_id,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE,IS_ACTIVE)  select (select id from sar_report_type where report_type_code = 'MRS00287'),(select id from sar_form_field where form_field_code = 'FTHIS000016'),(select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00287') ),'hình thức thanh toán','"PAY_FORM_IDs":{0}','0','1' from dual where not exists(select 1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code = 'MRS00287') and json_output like '%"PAY_FORM_IDs"%');
+commit;
+-- them dieu kien loc MRS00679
+insert into sar_rety_fofi (report_type_id,form_field_id,num_order,description,json_output,is_require) select (select id from sar_report_type where report_type_code = 'MRS00679' ), (select id from sar_form_field where form_field_code = 'FTHIS000016'), (select max(nvl(num_order,0))+1 from sar_rety_fofi where report_type_id =(select id from sar_report_type where report_type_code='MRS00679')), 'Loại y lệnh:', '"SERVICE_REQ_TYPE_IDs":{0}', 0 from dual where not exists (select 1 from sar_rety_fofi where (report_type_id = (select id from sar_report_type where report_type_code = 'MRS00679') and form_field_id = (select id from sar_form_field where form_field_code = 'FTHIS000016') and json_output like '%"SERVICE_REQ_TYPE_IDs":{0}%'));
+commit;
+delete from sar_rety_fofi where report_type_id in(select id from sar_report_type where report_type_code='MRS00171') and json_output like '%TREATMENT_TYPE_ID%';
+commit;
+delete from sar_rety_fofi where report_type_id in(select id from sar_report_type where report_type_code='MRS00171') and json_output like '%PATIENT_TYPE_ID%';
+commit;
+--them dieu kien loc mrs00171
+INSERT INTO SAR_RETY_FOFI (REPORT_TYPE_ID,FORM_FIELD_ID,NUM_ORDER,DESCRIPTION,JSON_OUTPUT,IS_REQUIRE) SELECT (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00171' ), (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000021'), (select max(num_order)+1 from sar_rety_fofi where report_type_id in (select id from sar_report_type where report_type_code='MRS00171')), 'Loại dịch vụ,Dịch vụ:', '"PATIENT_TYPE_IDs":{0},"TREATMENT_TYPE_IDs":{1}', null FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM SAR_RETY_FOFI WHERE (REPORT_TYPE_ID = (SELECT ID FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'MRS00171') AND FORM_FIELD_ID = (SELECT ID FROM SAR_FORM_FIELD WHERE FORM_FIELD_CODE = 'FTHIS000021') AND JSON_OUTPUT like '%"PATIENT_TYPE_IDs":{0},"TREATMENT_TYPE_IDs":{1}%'));
+commit;
