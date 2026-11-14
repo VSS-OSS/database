@@ -1,0 +1,1 @@
+INSERT INTO SDA_CONFIG_APP (KEY,DEFAULT_VALUE,VALUE_TYPE,DESCRIPTION,APP_CODE) VALUES ('CONFIG_KEY__DESKTOP_COMMON_NUMBER_SEPERATE',4,'int','Định dạng hiển thị số tiền tệ trong phần mềm, cấu hình số chữ số sau dấu phẩy, giá trị mặc định là 0','THE');

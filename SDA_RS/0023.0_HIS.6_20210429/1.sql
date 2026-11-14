@@ -1,0 +1,4 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+INSERT INTO "SDA_RS"."SDA_CONFIG_APP" (KEY, DEFAULT_VALUE, VALUE_TYPE, VALUE_ALLOW_IN, DESCRIPTION) VALUES ('CONFIG_KEY__HIS_DESKTOP__ELECTRONIC_BILL__PRINT_NUM_COPY', '1', 'long', null, 'Cấu hình số lượng bản copy sẽ được in ra khi in hóa đơn điện tử.');
+commit;

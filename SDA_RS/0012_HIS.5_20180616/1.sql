@@ -1,0 +1,3 @@
+INSERT INTO SDA_CONFIG_APP(KEY,DEFAULT_VALUE,VALUE_TYPE,VALUE_ALLOW_MIN,VALUE_ALLOW_MAX,VALUE_ALLOW_IN,DESCRIPTION,APP_CODE) VALUES ('CONFIG_KEY__IS_USE_HID_SYNC', '0', 'int', NULL, NULL, NULL, 'Cấu hình đồng bộ dữ liệu lên hệ thống Hồ sơ sức khỏe cá nhân. Giá trị 1: đồng bộ. Giá trị khác 1 hoặc rỗng: không đồng bộ', 'HIS');
+
+INSERT INTO SDA_CONFIG_APP(KEY,DEFAULT_VALUE,VALUE_TYPE,VALUE_ALLOW_MIN,VALUE_ALLOW_MAX,VALUE_ALLOW_IN,DESCRIPTION,APP_CODE) VALUES ('CONFIG_KEY__IS_RUN_AUP_V2', '0', 'int', NULL, NULL, NULL, 'Cấu hình bật chế độ fix lỗi AUP. Giá trị 1: bật. Giá trị khác 1 hoặc rỗng: tắt', 'HIS');

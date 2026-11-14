@@ -1,0 +1,1 @@
+INSERT INTO THE_CONFIG (KEY,VALUE,DEFAULT_VALUE,DESCRIPTION) VALUES  ('THE_LAST_PING_KIOSK',NULL,'36000','Thời gian Kiosk ping lên server(tính bằng giây)');

@@ -1,0 +1,4 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+INSERT INTO "SDA_RS"."SDA_CONFIG_APP" (KEY, DEFAULT_VALUE, VALUE_TYPE, VALUE_ALLOW_IN, DESCRIPTION) VALUES ('CONFIG_KEY__HIS_DESKTOP__TIME_NO_EXECUTE_KIOS', '300000', 'long', null, 'Cấu hình thời gian tự động thoát ra màn hình chờ tab thẻ ki-ốt');
+commit;

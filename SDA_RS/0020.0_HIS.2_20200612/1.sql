@@ -1,0 +1,4 @@
+
+
+INSERT INTO SDA_CONFIG_APP (KEY, DEFAULT_VALUE, VALUE_TYPE, DESCRIPTION, APP_CODE, MODULE_LINKS)
+VALUES ('CONFIG_KEY__EXAM_SERVICE_REQ_EXCUTE__TAB_INFO_SHOW_DEFAULT','1','int','Tab thông tin xử lý khám mặc định chọn trên màn hình xử lý khám: 1 - Tab chung, 2 - Tab tuần hoàn, 3 - Tab hô hấp, 4 - Tab tiêu hóa, 5 - Tab thận tiết niệu, 6 - Tab thần kinh, 7 - Tab cơ khớp xương, 8 - Tab tai mũi họng, 9 - Tab răng hàm mặt, 10 - Tab mắt, 11 - Tab nội tiết, 12 - Tab tâm thần, 13 - Tab dinh dưỡng, 14 - Tab vận động, 15 - Tab sản phụ khoa. Mặc định là 1.','HIS','HIS.Desktop.Plugins.ExamServiceReqExecute');

@@ -1,0 +1,5 @@
+ALTER TABLE THE_BRANCH 
+ADD (BANK_BRANCH_CODE VARCHAR2(50) );
+
+COMMENT ON COLUMN THE_BRANCH.BANK_BRANCH_CODE IS 'Ma chi nhanh ngan hang phoi hop phat hanh the';
+

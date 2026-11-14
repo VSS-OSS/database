@@ -1,0 +1,1 @@
+UPDATE SDA_CONFIG_APP SET DESCRIPTION = 'Chọn chế độ in phiếu lĩnh thuốc gây nghiện, hướng tâm thần. 2 : In riêng thuốc gây nghiện, thuốc hướng thần, thuốc thường, sản phẩm hỗ trợ (bao gồm TPCN và vật tư). 1: In tổng hợp. 0:In riêng thuốc gây nghiện, thuốc hướng thần, thuốc thường, thực phẩm chức năng' WHERE KEY = 'CONFIG_KEY__CHE_DO_PHIEU_LINH_THUOC_GAY_NGHIEN_HUONG_TAM_THAN';

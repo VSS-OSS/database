@@ -1,0 +1,1 @@
+INSERT INTO SDA_CONFIG_APP(KEY,DEFAULT_VALUE,VALUE_TYPE,DESCRIPTION,APP_CODE) VALUES('CONFIG_HSSK_CALL_ROOM','https://hsskcn-12c-vn-fbqlqwpmnv.now.sh','string','Link trang web hội thảo trực tuyến','HSK');

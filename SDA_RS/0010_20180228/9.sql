@@ -1,0 +1,1 @@
+INSERT INTO SDA_CONFIG(KEY, VALUE, DEFAULT_VALUE, DESCRIPTION) VALUES ('SDA_EVENT_LOG.CONFIG_GENERATE_MODULE', 'Từ Khóa Tìm kiếm ?  | Mã bệnh nhân ? PATIENT_CODE: | Mã điều trị ? TREATMENT_CODE: | Mã phiếu xuất ? EXP_MEST_CODE: | MÃ phiếu nhập ? IMP_MEST_CODE: | Mã y lệnh ? SERVICE_REQ_CODE:','', 'Cấu hình các nhóm tìm kiếm' );

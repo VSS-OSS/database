@@ -1,0 +1,4 @@
+
+INSERT INTO TVB_ROLE (ROLE_CODE, ROLE_NAME) VALUES ('AGENT_NOT_APPROVAL', 'Cộng tác viên chưa được duyệt');
+
+COMMIT;

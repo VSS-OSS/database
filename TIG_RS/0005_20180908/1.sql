@@ -1,0 +1,1 @@
+UPDATE "TIG_RS"."TIG_TRANSACTION_TYPE" SET TRANSATION_INFO = 'Chuyển tiền viện phí tại {0}' WHERE ID = 11;

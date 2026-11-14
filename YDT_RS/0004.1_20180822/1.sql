@@ -1,0 +1,1 @@
+Grant create job to YDT_RS; --chạy bằng acc sys

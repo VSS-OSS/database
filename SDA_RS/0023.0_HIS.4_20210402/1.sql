@@ -1,0 +1,1 @@
+Insert into SDA_HIDE_CONTROL (APP_CODE,MODULE_LINK,CONTROL_CODE,CONTROL_PATH) values ('HIS','HIS.Desktop.Plugins.ExamServiceReqExecute','btnConnectBloodPressure','layoutControl1.Root.layoutControlItem1.layoutControl2.Root.layoutControlItem2.layoutControl3.Root.lcgDHST.layoutControlItem73.btnConnectBloodPressure');

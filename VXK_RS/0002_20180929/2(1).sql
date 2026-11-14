@@ -1,0 +1,12 @@
+create or replace TYPE T_VXK_JOURNEY_GENERAL AS OBJECT
+(
+	BEGIN_IDS					VARCHAR2(2000),
+	END_IDS						VARCHAR2(2000),
+	BEGIN_DATE					NUMBER(14,0),
+	LENGTH_AVEGARE              NUMBER(19, 2),
+	TIME_AVEGARE                NUMBER(19,0),
+	COUNT_JOURNEY               NUMBER(19,0),
+	COUNT_CARRIER               NUMBER(19, 0),
+	PRICE_AVEGARE               NUMBER(19,4)
+)
+;

@@ -1,0 +1,3 @@
+
+INSERT INTO SDA_CONFIG_APP (KEY, DEFAULT_VALUE, VALUE_TYPE, DESCRIPTION, APP_CODE) VALUES ('CONFIG_KEY__LOGIN_AUTO_SELECT_ROOM__ROOM_CODE', NULL, 'string', 'Cấu hình tự động chọn phòng làm việc sau khi đăng nhập PM (Nhập mã phòng cần tự động đăng nhập). Mặc định rỗng.', 'THE');
+INSERT INTO SDA_CONFIG_APP (KEY, DEFAULT_VALUE, VALUE_TYPE, DESCRIPTION, APP_CODE) VALUES ('CONFIG_KEY__LOGIN_AUTO_SELECT_MODULE__MODULE_LINK', NULL, 'string', 'Cấu hình tự động mở chức năng sau khi chọn phòng làm việc (Nhập moduleLink của chức năng), Chỉ thực hiện tự động mở khi chỉ có 1 phòng làm việc và chức năng nằm trong phòng đấy. Mặc định rỗng.', 'THE');

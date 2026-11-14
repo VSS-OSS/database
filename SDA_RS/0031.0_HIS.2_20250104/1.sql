@@ -1,0 +1,3 @@
+INSERT INTO SDA_CONFIG_APP (KEY,DEFAULT_VALUE,VALUE_TYPE,DESCRIPTION) 
+VALUES  ('CONFIG_KEY__GOI_BENH_NHAN_THANH_TOAN_VP_QUA_CPA','0','int','Giá trị 1: Gọi bệnh nhân thanh toán viện phí qua CPA.');
+commit;

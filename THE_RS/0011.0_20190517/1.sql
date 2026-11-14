@@ -1,0 +1,10 @@
+ALTER TABLE THE_BRANCH 
+ADD (BANK_NAME VARCHAR2(100) );
+
+ALTER TABLE THE_BRANCH 
+ADD (BANK_ADDRESS VARCHAR2(500) );
+
+COMMENT ON COLUMN THE_BRANCH.BANK_NAME IS 'Ten don vi ngan hang phoi hop phat hanh the';
+
+COMMENT ON COLUMN THE_BRANCH.BANK_ADDRESS IS 'Dia chi don vi ngan hang phoi hop phat hanh the';
+

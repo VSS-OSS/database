@@ -1,0 +1,11 @@
+INSERT INTO SDA_CONFIG (KEY, VALUE, DEFAULT_VALUE, DESCRIPTION)
+SELECT 'SAR.SAR_REPORT.SEND_MAIL__ENABLE', '0', '0', 'Bật/tắt gửi báo cáo qua email trong thao tác Gửi báo cáo. 0 hoặc không khai báo: tắt (mặc định); 1: bật'
+  FROM DUAL
+ WHERE NOT EXISTS (SELECT 1 FROM SDA_CONFIG WHERE KEY = 'SAR.SAR_REPORT.SEND_MAIL__ENABLE');
+
+INSERT INTO SDA_CONFIG (KEY, VALUE, DEFAULT_VALUE, DESCRIPTION)
+SELECT 'SAR.SAR_REPORT.SEND_MAIL__MAX_ATTACH_SIZE_MB', '10', '10', 'Ngưỡng dung lượng tệp đính kèm tối đa, đơn vị MB. Tệp vượt ngưỡng thì không gửi thư và báo lại cho người gửi'
+  FROM DUAL
+ WHERE NOT EXISTS (SELECT 1 FROM SDA_CONFIG WHERE KEY = 'SAR.SAR_REPORT.SEND_MAIL__MAX_ATTACH_SIZE_MB');
+
+COMMIT;

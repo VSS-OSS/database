@@ -1,0 +1,1 @@
+drop table "SDA_RS"."SDA_METADATA_TYPE";

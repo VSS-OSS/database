@@ -1,0 +1,6 @@
+Insert into SDA_HIDE_CONTROL (APP_CODE,MODULE_LINK,CONTROL_CODE,CONTROL_PATH) values ('HIS','HIS.Desktop.Plugins.RegisterV2','lciMilitaryRankNew','layoutControl2.layoutControlGroup2.layoutControlItem1.layoutControl1.layoutControlGroup1.pnlServiceRoomInfomation.ucPatientRaw1.layoutControl1.Root.lciMilitaryRankNew');
+Insert into SDA_HIDE_CONTROL (APP_CODE,MODULE_LINK,CONTROL_CODE,CONTROL_PATH) values ('HIS','HIS.Desktop.Plugins.RegisterV2','lciPatientClassifyNew','layoutControl2.layoutControlGroup2.layoutControlItem1.layoutControl1.layoutControlGroup1.pnlServiceRoomInfomation.ucPatientRaw1.layoutControl1.Root.lciPatientClassifyNew');
+Insert into SDA_HIDE_CONTROL (APP_CODE,MODULE_LINK,CONTROL_CODE,CONTROL_PATH) values ('HIS','HIS.Desktop.Plugins.RegisterV2','lciPositionNew','layoutControl2.layoutControlGroup2.layoutControlItem1.layoutControl1.layoutControlGroup1.pnlServiceRoomInfomation.ucPatientRaw1.layoutControl1.Root.lciPositionNew');
+Insert into SDA_HIDE_CONTROL (APP_CODE,MODULE_LINK,CONTROL_CODE,CONTROL_PATH) values ('HIS','HIS.Desktop.Plugins.RegisterV2','lciWorkPlaceNameNew','layoutControl2.layoutControlGroup2.layoutControlItem1.layoutControl1.layoutControlGroup1.pnlServiceRoomInfomation.ucPatientRaw1.layoutControl1.Root.lciWorkPlaceNameNew');
+
+Commit;

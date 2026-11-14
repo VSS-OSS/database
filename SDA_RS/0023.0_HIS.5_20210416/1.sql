@@ -1,0 +1,2 @@
+Insert into SDA_HIDE_CONTROL (APP_CODE,MODULE_LINK,CONTROL_CODE,CONTROL_PATH) values ('HIS','HIS.Desktop.Plugins.HisDhst','btnConnectBloodPressure','layoutControl4.layoutControlGroup3.layoutControlItem4.lcEditorInfo.Root.layoutControlItem44.btnConnectBloodPressure');
+Insert into SDA_HIDE_CONTROL (APP_CODE,MODULE_LINK,CONTROL_CODE,CONTROL_PATH) values ('HIS','HIS.Desktop.Plugins.CareCreate','btnConnectBloodPressure','layoutControl1.layoutControlGroup1.lcgDhst.layoutControlItem5.btnConnectBloodPressure');

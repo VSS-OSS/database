@@ -1,0 +1,210 @@
+-- ============================================================================
+-- [CHẠY TRÊN PROD] - schema VTQ_RS
+-- Tạo ĐỦ 6 bảng mới (Việc 1 + Việc 20464 + EinvoiceInfo). Kiểu cột lấy từ EDMX.
+-- CHẠY HOÀN TOÀN TRÊN PROD - không cần đụng TEST.
+--   Sau file này chạy tiếp 02_PROD_alter_columns.sql (thêm cột bảng cũ).
+--
+-- Lưu ý: nếu bảng/sequence đã tồn tại sẽ báo ORA-00955 -> BỎ QUA (đã có).
+-- Thứ tự tạo: bảng được tham chiếu đứng trước.
+-- ============================================================================
+
+-- ---------------------------------------------------------------------------
+-- 1) VTQ_SERVICE_TYPE (loại dịch vụ)
+-- ---------------------------------------------------------------------------
+CREATE TABLE VTQ_RS.VTQ_SERVICE_TYPE (
+    ID           NUMBER(19)       NOT NULL,
+    CREATE_TIME  NUMBER(14),
+    MODIFY_TIME  NUMBER(14),
+    CREATOR      VARCHAR2(50 CHAR),
+    MODIFIER     VARCHAR2(50 CHAR),
+    APP_CREATOR  VARCHAR2(50 CHAR),
+    APP_MODIFIER VARCHAR2(50 CHAR),
+    IS_ACTIVE    NUMBER(2),
+    IS_DELETE    NUMBER(2),
+    GROUP_CODE   VARCHAR2(50 CHAR),
+    CODE         VARCHAR2(50 CHAR) NOT NULL,
+    NAME         VARCHAR2(250 CHAR),
+    SORT_ORDER   NUMBER(4),
+    CONSTRAINT PK_VTQ_SERVICE_TYPE PRIMARY KEY (ID)
+);
+CREATE SEQUENCE VTQ_RS.SEQ_VTQ_SERVICE_TYPE START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
+CREATE OR REPLACE TRIGGER VTQ_RS.TRG_VTQ_SERVICE_TYPE
+BEFORE INSERT ON VTQ_RS.VTQ_SERVICE_TYPE FOR EACH ROW WHEN (NEW.ID IS NULL)
+BEGIN :NEW.ID := VTQ_RS.SEQ_VTQ_SERVICE_TYPE.NEXTVAL; END;
+/
+
+-- ---------------------------------------------------------------------------
+-- 2) VTQ_INVOICE_ISSUING_UNIT (đơn vị xuất HĐ - Việc 20464)
+-- ---------------------------------------------------------------------------
+CREATE TABLE VTQ_RS.VTQ_INVOICE_ISSUING_UNIT (
+    ID                        NUMBER(19)        NOT NULL,
+    CREATE_TIME               NUMBER(14),
+    MODIFY_TIME               NUMBER(14),
+    CREATOR                   VARCHAR2(50 CHAR),
+    MODIFIER                  VARCHAR2(50 CHAR),
+    APP_CREATOR               VARCHAR2(50 CHAR),
+    APP_MODIFIER              VARCHAR2(50 CHAR),
+    IS_ACTIVE                 NUMBER(2),
+    IS_DELETE                 NUMBER(2),
+    GROUP_CODE                VARCHAR2(50 CHAR),
+    INVOICE_ISSUING_UNIT_NAME VARCHAR2(500 CHAR),
+    TAX_CODE                  VARCHAR2(20 CHAR),
+    BANK_ACCOUNT_NUMBER       VARCHAR2(20 CHAR),
+    ADDRESS                   VARCHAR2(2000 CHAR),
+    VISIT_PLACE_ID            NUMBER(19)        NOT NULL,
+    CONSTRAINT PK_VTQ_INVOICE_ISSUING_UNIT PRIMARY KEY (ID)
+);
+CREATE SEQUENCE VTQ_RS.SEQ_VTQ_INVOICE_ISSUING_UNIT START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
+CREATE OR REPLACE TRIGGER VTQ_RS.TRG_VTQ_INVOICE_ISSUING_UNIT
+BEFORE INSERT ON VTQ_RS.VTQ_INVOICE_ISSUING_UNIT FOR EACH ROW WHEN (NEW.ID IS NULL)
+BEGIN :NEW.ID := VTQ_RS.SEQ_VTQ_INVOICE_ISSUING_UNIT.NEXTVAL; END;
+/
+CREATE INDEX VTQ_RS.IDX_VIIU_VISIT_PLACE ON VTQ_RS.VTQ_INVOICE_ISSUING_UNIT (VISIT_PLACE_ID);
+
+-- ---------------------------------------------------------------------------
+-- 3) VTQ_EINVOICE_INFO (thông tin người mua HĐ - luồng EinvoiceInfo)
+--    BUYER_TAX_CODE + BUYER_ORGANIZATION là NOT NULL (giống TEST).
+-- ---------------------------------------------------------------------------
+CREATE TABLE VTQ_RS.VTQ_EINVOICE_INFO (
+    ID                   NUMBER(19)         NOT NULL,
+    CREATE_TIME          NUMBER(14),
+    MODIFY_TIME          NUMBER(14),
+    CREATOR              VARCHAR2(50 CHAR),
+    MODIFIER             VARCHAR2(50 CHAR),
+    APP_CREATOR          VARCHAR2(50 CHAR),
+    APP_MODIFIER         VARCHAR2(50 CHAR),
+    IS_ACTIVE            NUMBER(2),
+    IS_DELETE            NUMBER(2),
+    GROUP_CODE           VARCHAR2(50 CHAR),
+    BUYER_NAME           VARCHAR2(200 CHAR),
+    BUYER_TAX_CODE       VARCHAR2(20 CHAR)  NOT NULL,
+    BUYER_ORGANIZATION   VARCHAR2(500 CHAR) NOT NULL,
+    BUYER_ADDRESS        VARCHAR2(500 CHAR),
+    BUYER_ACCOUNT_NUMBER VARCHAR2(20 CHAR),
+    TDL_PMS_PLACE_CODE   VARCHAR2(20 CHAR),
+    TDL_THE_BRANCH_CODE  VARCHAR2(20 CHAR),
+    CONSTRAINT PK_VTQ_EINVOICE_INFO PRIMARY KEY (ID)
+);
+CREATE SEQUENCE VTQ_RS.SEQ_VTQ_EINVOICE_INFO START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
+CREATE OR REPLACE TRIGGER VTQ_RS.TRG_VTQ_EINVOICE_INFO
+BEFORE INSERT ON VTQ_RS.VTQ_EINVOICE_INFO FOR EACH ROW WHEN (NEW.ID IS NULL)
+BEGIN :NEW.ID := VTQ_RS.SEQ_VTQ_EINVOICE_INFO.NEXTVAL; END;
+/
+
+-- ---------------------------------------------------------------------------
+-- 4) VTQ_SERVICE (dịch vụ - Việc 1)
+-- ---------------------------------------------------------------------------
+CREATE TABLE VTQ_RS.VTQ_SERVICE (
+    ID                      NUMBER(19)        NOT NULL,
+    CREATE_TIME             NUMBER(14),
+    MODIFY_TIME             NUMBER(14),
+    CREATOR                 VARCHAR2(50 CHAR),
+    MODIFIER                VARCHAR2(50 CHAR),
+    APP_CREATOR             VARCHAR2(50 CHAR),
+    APP_MODIFIER            VARCHAR2(50 CHAR),
+    IS_ACTIVE               NUMBER(2),
+    IS_DELETE               NUMBER(2),
+    GROUP_CODE              VARCHAR2(50 CHAR),
+    SERVICE_TYPE_ID         NUMBER(19)        NOT NULL,
+    CODE                    VARCHAR2(50 CHAR) NOT NULL,
+    NAME                    VARCHAR2(250 CHAR),
+    PRICE                   NUMBER(19,4),
+    IS_APPLY_OBJECT         NUMBER(2),
+    OBJECT_TYPE_ID          NUMBER(19),
+    IS_GEN_QR               NUMBER(2),
+    SERIAL_SYMBOL           VARCHAR2(50 CHAR),
+    INVOICE_ISSUING_UNIT_ID NUMBER(19),
+    E_INVOICE_TYPE          VARCHAR2(50 CHAR),
+    E_PATTERN               VARCHAR2(50 CHAR),
+    E_SERIAL                VARCHAR2(50 CHAR),
+    SORT_ORDER              NUMBER(4),
+    CONSTRAINT PK_VTQ_SERVICE PRIMARY KEY (ID)
+);
+CREATE SEQUENCE VTQ_RS.SEQ_VTQ_SERVICE START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
+CREATE OR REPLACE TRIGGER VTQ_RS.TRG_VTQ_SERVICE
+BEFORE INSERT ON VTQ_RS.VTQ_SERVICE FOR EACH ROW WHEN (NEW.ID IS NULL)
+BEGIN :NEW.ID := VTQ_RS.SEQ_VTQ_SERVICE.NEXTVAL; END;
+/
+
+-- ---------------------------------------------------------------------------
+-- 5) VTQ_SERVICE_PLACE (dịch vụ theo điểm - Việc 1)
+-- ---------------------------------------------------------------------------
+CREATE TABLE VTQ_RS.VTQ_SERVICE_PLACE (
+    ID             NUMBER(19)        NOT NULL,
+    CREATE_TIME    NUMBER(14),
+    MODIFY_TIME    NUMBER(14),
+    CREATOR        VARCHAR2(50 CHAR),
+    MODIFIER       VARCHAR2(50 CHAR),
+    APP_CREATOR    VARCHAR2(50 CHAR),
+    APP_MODIFIER   VARCHAR2(50 CHAR),
+    IS_ACTIVE      NUMBER(2),
+    IS_DELETE      NUMBER(2),
+    GROUP_CODE     VARCHAR2(50 CHAR),
+    SERVICE_ID     NUMBER(19)        NOT NULL,
+    PMS_PLACE_CODE VARCHAR2(20 CHAR) NOT NULL,
+    PRICE_OVERRIDE NUMBER(19,4),
+    CONSTRAINT PK_VTQ_SERVICE_PLACE PRIMARY KEY (ID)
+);
+CREATE SEQUENCE VTQ_RS.SEQ_VTQ_SERVICE_PLACE START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
+CREATE OR REPLACE TRIGGER VTQ_RS.TRG_VTQ_SERVICE_PLACE
+BEFORE INSERT ON VTQ_RS.VTQ_SERVICE_PLACE FOR EACH ROW WHEN (NEW.ID IS NULL)
+BEGIN :NEW.ID := VTQ_RS.SEQ_VTQ_SERVICE_PLACE.NEXTVAL; END;
+/
+CREATE INDEX VTQ_RS.IDX_VSP_SERVICE ON VTQ_RS.VTQ_SERVICE_PLACE (SERVICE_ID);
+
+-- ---------------------------------------------------------------------------
+-- 6) VTQ_SERVICE_TICKET (vé dịch vụ đã bán - Việc 1)
+--    VIR_PRINT_CODE = cột ảo sinh mã QR "SV|serviceId|guid" khi IS_GEN_QR=1
+--      (khớp cách soát vé: VtqServiceCheckBehavior.ParseGuid -> parts[0]='SV', guid=parts[2]).
+--    Trigger: sinh ID + set EXPORT_TIME (yyyyMMddHHmmss) nếu chưa có.
+-- ---------------------------------------------------------------------------
+CREATE TABLE VTQ_RS.VTQ_SERVICE_TICKET (
+    ID                NUMBER(19)         NOT NULL,
+    CREATE_TIME       NUMBER(14),
+    MODIFY_TIME       NUMBER(14),
+    CREATOR           VARCHAR2(50 CHAR),
+    MODIFIER          VARCHAR2(50 CHAR),
+    APP_CREATOR       VARCHAR2(50 CHAR),
+    APP_MODIFIER      VARCHAR2(50 CHAR),
+    IS_ACTIVE         NUMBER(2),
+    IS_DELETE         NUMBER(2),
+    GROUP_CODE        VARCHAR2(50 CHAR),
+    TRANSACTION_GUID  VARCHAR2(50 CHAR),
+    TICKET_GUID       VARCHAR2(50 CHAR),
+    SERVICE_ID        NUMBER(19)         NOT NULL,
+    SERVICE_TYPE_ID   NUMBER(19),
+    PMS_PLACE_CODE    VARCHAR2(20 CHAR),
+    AMOUNT            NUMBER(19),
+    PRICE             NUMBER(19,4),
+    PAY_FORM_TYPE     VARCHAR2(20 CHAR),
+    IS_GEN_QR         NUMBER(2),
+    QR_SUFIX_CODE     VARCHAR2(50 CHAR),
+    EXPORT_TIME       NUMBER(14),
+    EXPORTED_LOGINAME VARCHAR2(50 CHAR),
+    USE_TIME          NUMBER(14),
+    E_INVOICE_NO      VARCHAR2(50 CHAR),
+    E_SEARCH_KEY      VARCHAR2(100 CHAR),
+    EINVOICE_TIME     NUMBER(14),
+    E_PATTERN         VARCHAR2(50 CHAR),
+    E_SERIAL          VARCHAR2(50 CHAR),
+    VIR_PRINT_CODE    AS (CASE WHEN IS_GEN_QR = 1
+                             THEN 'SV|' || TO_CHAR(SERVICE_ID) || '|' || TICKET_GUID
+                        END) VIRTUAL,
+    CONSTRAINT PK_VTQ_SERVICE_TICKET PRIMARY KEY (ID)
+);
+CREATE SEQUENCE VTQ_RS.SEQ_VTQ_SERVICE_TICKET START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
+CREATE OR REPLACE TRIGGER VTQ_RS.TRG_VTQ_SERVICE_TICKET
+BEFORE INSERT ON VTQ_RS.VTQ_SERVICE_TICKET FOR EACH ROW
+BEGIN
+  IF :NEW.ID IS NULL THEN
+    :NEW.ID := VTQ_RS.SEQ_VTQ_SERVICE_TICKET.NEXTVAL;
+  END IF;
+  IF :NEW.EXPORT_TIME IS NULL THEN
+    :NEW.EXPORT_TIME := TO_NUMBER(TO_CHAR(SYSDATE,'YYYYMMDDHH24MISS'));
+  END IF;
+END;
+/
+CREATE INDEX VTQ_RS.IDX_VST_TICKET_GUID  ON VTQ_RS.VTQ_SERVICE_TICKET (TICKET_GUID);
+CREATE INDEX VTQ_RS.IDX_VST_TRANS_GUID   ON VTQ_RS.VTQ_SERVICE_TICKET (TRANSACTION_GUID);
+
+COMMIT;

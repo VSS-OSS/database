@@ -1,0 +1,4 @@
+INSERT INTO SDA_CUSTOMIZE_BUTTON(BRANCH_CODE, APP_CODE,MODULE_LINK, BUTTON_CODE, CAPTION, DEFAULT_CAPTION, BUTTON_PATH) VALUES (null,'HIS','HIS.Desktop.Plugins.ExamServiceReqExecute','chkExamFinish','Hoàn thành khám',null,'layoutControl1.Root.layoutControlItem1.layoutControl2.Root.layoutControlItem2.layoutControl3.Root.layoutControlItem16.xtraTabControlInfo.xtraTabPageExamExecute.layoutControlTabExamExecute.layoutControlGroupTabExamExecute.layoutControlItem24.groupControlTreatmentFinish.layoutControl8.Root.layoutControlItem33.panelControl1.layoutControl11.layoutControlGroup10.layoutControlItem36.chkExamFinish');
+
+INSERT INTO SDA_CUSTOMIZE_BUTTON(BRANCH_CODE, APP_CODE,MODULE_LINK, BUTTON_CODE, CAPTION, DEFAULT_CAPTION, BUTTON_PATH) VALUES (null,'HIS','HIS.Desktop.Plugins.PatientUpdate','layoutControlItem1','Đ/tượng chi tiết:',null,'layoutControl1.Root.layoutControlItem2.groupBox1.layoutControl2.layoutControlGroup2.layoutControlItem1');
+commit;

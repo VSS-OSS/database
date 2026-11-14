@@ -1,0 +1,4 @@
+ALTER TABLE VTQ_VISIT_PLACE 
+ADD (MAX_NUM_PRINT NUMBER );
+
+COMMENT ON COLUMN VTQ_VISIT_PLACE.MAX_NUM_PRINT IS 'neu de null thi in thoai mai, > 0 thi co chan';

@@ -1,0 +1,12 @@
+insert into the_room_type_module(room_type_id,module_link) values (3,'THE.Desktop.Plugins.TosTerminalConnector');
+insert into the_room_type_module(room_type_id,module_link) values (3,'THE.Desktop.Plugins.TosTerminal');
+insert into the_room_type_module(room_type_id,module_link) values (3,'THE.Desktop.Plugins.TosConnector');
+insert into the_room_type_module(room_type_id,module_link) values (2,'THE.Desktop.Plugins.PgwClientLog');
+insert into the_room_type_module(room_type_id,module_link) values (2,'THE.Desktop.Plugins.PgwPartnerLog');
+insert into the_room_type_module(room_type_id,module_link) values (2,'THE.Desktop.Plugins.YttVoid');
+insert into the_room_type_module(room_type_id,module_link) values (2,'THE.Desktop.Plugins.YttSale');
+insert into the_room_type_module(room_type_id,module_link) values (2,'THE.Desktop.Plugins.TigTransaction');
+insert into the_room_type_module(room_type_id,module_link) values (4,'THE.Desktop.Plugins.SaleTransaction');
+insert into the_room_type_module(room_type_id,module_link) values (1,'THE.Desktop.Plugins.CosPeople');
+insert into the_room_type_module(room_type_id,module_link) values (1,'THE.Desktop.Plugins.CosCard');
+insert into the_room_type_module(room_type_id,module_link) values (1,'THE.Desktop.Plugins.CosCardPackage');

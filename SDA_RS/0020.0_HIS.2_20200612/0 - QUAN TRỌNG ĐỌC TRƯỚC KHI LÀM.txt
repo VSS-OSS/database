@@ -1,0 +1,1 @@
+File 2.sql và 3.sql rất nặng. Nên nếu mở bằng cách kéo thả trực tiếp vào cửa sổ SQL Developer sẽ có thể phải đợi rất lâu, thậm chí bị treo. Thay vì đó, hãy mở bằng notepad++ sau đó copy dữ liệu và dán sang SQL Developer

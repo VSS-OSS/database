@@ -1,0 +1,202 @@
+-- ============================================================================
+-- 01 - TAO BANG THANH TOAN QR VPG (SHB) - LIVE, schema VTQ_RS
+-- Giong het docs/migration_vpg_order.sql SECTION 1 (da chay tren dev201 tu 28/10),
+-- viet lai dang TU KIEM TRA: chay lai nhieu lan khong loi, cai da co thi bo qua.
+-- Chi tao bang MOI, khong dung bang cu -> chay duoc trong gio ban ve.
+-- Ket thuc: QR TAT toan cuc (dong '*' IS_ENABLED = 0). Bat Van Mieu o 03.
+-- Chay ca file (F5). Xem ket qua o Dbms Output / Script Output.
+-- ============================================================================
+SET SERVEROUTPUT ON
+
+DECLARE
+    PROCEDURE TAO(P_NAME VARCHAR2, P_TYPE VARCHAR2, P_DDL VARCHAR2) IS
+        V NUMBER;
+    BEGIN
+        SELECT COUNT(*) INTO V FROM USER_OBJECTS WHERE OBJECT_NAME = P_NAME AND OBJECT_TYPE = P_TYPE;
+        IF V = 0 THEN
+            EXECUTE IMMEDIATE P_DDL;
+            DBMS_OUTPUT.PUT_LINE('Da tao ' || P_TYPE || ' ' || P_NAME);
+        ELSE
+            DBMS_OUTPUT.PUT_LINE('Da co ' || P_TYPE || ' ' || P_NAME || ' - bo qua');
+        END IF;
+    END;
+BEGIN
+    -- 1. VTQ_VPG_ORDER: 1 dong = 1 phien QR. Khong bao gio xoa.
+    TAO('VTQ_VPG_ORDER', 'TABLE', q'[
+CREATE TABLE VTQ_VPG_ORDER (
+    ID                      NUMBER(19)       NOT NULL,
+    CREATE_TIME             NUMBER(14),
+    MODIFY_TIME             NUMBER(14),
+    CREATOR                 VARCHAR2(50),
+    MODIFIER                VARCHAR2(50),
+    CREATOR_USERNAME        VARCHAR2(250),
+    MERCHANT_CODE           VARCHAR2(50),
+    MERCHANT_ORDER_ID       VARCHAR2(50)     NOT NULL,
+    REQUEST_KEY             VARCHAR2(50)     NOT NULL,
+    CART_KEY                VARCHAR2(50)     NOT NULL,
+    KIND                    VARCHAR2(20)     NOT NULL,
+    PLACE_CODE              VARCHAR2(50)     NOT NULL,
+    DEVICE_ID               VARCHAR2(200),
+    AMOUNT_VND              NUMBER(19)       NOT NULL,
+    DESCRIPTION             VARCHAR2(200),
+    CART_SUMMARY            VARCHAR2(500),
+    QUOTE_LINES             VARCHAR2(2000),
+    SELL_PAYLOAD            VARCHAR2(4000)   NOT NULL,
+    PAYLOAD_HASH            VARCHAR2(64),
+    SERVICE_TXN_GUID        VARCHAR2(50),
+    STATUS                  VARCHAR2(20)     NOT NULL,
+    TXN_TOKEN               VARCHAR2(50),
+    VPG_ORDER_ID            VARCHAR2(50),
+    BILL_CODE               VARCHAR2(50),
+    ALIAS_ACCOUNT_NO        VARCHAR2(50),
+    QR_EXPIRES_AT           NUMBER(14),
+    QR_EXPIRES_AT_UTC       VARCHAR2(30),
+    VPG_CREATED_AT_UTC      VARCHAR2(30),
+    CREATE_ERROR            VARCHAR2(1000),
+    CREATE_ATTEMPT          NUMBER(19)       DEFAULT 0,
+    CANCEL_TIME             NUMBER(14),
+    CANCEL_LOGINNAME        VARCHAR2(50),
+    CANCEL_REASON           VARCHAR2(20),
+    CANCEL_NOTE             VARCHAR2(500),
+    SUPERSEDED_BY           VARCHAR2(50),
+    PAID_TIME               NUMBER(14),
+    PAID_AT_UTC             VARCHAR2(30),
+    PAID_SOURCE             VARCHAR2(20),
+    PAID_TOKEN              VARCHAR2(50),
+    SHB_TRAN_ID             VARCHAR2(100),
+    PAID_AMOUNT_VND         NUMBER(19),
+    IS_LATE                 NUMBER(2)        DEFAULT 0,
+    AMOUNT_MISMATCH         NUMBER(2)        DEFAULT 0,
+    LAST_CHECK_TIME         NUMBER(14),
+    NEXT_CHECK_TIME         NUMBER(14),
+    CHECK_TOKEN             VARCHAR2(50),
+    CHECK_COUNT             NUMBER(19)       DEFAULT 0,
+    ISSUE_TOKEN             VARCHAR2(50),
+    ISSUE_START_TIME        NUMBER(14),
+    ISSUE_TIME              NUMBER(14),
+    ISSUE_LOGINNAME         VARCHAR2(50),
+    ISSUE_COUNT             NUMBER(19)       DEFAULT 0,
+    ISSUE_ERROR             VARCHAR2(1000),
+    ISSUED_REF              VARCHAR2(200),
+    ISSUED_AMOUNT           NUMBER(19,4),
+    AMOUNT_NOTE             VARCHAR2(500),
+    FORCE_ISSUE             NUMBER(2)        DEFAULT 0,
+    FORCE_REASON            VARCHAR2(500),
+    RESOLVE_TYPE            VARCHAR2(20),
+    RESOLVE_NOTE            VARCHAR2(1000),
+    RESOLVE_LOGINNAME       VARCHAR2(50),
+    RESOLVE_TIME            NUMBER(14),
+    REFUND_REF              VARCHAR2(100),
+    CONSTRAINT VTQ_VPG_ORDER_PK PRIMARY KEY (ID)
+)]');
+    TAO('VTQ_VPG_ORDER_SEQ', 'SEQUENCE',
+        'CREATE SEQUENCE VTQ_VPG_ORDER_SEQ START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE');
+    TAO('VTQ_VPG_ORDER_UQ_MOID', 'INDEX',
+        'CREATE UNIQUE INDEX VTQ_VPG_ORDER_UQ_MOID ON VTQ_VPG_ORDER (MERCHANT_ORDER_ID)');
+    TAO('VTQ_VPG_ORDER_UQ_VPGID', 'INDEX',
+        'CREATE UNIQUE INDEX VTQ_VPG_ORDER_UQ_VPGID ON VTQ_VPG_ORDER (VPG_ORDER_ID)');
+    TAO('VTQ_VPG_ORDER_UQ_REQKEY', 'INDEX',
+        'CREATE UNIQUE INDEX VTQ_VPG_ORDER_UQ_REQKEY ON VTQ_VPG_ORDER (REQUEST_KEY)');
+    -- Moi gio hang chi 1 QR con song (CREATING/PENDING).
+    TAO('VTQ_VPG_ORDER_UQ_CART_LIVE', 'INDEX', q'[
+CREATE UNIQUE INDEX VTQ_VPG_ORDER_UQ_CART_LIVE ON VTQ_VPG_ORDER (
+    CASE WHEN STATUS IN ('CREATING', 'PENDING') THEN CART_KEY ELSE NULL END
+)]');
+    -- Moi gio hang chi xuat ve 1 lan.
+    TAO('VTQ_VPG_ORDER_UQ_CART_ISSUE', 'INDEX', q'[
+CREATE UNIQUE INDEX VTQ_VPG_ORDER_UQ_CART_ISSUE ON VTQ_VPG_ORDER (
+    CASE WHEN STATUS IN ('ISSUING', 'ISSUED', 'NEED_REVIEW') AND NVL(FORCE_ISSUE, 0) = 0 THEN CART_KEY ELSE NULL END
+)]');
+    TAO('VTQ_VPG_ORDER_IDX_DUE', 'INDEX',
+        'CREATE INDEX VTQ_VPG_ORDER_IDX_DUE ON VTQ_VPG_ORDER (STATUS, NEXT_CHECK_TIME)');
+    TAO('VTQ_VPG_ORDER_IDX_PLACE', 'INDEX',
+        'CREATE INDEX VTQ_VPG_ORDER_IDX_PLACE ON VTQ_VPG_ORDER (PLACE_CODE, CREATE_TIME)');
+    TAO('VTQ_VPG_ORDER_IDX_CART', 'INDEX',
+        'CREATE INDEX VTQ_VPG_ORDER_IDX_CART ON VTQ_VPG_ORDER (CART_KEY)');
+
+    -- 2. VTQ_VPG_ORDER_LOG: nhat ky chi ghi them.
+    TAO('VTQ_VPG_ORDER_LOG', 'TABLE', q'[
+CREATE TABLE VTQ_VPG_ORDER_LOG (
+    ID                      NUMBER(19)       NOT NULL,
+    CREATE_TIME             NUMBER(14),
+    ORDER_ID                NUMBER(19),
+    MERCHANT_ORDER_ID       VARCHAR2(100),
+    VPG_ORDER_ID            VARCHAR2(100),
+    EVENT                   VARCHAR2(30),
+    FROM_STATUS             VARCHAR2(20),
+    TO_STATUS               VARCHAR2(20),
+    ACTOR                   VARCHAR2(50),
+    HTTP_STATUS             NUMBER(19),
+    SIGNATURE_OK            NUMBER(2),
+    DATA                    VARCHAR2(4000),
+    CONSTRAINT VTQ_VPG_ORDER_LOG_PK PRIMARY KEY (ID)
+)]');
+    TAO('VTQ_VPG_ORDER_LOG_SEQ', 'SEQUENCE',
+        'CREATE SEQUENCE VTQ_VPG_ORDER_LOG_SEQ START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE');
+    TAO('VTQ_VPG_ORDER_LOG_IDX1', 'INDEX',
+        'CREATE INDEX VTQ_VPG_ORDER_LOG_IDX1 ON VTQ_VPG_ORDER_LOG (ORDER_ID)');
+    TAO('VTQ_VPG_ORDER_LOG_IDX2', 'INDEX',
+        'CREATE INDEX VTQ_VPG_ORDER_LOG_IDX2 ON VTQ_VPG_ORDER_LOG (CREATE_TIME, EVENT)');
+
+    -- 3. VTQ_VPG_PLACE_CONFIG: bat/tat theo dia diem (backend doc lai sau <= 30s, khong restart).
+    TAO('VTQ_VPG_PLACE_CONFIG', 'TABLE', q'[
+CREATE TABLE VTQ_VPG_PLACE_CONFIG (
+    PLACE_CODE              VARCHAR2(50)     NOT NULL,
+    IS_ENABLED              NUMBER(2)        DEFAULT 0,
+    IS_REQUIRED             NUMBER(2)        DEFAULT 0,
+    EXPIRES_MINUTES         NUMBER(19),
+    MODIFIER                VARCHAR2(50),
+    MODIFY_TIME             NUMBER(14),
+    CONSTRAINT VTQ_VPG_PLACE_CONFIG_PK PRIMARY KEY (PLACE_CODE)
+)]');
+END;
+/
+
+-- Backend lay ID truoc (NEXTVAL); trigger chi gan khi ID null. CREATE OR REPLACE: chay lai khong loi.
+CREATE OR REPLACE TRIGGER VTQ_VPG_ORDER_TRG
+    BEFORE INSERT ON VTQ_VPG_ORDER
+    FOR EACH ROW
+BEGIN
+    IF :NEW.ID IS NULL THEN
+        SELECT VTQ_VPG_ORDER_SEQ.NEXTVAL INTO :NEW.ID FROM DUAL;
+    END IF;
+END;
+/
+
+CREATE OR REPLACE TRIGGER VTQ_VPG_ORDER_LOG_TRG
+    BEFORE INSERT ON VTQ_VPG_ORDER_LOG
+    FOR EACH ROW
+BEGIN
+    IF :NEW.ID IS NULL THEN
+        SELECT VTQ_VPG_ORDER_LOG_SEQ.NEXTVAL INTO :NEW.ID FROM DUAL;
+    END IF;
+END;
+/
+
+COMMENT ON TABLE  VTQ_VPG_ORDER                   IS 'Don thanh toan chuyen khoan QR VPG (SHB) - thu tien truoc, xuat ve sau';
+COMMENT ON COLUMN VTQ_VPG_ORDER.MERCHANT_ORDER_ID IS 'Ma don gui VPG (merchantOrderId), ghi vao VTQ_PAYMENT.PAYMENT_REQ_CODE khi xuat ve';
+COMMENT ON COLUMN VTQ_VPG_ORDER.SELL_PAYLOAD      IS 'Anh chup gio hang (JSON body Sell/SellGroup da chuan hoa) - xuat ve theo dung gio nay';
+COMMENT ON COLUMN VTQ_VPG_ORDER.STATUS            IS 'CREATING|CREATE_FAILED|PENDING|CANCELLED|CLOSED_UNPAID|PAID|ISSUING|ISSUED|NEED_REVIEW|REFUND_PENDING|REFUNDED';
+COMMENT ON COLUMN VTQ_VPG_ORDER.QR_EXPIRES_AT     IS 'Han QR (gio VN, yyyyMMddHHmmss)';
+COMMENT ON TABLE  VTQ_VPG_ORDER_LOG               IS 'Nhat ky don VPG - chi ghi them, khong sua/xoa';
+COMMENT ON TABLE  VTQ_VPG_PLACE_CONFIG            IS 'Bat/tat thanh toan QR VPG theo dia diem; dong * la cong tac toan cuc';
+
+-- Cong tac toan cuc: TAT (chua co thi them; da co thi GIU NGUYEN).
+MERGE INTO VTQ_VPG_PLACE_CONFIG T
+USING (SELECT '*' AS PLACE_CODE FROM DUAL) S
+   ON (T.PLACE_CODE = S.PLACE_CODE)
+ WHEN NOT MATCHED THEN
+      INSERT (PLACE_CODE, IS_ENABLED, IS_REQUIRED, EXPIRES_MINUTES, MODIFIER, MODIFY_TIME)
+      VALUES ('*', 0, 0, 10, 'DEPLOY', TO_NUMBER(TO_CHAR(SYSDATE + 7/24, 'YYYYMMDDHH24MISS')));
+COMMIT;
+
+-- KIEM TRA
+SELECT OBJECT_TYPE, COUNT(*) AS SO_LUONG, MIN(STATUS) AS STATUS
+  FROM USER_OBJECTS
+ WHERE OBJECT_NAME LIKE 'VTQ_VPG%'
+ GROUP BY OBJECT_TYPE
+ ORDER BY OBJECT_TYPE;
+-- Mong doi: INDEX 13 (10 index + 3 PK), SEQUENCE 2, TABLE 3, TRIGGER 2; STATUS = VALID.
+SELECT TRIGGER_NAME, STATUS FROM USER_TRIGGERS WHERE TABLE_NAME LIKE 'VTQ_VPG%';
+SELECT * FROM VTQ_VPG_PLACE_CONFIG;
+-- Mong doi: 1 dong '*' IS_ENABLED = 0.

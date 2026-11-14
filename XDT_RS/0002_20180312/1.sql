@@ -1,0 +1,5 @@
+ALTER TABLE XDT_SALE 
+ADD (CLIENT_TRACE VARCHAR2(100) );
+
+COMMENT ON COLUMN XDT_SALE.CLIENT_TRACE IS 'Ma client, Su dung trong nghiep vu Revert';
+

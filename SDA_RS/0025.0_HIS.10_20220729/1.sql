@@ -1,0 +1,2 @@
+INSERT INTO sda_customize_button (APP_CODE, MODULE_LINK, BUTTON_CODE, BUTTON_PATH, BRANCH_CODE, CURRENT_SHORTCUT, SHORTCUT, CAPTION, DEFAULT_CAPTION) VALUES
+('HIS', 'HIS.Desktop.Plugins.TrackingCreate', 'btnSaveSign', 'layoutControl1.layoutControlGroup1.layoutControlItem49.btnSaveSign', '', 'Ctrl+A', '', '', 'Lưu ký (Ctrl A)');
