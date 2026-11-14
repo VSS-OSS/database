@@ -1,0 +1,2 @@
+INSERT INTO EMR_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('EMR.EMR_DOCUMENT.DEFAULT_SIGNER.OPTION','','Tùy chọn người ký mặc định.'|| CHR(13) || CHR(10) || 'Bằng 1: Dùng tài khoản hiện đăng nhập' || CHR(13) || CHR(10) || 'Khác 1: Sử dụng tài khoản trong thiết lập ký');
+COMMIT;

@@ -1,0 +1,8 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+
+
+INSERT INTO EMR_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION)
+VALUES ('EMR.EMR_DOCUMENT.DULICATE_HIS_CODE.WARNING_OPTION','0','Tùy chọn khi mở 1 văn bản có HIS_CODE đã tồn tại trên EMR. 0 - Cảnh báo. 1 - Chặn (mở văn bản cũ). Mặc định 0');
+
+COMMIT;

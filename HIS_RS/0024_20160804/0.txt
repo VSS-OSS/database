@@ -1,0 +1,7 @@
+--Cap nhat thoi gian khoa cac ho so dieu tri
+
+update his_treatment t
+set t.fee_lock_time = (select l.create_time from his_treatment_lock l
+where l.treatment_id = t.id and l.is_lock = 1
+order by l.create_time desc fetch first row only)
+where t.is_active = 0;

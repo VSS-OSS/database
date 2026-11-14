@@ -1,0 +1,4 @@
+update acs_module set module_name = 'Hãng sản xuất', icon_link = 'hang-san-xuat.png' where module_link = 'HIS.Desktop.Plugins.HisManufacturer';
+update acs_module set module_name = 'Truyền thông GDSK', icon_link = 'truyen-thong.png' where module_link = 'TYT.Desktop.Plugins.TYTGDSK';
+update acs_module set module_group_id = (select id from acs_module_group where module_group_code = 'IMPORT') where module_link = 'HIS.Desktop.Plugins.HisImportSupplier';
+update acs_module set module_group_id = (select id from acs_module_group where module_group_code = 'IMPORT') where module_link = 'HIS.Desktop.Plugins.ImportHisManufacturer';

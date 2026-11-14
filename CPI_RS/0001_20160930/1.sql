@@ -1,0 +1,15 @@
+--Chay bang account sys
+
+CREATE SMALLFILE TABLESPACE "CPI_RS"
+ DATAFILE
+ 'CPI_RS' SIZE 100M AUTOEXTEND ON NEXT 100M
+ LOGGING
+ DEFAULT NOCOMPRESS
+ ONLINE
+ EXTENT MANAGEMENT LOCAL AUTOALLOCATE
+ SEGMENT SPACE MANAGEMENT AUTO;
+ 
+create user "CPI_RS" identified by CPI_RS profile "DEFAULT" account unlock default tablespace  "CPI_RS" temporary tablespace "TEMP";
+        
+grant "RAW_SCHEMA_ROLE" to "CPI_RS";
+grant UNLIMITED TABLESPACE to "CPI_RS";

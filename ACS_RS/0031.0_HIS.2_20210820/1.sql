@@ -1,0 +1,11 @@
+DECLARE
+APP_ID NUMBER;
+BEGIN
+    SELECT ID INTO APP_ID FROM ACS_APPLICATION WHERE APPLICATION_CODE = 'HIS';         
+	
+    INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,IS_VISIBLE,APPLICATION_ID, MODULE_GROUP_ID)
+                VALUES ('Sổ chứng tử','HIS.Desktop.Plugins.HisDeathCertBook',1,APP_ID,(SELECT A.ID FROM ACS_MODULE_GROUP A WHERE A.MODULE_GROUP_CODE = 'KHTH')); 
+	
+	delete from acs_module where module_link = 'HIS.Desktop.Plugins.AppointmentInfoVacxin';
+	COMMIT;
+END;

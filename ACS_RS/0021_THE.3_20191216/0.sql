@@ -1,0 +1,1 @@
+delete from acs_module where module_link = 'COS.Desktop.Plugins.CosPeopleUpdateInfo';

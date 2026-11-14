@@ -1,0 +1,1 @@
+update acs_module set module_name = 'Phiên làm việc', icon_link = 'thoi-gian.png' where module_link = 'HIS.Desktop.Plugins.SessionInfo';

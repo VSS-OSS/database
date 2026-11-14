@@ -1,0 +1,1 @@
+DELETE ACS_MODULE WHERE MODULE_LINK IN ('HIS.Desktop.Plugins.HisOpenStore','HIS.Desktop.Plugins.OpensourceHisStore');

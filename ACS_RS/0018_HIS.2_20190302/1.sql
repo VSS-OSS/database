@@ -1,0 +1,1 @@
+update acs_module set module_name = 'Kế thừa vai trò' where module_link = 'ACS.Desktop.Plugins.AcsRoleBase';

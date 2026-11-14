@@ -1,0 +1,1 @@
+update acs_module set icon_link = 'thuoc.png' where module_link = 'HIS.Desktop.Plugins.HisMedicineLine';

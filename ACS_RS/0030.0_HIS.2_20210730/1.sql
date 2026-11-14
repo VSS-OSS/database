@@ -1,0 +1,10 @@
+DECLARE
+APP_ID NUMBER;
+BEGIN
+    SELECT ID INTO APP_ID FROM ACS_APPLICATION WHERE APPLICATION_CODE = 'HIS';         
+-- la menu
+        INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,ICON_LINK,IS_ANONYMOUS,MODULE_GROUP_ID,APPLICATION_ID,IS_VISIBLE)
+                VALUES ('Thiết lập cảnh báo hạn dùng theo tuổi thọ','HIS.Desktop.Plugins.HisExpiredDateCFG','thiet-lap.png',NULL,(SELECT A.ID FROM ACS_MODULE_GROUP A WHERE A.MODULE_GROUP_CODE = 'TL'),APP_ID,1);
+             
+    UPDATE ACS_MODULE SET MODULE_NAME = 'Vật tư tương đương' WHERE MODULE_LINK = 'HIS.Desktop.Plugins.HisMaterialTypeMap';
+END;

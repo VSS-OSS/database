@@ -1,0 +1,2 @@
+update acs_module set MODULE_LINK = 'SAR.Desktop.Plugins.SarFormType' where MODULE_LINK = 'Loại form';
+update acs_module set IS_VISIBLE = 1, IS_ANONYMOUS = 1 , ICON_LINK = 'thanh-toan.png' where module_link  = 'HIS.Desktop.Plugins.MedicineSaleBill';

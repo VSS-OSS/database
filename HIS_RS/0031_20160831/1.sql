@@ -1,0 +1,1 @@
+drop trigger "HIS_RS"."HIS_SERVICE_REQ_5";

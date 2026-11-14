@@ -1,0 +1,1 @@
+insert into hid_gender (id,gender_code,gender_name) values (3,'03','Không xác định');

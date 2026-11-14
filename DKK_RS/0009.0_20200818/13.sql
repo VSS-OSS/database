@@ -1,0 +1,2 @@
+INSERT INTO "DKK_RS"."DKK_CONFIG" (DEFAULT_VALUE, DESCRIPTION, KEY) VALUES ('10', 'Khai báo số tối đa lần thử kết nối đến HIS để gửi yêu cầu tạo giao dịch', 'DKK.HIS_TRANSACTION_REQ_MAX_ATTEMPT_NUMBER');
+commit;

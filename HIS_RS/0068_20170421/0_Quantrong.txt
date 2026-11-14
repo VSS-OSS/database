@@ -1,0 +1,9 @@
+Copy thông tin từ bảng hoạt chất hiện tại sang medicine_type.
+Nguyên nhân: do bảng hoạt chất hiện tại đang lưu hoạt chất bhyt, mà script 2 của version này sẽ update lại thông tin theo hoạt chất của anh LinhPQ phục vụ nghiệp vụ tương tác thuốc.
+Cách làm:
+SELECT MEDICINE_TYPE_ID,MEDICINE_TYPE_CODE,ACTIVE_INGREDIENT_CODE,ACTIVE_INGREDIENT_NAME from V_HIS_MEDICINE_TYPE_ACIN;
+EXPORT ALL RA EXCEL
+VIẾT CÂU LỆNH UPDATE MEDICINE_TYPE THEO ID HOẶC CODE THÔNG TIN HOẠT CHẤT.
+
+Thực hiện xong việc này thì mới bắt đầu chạy script.
+Lưu ý: script update dữ liệu này sẽ được tạo ra & lưu lại, sau khi nâng cấp db lên bản 69 thì mới chạy được.

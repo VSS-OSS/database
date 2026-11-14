@@ -1,0 +1,2 @@
+﻿Thêm sda_config thẻ sau:
+DBCODE.HIS_RS.HIS_EXP_MEST_TYPE.EXP_MEST_TYPE_CODE.OTHER	10

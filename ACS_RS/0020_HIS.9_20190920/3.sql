@@ -1,0 +1,1 @@
+update acs_module a set module_link = 'HIS.Desktop.Plugins.EventLog' where a.module_link = 'Inventec.Desktop.Plugins.EventLog' and a.APPLICATION_ID=(select id from acs_application where application_code ='HIS');

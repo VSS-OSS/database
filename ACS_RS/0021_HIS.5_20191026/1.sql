@@ -1,0 +1,1 @@
+UPDATE ACS_MODULE SET MODULE_NAME = 'Kê đơn cận lâm sàng' WHERE MODULE_LINK = 'HIS.Desktop.Plugins.AssignPrescriptionCLS';

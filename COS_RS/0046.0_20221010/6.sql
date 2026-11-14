@@ -1,0 +1,1 @@
+create or replace TYPE T_CARD IS TABLE OF T_COS_CARD;

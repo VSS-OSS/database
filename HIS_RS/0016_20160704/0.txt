@@ -1,0 +1,39 @@
+﻿Xóa key DBCODE.HIS_RS.HIS_TRANSACTION_TYPE.TRANSACTION_TYPE_CODE.BILL_TRANSFER_ACCOUNT... nếu có (thừa từ xưa)
+
+Kiểm tra dữ liệu service_report nếu chưa có thì tạo đầy đủ các dữ liệu sau
+VT_TL
+TH_TL
+VC
+GI_NT
+GI_NGT
+VT_NDM
+VT_TDM
+TH_UT
+TH_NDM
+TH_TDM
+MAU
+PTTT
+DVKTC
+TDCN
+CDHA
+XN
+KH
+
+Vật tư thanh toán theo tỷ lệ
+Thuốc thanh toán theo tỷ lệ
+Vận chuyển
+Ngày giường nội trú
+Ngày giường ngoại trú
+Vật tư ngoài danh mục
+Vật tư trong danh mục
+Thuốc ung thư, chống thải ghép
+Thuốc ngoài danh mục
+Thuốc trong danh mục
+Máu và chế phẩm máu
+Phẫu thuật thủ thuật
+Dịch vụ kỹ thuật cao
+Thăm dò chức năng
+Chẩn đoán hình ảnh
+Xét nghiệm
+Khám bệnh
+

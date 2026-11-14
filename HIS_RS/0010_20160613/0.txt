@@ -1,0 +1,6 @@
+Them the cau hinh SDACONFIG
+
+DBCODE.HIS_RS.HIS_PATIENT_TYPE.PATIENT_TYPE_CODE.BHYT	BHYT
+DBCODE.HIS_RS.HIS_PATIENT_TYPE.PATIENT_TYPE_CODE.KSK	KSK
+
+Thong bao ve viec mat cac du lieu hang san xuat, hoat chat thuoc, duong dung

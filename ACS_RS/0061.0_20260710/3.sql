@@ -1,0 +1,8 @@
+UPDATE ACS_RS.ACS_MODULE
+SET MODULE_NAME = N'Chỉ định chạy thận',
+    MODIFY_TIME = TO_NUMBER(TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')),
+    MODIFIER = USER,
+    APP_MODIFIER = 'ACS'
+WHERE MODULE_LINK = 'HIS.Desktop.Plugins.KidneyShiftSchedule'
+  AND MODULE_NAME <> N'Chỉ định chạy thận';
+COMMIT;

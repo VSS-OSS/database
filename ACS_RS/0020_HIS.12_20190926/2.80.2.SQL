@@ -1,0 +1,15 @@
+DECLARE
+APP_ID NUMBER;
+BEGIN
+    SELECT ID INTO APP_ID FROM ACS_APPLICATION WHERE APPLICATION_CODE = 'HIS';         
+-- la menu
+	INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,ICON_LINK,IS_ANONYMOUS,MODULE_GROUP_ID,APPLICATION_ID,IS_VISIBLE)
+          VALUES ('Huyện','SDA.Desktop.Plugins.SdaDistrict','vi-tri.png',NULL,(SELECT A.ID FROM ACS_MODULE_GROUP A WHERE A.MODULE_GROUP_CODE = 'TC'),APP_ID,1);
+--- khong phai menu 
+    INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,IS_ANONYMOUS,APPLICATION_ID)
+                VALUES ('Duyệt phiếu bù cơ số tủ trực','HIS.Desktop.Plugins.ApproveExpMestBCS',1,APP_ID);              
+                          
+END;
+
+
+

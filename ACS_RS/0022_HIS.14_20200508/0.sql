@@ -1,0 +1,2 @@
+update acs_module set module_name = 'Loại mẫu bệnh phẩm (LIS)' where module_link = 'LIS.Desktop.Plugins.LisSampleType';
+update acs_module set module_name = 'Loại mẫu bệnh phẩm (HIS)' where module_link = 'HIS.Desktop.Plugins.HisTestSampleType';

@@ -1,0 +1,1 @@
+alter table "EMR_RS"."EMR_SIGN_FLOW_USER" add constraint EMR_SIGN_FLOW_USER_FK1 foreign key("SIGN_ID") references "EMR_SIGN"("ID");

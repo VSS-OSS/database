@@ -1,0 +1,1 @@
+INSERT INTO DKK_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('DKK.PREFIX_BHYT_NO_CHECK', 'CA', 'Khai báo các đầu mã thẻ BHYT không áp dụng kiểm tra thông tuyến. Các đầu mã thẻ ngăn cách bằng dấu phẩy');

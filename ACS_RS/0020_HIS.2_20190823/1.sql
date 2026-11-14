@@ -1,0 +1,1 @@
+update acs_module set icon_link = 'tiem.png' where module_link = 'HIS.Desktop.Plugins.RegisterVaccination';

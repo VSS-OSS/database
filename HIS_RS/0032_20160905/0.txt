@@ -1,0 +1,9 @@
+1. Kiem tra du lieu fee_lock_time null
+select count(*) from his_treatment where is_active = 0 and fee_lock_time is null;
+
+update his_treatment t
+set t.fee_lock_time = (select max(tl.create_time) from his_treatment_lock tl where t.id = tl.treatment_id and tl.is_lock = 1)
+where t.is_active = 0 and t.fee_lock_time is null;
+
+select max(dbms_lob.getlength("CONTENT")) from his_tracking;
+select max(dbms_lob.getlength("MEDICAL_INSTRUCTION")) from his_tracking;

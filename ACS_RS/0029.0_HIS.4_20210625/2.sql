@@ -1,0 +1,11 @@
+DECLARE
+APP_ID NUMBER;
+BEGIN
+    SELECT ID INTO APP_ID FROM ACS_APPLICATION WHERE APPLICATION_CODE = 'HIS';         
+-- la menu
+        INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,ICON_LINK,IS_ANONYMOUS,MODULE_GROUP_ID,APPLICATION_ID,IS_VISIBLE)
+                VALUES ('Danh sách hồ sơ khám sức khỏe lái xe','HIS.Desktop.Plugins.HisKskDriverList','kham-suc-khoe.png',NULL,(SELECT ID FROM ACS_MODULE_GROUP WHERE GROUP_CODE = 'KSK'),APP_ID,1);
+           
+        INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,ICON_LINK,IS_ANONYMOUS,MODULE_GROUP_ID,APPLICATION_ID,IS_VISIBLE)
+                VALUES ('Tạo/sửa hồ sơ khám sức khỏe lái xe','HIS.Desktop.Plugins.HisKskDriverCreate','kham-suc-khoe.png',NULL,(SELECT ID FROM ACS_MODULE_GROUP WHERE GROUP_CODE = 'KSK'),APP_ID,1);                  
+END;

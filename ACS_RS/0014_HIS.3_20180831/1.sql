@@ -1,0 +1,2 @@
+delete from acs_module_role a where exists (select 1 from acs_module b where b.id = a.module_id and b.module_link in ('HIS.Desktop.Plugins.LisMachineType','HIS.Desktop.Plugins.ServSegrList','SAR.Desktop.Plugins.SarPrintList'));
+delete from acs_module where module_link in ('HIS.Desktop.Plugins.LisMachineType','HIS.Desktop.Plugins.ServSegrList','SAR.Desktop.Plugins.SarPrintList');

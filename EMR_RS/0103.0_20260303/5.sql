@@ -1,0 +1,1 @@
+alter table "EMR_RS"."EMR_SIGN_FLOW_USER" add constraint EMR_SIGN_FLOW_USER_UK1 unique("SIGN_ID","LOGINNAME");

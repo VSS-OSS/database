@@ -1,0 +1,1 @@
+update acs_user set username = loginname where username is null;

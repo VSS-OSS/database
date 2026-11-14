@@ -1,0 +1,3 @@
+WHENEVER SQLERROR EXIT FAILURE
+
+INSERT INTO EMR_CONFIG(KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('EMR.SIGNING_SYSTEM_CONNECTION_TIME_OUT', '5', 'Cấu hình thời gian timeout (tính bằng giây) khi kết nối đến hệ thống ký (BKAV)');

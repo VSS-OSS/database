@@ -1,0 +1,1 @@
+update acs_module_group set icon_link = 'covid19.png' where module_group_code = 'COVID' and icon_link is null;

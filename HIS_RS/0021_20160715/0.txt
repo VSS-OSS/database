@@ -1,0 +1,62 @@
+--1. Xac dinh id cac dich vu kham (his_service)
+select * from v_his_service where service_type_id = 1; --lay ra cac id dich vu kham
+--2. Update cac dich vu khong phai kham (original_price)
+select count(1) from his_sere_serv where service_id not in (22,23,24,25,26,27,28,29,30,31,32,33,34,35,1242,1243,1244,1245,1246,1247,1248,1249,1250,1251,1252,1253,1254,1255) and original_price is null;
+update his_sere_serv t 
+  set t.Original_Price = t.price where service_id not in (22,23,24,25,26,27,28,29,30,31,32,33,34,35,1242,1243,1244,1245,1246,1247,1248,1249,1250,1251,1252,1253,1254,1255);
+--3. Update cac dich vu kham (original_price)
+select count(1) from his_sere_serv where service_id in (22,23,24,25,26,27,28,29,30,31,32,33,34,35,1242,1243,1244,1245,1246,1247,1248,1249,1250,1251,1252,1253,1254,1255) and original_price is null;
+update his_sere_serv t set t.Original_Price = 
+(select his_service_paty.price from his_service_paty
+where his_service_paty.service_id = t.service_id and his_service_paty.patient_type_id = t.PATIENT_TYPE_ID 
+order by id desc FETCH FIRST ROW ONLY)
+where t.service_id in(22,23,24,25,26,27,28,29,30,31,32,33,34,35,1242,1243,1244,1245,1246,1247,1248,1249,1250,1251,1252,1253,1254,1255);
+--4. Kiem tra
+select count(1) from his_sere_serv where original_price is null;
+select count(1) from his_sere_serv_hein where original_price is null;
+select * from his_sere_serv_hein where original_price is null and is_add = 1;
+select * from his_sere_serv_hein a where not exists (select 1 from his_sere_serv b where a.id = b.id);
+select * from his_sere_serv where id in (388,389,334,808,817);
+delete from his_sere_serv_hein a where not exists (select 1 from his_sere_serv b where a.id = b.id);
+
+
+
+
+select count(id), round(intruction_time/1000000, 0), tdl_treatment_id from v_his_sere_serv_1 where service_type_id = 1 --and create_time >= 20160714080000 
+group by round(intruction_time/1000000, 0), tdl_treatment_id
+having count(id) > 2;
+
+
+select treatment_code from his_treatment where id in (5082,5162,5342,5062,5223,5407,5324,5202,5285,5428,5284,5323,5182,5322);
+
+
+
+select count(1) from his_sere_serv where Original_Price is null; --11409
+
+select service_id, patient_type_id,price, count(1) from his_service_paty group by service_id, patient_type_id,price having count(1) > 1; --ghi cac service_id , kiem tra so luong co bang nhau
+select service_id, patient_type_id, count(1) from his_service_paty group by service_id, patient_type_id having count(1) > 1; --ghi cac service_id , kiem tra so luong co bang nhau
+select * from his_service_paty where service_id in (1486,1504,1506,1525,2347,2347,1483,1485,1490,1499,1510,1519,1492,1505,1508,1511,1516,1523,1487,1489,1514,1520,1524,2566,2565,1494,1502,1509,1512,1517,1522,1527,2345,1491,1498,1503,1515,1526,2346,1484,1488,1493,2325,1500,1513) order by service_id;
+select * from his_service_paty where service_id= 1403;
+--kiem tra neu co the thi xoa cac ban ghi cu
+delete from his_service_paty where id in (778,779);
+
+select * from his_service_paty where service_id =1483 and patient_type_id =23 order by id desc FETCH FIRST ROW ONLY; --1488
+select * from his_service_paty order by modify_time desc;
+
+select * from v_his_service where service_type_id = 1; --lay ra cac id dich vu kham
+
+--Voi cac dich vu khong phai kham  thi dung lenh luu y phai kiem tra id moi vien khac nhau
+update his_sere_serv t 
+set t.Original_Price = t.price where service_id not in (22,23,24,25,26,27,28,29,30,31,32,33,34,35,1242,1243,1244,1245,1246,1247,1248,1249,1250,1251,1252,1253,1254,1255);
+--Voi cac dich vu la kham thi thuc hien lenh
+
+update his_sere_serv t set t.Original_Price = 
+(select his_service_paty.price from his_service_paty
+where his_service_paty.service_id = t.service_id and his_service_paty.patient_type_id = t.PATIENT_TYPE_ID 
+order by id desc FETCH FIRST ROW ONLY)
+where t.service_id in(22,23,24,25,26,27,28,29,30,31,32,33,34,35,1242,1243,1244,1245,1246,1247,1248,1249,1250,1251,1252,1253,1254,1255);
+
+select count(1) from his_sere_serv where Original_Price is null; --11409
+select * from v_his_sere_serv where Original_Price <> price and service_type_id = 1; --82
+
+select * from his_sere_serv where tdl_treatment_id in (5082,5162,5342,5062,5223,5407,5324,5202,5285,5428,5284,5323,5182,5322);

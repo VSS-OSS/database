@@ -1,0 +1,8 @@
+INSERT INTO EMR_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION,VALUE, MODULE_LINKS)
+SELECT 'EMR.DOWNLOAD_FILE_OPTION', '',
+'Mô tả: Tùy chọn nguồn cách thức  download file ở chi tiết bệnh án'|| CHR(13) || CHR(10) ||
+'1-Tải file từ FSS' || CHR(13) || CHR(10) ||
+'khác 1 -Tải từ EMR', '',  ''
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM EMR_CONFIG WHERE KEY = 'EMR.DOWNLOAD_FILE_OPTION');
+COMMIT;

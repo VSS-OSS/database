@@ -1,0 +1,2 @@
+Chay script sau bang account sys
+GRANT EXECUTE ON SYS.DBMS_CRYPTO TO HIS_RS;

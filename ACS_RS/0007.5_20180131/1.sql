@@ -1,0 +1,1 @@
+update acs_module set module_name = 'Phòng khám/cls', is_visible = 1, icon = 'phong.png' where module_link = 'HIS.Desktop.Plugins.HisExecuteRoom';

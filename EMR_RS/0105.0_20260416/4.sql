@@ -1,0 +1,2 @@
+INSERT INTO EMR_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION,module_links) VALUES ('MOS.HIS_TREATMENT.RESTRICT_SEARCH_OTHER_DEPARTMENT','0','Chặn tìm kiếm hồ sơ điều trị của khoa khác (0: tắt, 1: bật). Khi bật: Hồ sơ điều trị và Giám định HSBA chỉ hiển thị hồ sơ chưa lưu trữ mà khoa cuối cùng = khoa đang làm việc. Buồng bệnh ẩn option "BN vào trong khoảng". Danh sách y lệnh ẩn option "Tất cả". Tài khoản quản trị hệ thống không bị ảnh hưởng.','HIS.Desktop.Plugins.HisTreatmentFile,HIS.Desktop.Plugins.BedRoomWithIn,HIS.Desktop.Plugins.ServiceReqList');
+commit;

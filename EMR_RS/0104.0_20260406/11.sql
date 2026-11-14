@@ -1,0 +1,1 @@
+alter table "EMR_RS"."EMR_DOCUMENT_PAIR_RULE" add constraint EMR_DOCUMENT_PAIR_RULE_FK1 foreign key("EXAM_CATEGORY_ID") references "EMR_EXAM_CATEGORY"("ID");

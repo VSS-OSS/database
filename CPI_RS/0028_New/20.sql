@@ -1,0 +1,3 @@
+update cpi_item t set parent_id = (select id from cpi_item a where a.item_code = substr(t.item_code,1,2)) where item_level = 2;
+update cpi_item t set parent_id = (select id from cpi_item a where a.item_code = substr(t.item_code,1,3) and a.item_level = 2) where item_level = 3;
+update cpi_item t set parent_id = (select id from cpi_item a where a.item_code = substr(t.item_code,1,5) and a.item_level = 3) where item_level = 4;

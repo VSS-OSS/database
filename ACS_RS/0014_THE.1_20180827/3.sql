@@ -1,0 +1,1 @@
+insert into acs_role (role_code,role_name) values ('VIENPHI','Viện phí');

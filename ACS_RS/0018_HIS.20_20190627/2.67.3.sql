@@ -1,0 +1,13 @@
+DECLARE
+APP_ID NUMBER;
+BEGIN
+    SELECT ID INTO APP_ID FROM ACS_APPLICATION WHERE APPLICATION_CODE = 'HIS'; 	
+	-- la menu
+	INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,ICON_LINK,IS_ANONYMOUS,MODULE_GROUP_ID,APPLICATION_ID,IS_VISIBLE)
+		VALUES ('Trả kết quả CLS','HIS.Desktop.Plugins.PayClinicalResult','cls.png',1,NULL,APP_ID,1);	
+	INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,ICON_LINK,IS_ANONYMOUS,MODULE_GROUP_ID,APPLICATION_ID,IS_VISIBLE)
+		VALUES ('Theo dõi thực hiện PTTT/CLS','HIS.Desktop.Plugins.SurgTreatmentList','y-lenh.png',1,(select id from acs_module_group where module_group_code = 'KHTH'),APP_ID,1);	
+	--- khong phai menu 
+	INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,IS_ANONYMOUS,APPLICATION_ID)
+		VALUES ('Đơn nội trú (Chạy thận)','HIS.Desktop.Plugins.AssignPrescriptionKidney',1,APP_ID);
+END;	

@@ -1,0 +1,16 @@
+DECLARE
+APP_ID NUMBER;
+BEGIN
+    SELECT ID INTO APP_ID FROM ACS_APPLICATION WHERE APPLICATION_CODE = 'THE';         
+        -- la menu
+          INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,ICON_LINK,IS_ANONYMOUS,MODULE_GROUP_ID,APPLICATION_ID,IS_VISIBLE)
+                VALUES ('Danh sách hoàn tiền viện phí','YTT.Desktop.Plugins.YttRefundList','y-te.png',1,(SELECT A.ID FROM ACS_MODULE_GROUP A WHERE A.MODULE_GROUP_CODE = 'GDYT'),APP_ID,1);
+        
+END;        
+       
+
+
+
+
+
+

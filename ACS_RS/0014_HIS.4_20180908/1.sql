@@ -1,0 +1,1 @@
+update acs_module set module_name = 'Thiết lập hoạt chất cho thuốc', icon_link = null, module_group_id = null where module_link = 'HIS.Desktop.Plugins.HisMedicineTypeAcin';

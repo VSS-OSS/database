@@ -1,0 +1,1 @@
+update acs_module a set module_link = 'SDA.Desktop.Plugins.SdaLanguage' where a.module_link = 'HIS.Desktop.Plugins.SdaLanguage' and a.APPLICATION_ID=(select id from acs_application where application_code ='HIS');

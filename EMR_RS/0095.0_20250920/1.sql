@@ -1,0 +1,10 @@
+INSERT INTO EMR_CONFIG (KEY,DEFAULT_VALUE,VALUE,DESCRIPTION,MODULE_LINKS) 
+SELECT 'EMR.EMR_DOCUMENT.DO_NOT_ALLOW_DELETING_IF_EXIST_SERVICE_REQ', 
+'0', 
+'',
+'Cấu hình không cho phép xóa văn bản đã ký trong trường hợp có tồn tại y lệnh.'|| CHR(13) || CHR(10) ||
+'- 1: Không cho phép' || CHR(13) || CHR(10) ||
+'- 0: Cho phép', ''
+FROM DUAL 
+WHERE NOT EXISTS (SELECT 1 FROM EMR_CONFIG WHERE KEY = 'EMR.EMR_DOCUMENT.DO_NOT_ALLOW_DELETING_IF_EXIST_SERVICE_REQ');
+commit;

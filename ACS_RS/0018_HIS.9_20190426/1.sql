@@ -1,0 +1,1 @@
+update acs_module set icon_link ='thuc-xuat-thuoc.png' where module_link='HIS.Desktop.Plugins.ApprovalExportPrescription';

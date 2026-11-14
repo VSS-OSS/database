@@ -1,0 +1,2 @@
+INSERT INTO EMR_CONFIG (KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('BLOCK_WHEN_APPROVAL_STORE','','Cấu hình nếu hồ sơ đã chốt duyệt (có APPROVAL_STORE_STT_ID = 1 và có APPROVAL_TIME) thì không cho tạo văn bản, ký văn bản, hủy văn bản.'|| CHR(13) || CHR(10) || '1: Chặn' || CHR(13) || CHR(10) || 'Khác 1: không chặn');
+COMMIT;

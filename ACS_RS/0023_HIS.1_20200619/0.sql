@@ -1,0 +1,1 @@
+update acs_module set module_name = 'Sổ biên lai/hóa đơn - Tài khoản' where module_link = 'HIS.Desktop.Plugins.HisUserAccountBook';

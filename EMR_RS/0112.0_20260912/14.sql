@@ -1,0 +1,6 @@
+INSERT INTO EMR_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION, MODULE_LINKS)
+VALUES ('EMR.EMR_DOCUMENT.PENDING_SIGNER.OPTION',
+        '0',
+        'Đường đọc danh sách văn bản chờ ký của API EmrDocument/GetView khi lọc theo NEXT_SIGNER__EXACT. 0: đường cũ - suy diễn người được ký tiếp ngay lúc đọc từ 3 bảng EMR_DOCUMENT, EMR_SIGN, EMR_SIGN_FLOW_USER (mặc định, và là đường rollback). 1: đọc bảng chiếu DOC_PENDING_SIGNER_EMR do 3 trigger DB duy trì - chỉ 1 index range scan theo (LOGINNAME, DOCUMENT_CREATE_DATE) nên nhanh hơn nhiều lần; yêu cầu bảng chiếu đã được tạo, trigger đã bật và đã backfill xong. 2: dual-read - chạy cả 2 đường để đối chiếu, ghi log cảnh báo PENDING_SIGNER_DIFF khi lệch, nhưng vẫn TRẢ KẾT QUẢ CỦA ĐƯỜNG CŨ; dùng cho giai đoạn quan sát 3-5 ngày trước khi chuyển hẳn sang 1, ở chế độ này API CHƯA nhanh hơn vì phải chạy cả 2 nguồn. Thiếu bản ghi cấu hình này hoặc giá trị không hợp lệ thì hệ thống tự hiểu là 0. Sau khi đổi VALUE phải gọi API reset cấu hình hoặc restart application pool thì mới có hiệu lực (giá trị được cache trong bộ nhớ tiến trình). Rollback khi có sự cố: đặt VALUE về 0 rồi reset cấu hình, đường cũ vẫn còn nguyên trong code.',
+        'EMR.GetManager');
+COMMIT;

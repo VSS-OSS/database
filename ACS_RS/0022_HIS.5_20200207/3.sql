@@ -1,0 +1,1 @@
+update acs_module a set module_name = 'Tổng hợp suất ăn' where a.module_link = 'HIS.Desktop.Plugins.HisRationSum' and a.APPLICATION_ID=(select id from acs_application where application_code ='HIS');

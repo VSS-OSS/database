@@ -1,0 +1,1 @@
+INSERT INTO EMR_CONFIG(KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('EMR.EMR_DOCUMENT.WAIT_SIGN.NOTIFY','0','Có gửi thông báo ""Văn bản chờ ký"" đến người dùng đến lượt ký hay không. 1 - Có, khác 1 - Không. Mặc định Không');

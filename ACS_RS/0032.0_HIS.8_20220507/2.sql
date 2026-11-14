@@ -1,0 +1,2 @@
+UPDATE ACS_MODULE SET IS_VISIBLE = 1 WHERE MODULE_LINK = 'HIS.Desktop.Plugins.RegisterReqNumOrder';
+COMMIT;

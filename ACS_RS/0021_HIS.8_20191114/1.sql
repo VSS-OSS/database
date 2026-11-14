@@ -1,0 +1,1 @@
+update acs_module set module_group_id = (select id from acs_module_group where module_group_code = 'GD'), is_anonymous = 1 where module_link = 'HIS.Desktop.Plugins.TransactionBillOther';

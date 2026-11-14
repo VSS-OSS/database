@@ -1,0 +1,8 @@
+DECLARE
+APP_ID NUMBER;
+BEGIN
+    SELECT ID INTO APP_ID FROM ACS_APPLICATION WHERE APPLICATION_CODE = 'THE'; 	
+	--- khong phai menu 
+	INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,IS_ANONYMOUS,APPLICATION_ID)
+		VALUES ('Cập nhật giao dịch nộp tiền ngân hàng bị timeout','TMT.Desktop.Plugins.CashBankTimeout',1,APP_ID);			
+END;

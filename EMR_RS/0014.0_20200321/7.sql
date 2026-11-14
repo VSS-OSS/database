@@ -1,0 +1,3 @@
+INSERT INTO EMR_CONFIG(KEY,DEFAULT_VALUE,DESCRIPTION) VALUES ('EMR.EMR_SIGN.PRINT_LIBIARY_OPTION','','Cấu hình mặc định chọn thư viện in. Đặt 1: in thư viện của Pdftron. Giá trị khác: in thư viện của Dev (thư viện in bị chậm)');
+INSERT INTO EMR_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('EMR.IS_USING_OFFLINE_SIGN','0','Có thực hiện nghiệp vụ ký offline khi mất kết nôi đến server ký không. 1 - Có, 0 - Không, Mặc định là 0');
+INSERT INTO EMR_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION) VALUES ('EMR.OFFLINE_SIGN.MAX_NUMBER_RE_SIGN','3','Số lần thực hiện ký lại tối đa, nếu quá số lần này nếu vẫn không kết nối được đến server ký thì cập nhật trạng thái sang ""thất bại"". Mặc định là 3');

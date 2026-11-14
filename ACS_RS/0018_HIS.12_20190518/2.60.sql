@@ -1,0 +1,11 @@
+DECLARE
+APP_ID NUMBER;
+BEGIN
+    SELECT ID INTO APP_ID FROM ACS_APPLICATION WHERE APPLICATION_CODE = 'HIS'; 	
+	-- la menu
+	INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,ICON_LINK,IS_ANONYMOUS,MODULE_GROUP_ID,APPLICATION_ID,IS_VISIBLE)
+		VALUES ('Lịch sử buồng bệnh','HIS.Desktop.Plugins.TreatmentBedRoomList','giuong-benh.png',1,null,APP_ID,1);
+	--- khong phai menu 
+	INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,IS_ANONYMOUS,APPLICATION_ID)
+		VALUES ('Nhập thông tin trước phẫu thuật','HIS.Desktop.Plugins.EnterInforBeforeSurgery',1,APP_ID);			
+END;

@@ -1,0 +1,9 @@
+--------------------------------------------------------
+--  File created - Tuesday-December-27-2016   
+--------------------------------------------------------
+REM INSERTING into HIS_RS.HIS_PAY_FORM
+SET DEFINE OFF;
+Insert into HIS_RS.HIS_PAY_FORM (ID,CREATE_TIME,MODIFY_TIME,CREATOR,MODIFIER,APP_CREATOR,APP_MODIFIER,IS_ACTIVE,IS_DELETE,GROUP_CODE,PAY_FORM_CODE,PAY_FORM_NAME) values (2,20161227173437,20161227173441,null,null,null,null,1,0,null,'02','Chuyển khoản');
+Insert into HIS_RS.HIS_PAY_FORM (ID,CREATE_TIME,MODIFY_TIME,CREATOR,MODIFIER,APP_CREATOR,APP_MODIFIER,IS_ACTIVE,IS_DELETE,GROUP_CODE,PAY_FORM_CODE,PAY_FORM_NAME) values (3,20161227173437,20161227173441,null,null,null,null,1,0,null,'03','Tiền mặt/Chuyển khoản');
+select HIS_PAY_FORM_SEQ.NEXTVAL FROM DUAL;
+select HIS_PAY_FORM_SEQ.NEXTVAL FROM DUAL;

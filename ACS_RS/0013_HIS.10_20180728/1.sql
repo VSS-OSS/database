@@ -1,0 +1,1 @@
+update acs_module set module_name = 'Cơ sở khám chữa bệnh ban đầu' where module_link = 'HIS.Desktop.Plugins.HisMediOrg';

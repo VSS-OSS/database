@@ -1,0 +1,10 @@
+DECLARE
+APP_ID NUMBER;
+BEGIN
+    SELECT ID INTO APP_ID FROM ACS_APPLICATION WHERE APPLICATION_CODE = 'HIS';         
+-- la menu
+        INSERT INTO ACS_MODULE(MODULE_NAME,MODULE_LINK,ICON_LINK,IS_ANONYMOUS,MODULE_GROUP_ID,APPLICATION_ID,IS_VISIBLE)
+                VALUES ('Duyệt y lệnh CLS','HIS.Desktop.Plugins.ApproveServiceReqCLS','pttt.png',NULL,NULL,APP_ID,1);
+           
+                          
+END;

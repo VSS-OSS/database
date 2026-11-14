@@ -1,0 +1,3 @@
+insert into acs_module_group (module_group_code, module_group_name, icon_link) values ('KSK', 'Khám sức khỏe', 'kham-suc-khoe.png');
+update acs_module set module_group_id = (select id from acs_module_group where module_group_code = 'KSK') where module_link = 'HIS.Desktop.Plugins.KskContract';
+update acs_module set module_group_id = (select id from acs_module_group where module_group_code = 'BHYT') where module_link = 'HIS.Desktop.Plugins.CheckCross';

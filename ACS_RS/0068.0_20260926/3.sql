@@ -1,0 +1,15 @@
+INSERT INTO ACS_MODULE (MODULE_NAME, MODULE_LINK, ICON_LINK, IS_VISIBLE,IS_ANONYMOUS, APPLICATION_ID, MODULE_GROUP_ID)
+SELECT
+    N'Sửa chỉ định dịch vụ KSK nhiều hồ sơ',
+    'HIS.Desktop.Plugins.KskServiceEditList',
+    null,
+    null,
+    1,
+    (SELECT ID FROM ACS_APPLICATION WHERE APPLICATION_CODE = 'HIS'),
+    null
+FROM DUAL
+WHERE NOT EXISTS
+(
+    SELECT 1 FROM ACS_MODULE WHERE MODULE_LINK = 'HIS.Desktop.Plugins.KskServiceEditList'
+);
+COMMIT;

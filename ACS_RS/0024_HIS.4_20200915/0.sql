@@ -1,0 +1,2 @@
+update acs_module set icon_link = 'nhap-kho.png' where module_link = 'HIS.Desktop.Plugins.MobaImpMestList';
+update acs_module set MODULE_NAME = 'Phiên sử dụng biên lai/hóa đơn' where module_link = 'HIS.Desktop.Plugins.SessionInfo';
