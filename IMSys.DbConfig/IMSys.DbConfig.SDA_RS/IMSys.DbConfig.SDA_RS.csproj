@@ -40,6 +40,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="COMMON.cs" />
+    <Compile Include="SDA_CURRENCY.cs" />
+    <Compile Include="SDA_EVENT_LOG.cs" />
+    <Compile Include="SDA_MESSAGE.cs" />
+    <Compile Include="SDA_MESSAGE_BROADCAST.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

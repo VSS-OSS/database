@@ -41,6 +41,8 @@
   <ItemGroup>
     <Compile Include="ACS_ACTIVITY_TYPE.cs" />
     <Compile Include="COMMON.cs" />
+    <Compile Include="ACS_MODULE.cs" />
+    <Compile Include="ACS_ROLE.cs" />
     <Compile Include="ACS_OTP_TYPE.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
