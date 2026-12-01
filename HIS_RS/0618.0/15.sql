@@ -1,4 +1,4 @@
-select * from his_config order by id desc;INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION, CONFIG_CODE, MODULE_LINKS)
+INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION, CONFIG_CODE, MODULE_LINKS)
 SELECT 'MOS.HIS_TREATMENT.EMERGENCY_IN_PATIENT_HOURS', NULL,
 'Số giờ lưu phòng Cấp cứu để hệ thống TỰ ĐỘNG chuyển bệnh nhân sang diện điều trị Nội trú (Thông tư 39/BYT).' || CHR(13) || CHR(10) ||
 '- Khai một số nguyên lớn hơn 0 (bệnh viện áp dụng khai 4): Bật. Bệnh nhân được tiếp đón vào phòng có đánh dấu Cấp cứu,' || CHR(13) || CHR(10) ||
