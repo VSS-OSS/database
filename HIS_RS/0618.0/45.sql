@@ -1,8 +1,13 @@
--- TKT-187 - BV Da khoa tinh Thai Binh: ma chi so sieu am dai hon 20 ky tu luu khong duoc.
--- MA_CHI_SO cua XML4 (QD 130) cho phep 255 ky tu; dich vu chua co trong QD 1227/7603 phai khai
--- ma la ten viet tat lien khong dau nen vuot 20. XML4 lay thang SUIM_INDEX_CODE, khong cat bot.
--- Chi noi rong cot san co: du lieu cu giu nguyen, chay lai nhieu lan khong loi.
--- Chay script nay TRUOC khi cap nhat ung dung: cap nhat DLL truoc ma chua noi cot thi
--- nguoi dung nhap ma dai se loi ORA-12899.
-
-ALTER TABLE HIS_SUIM_INDEX MODIFY (SUIM_INDEX_CODE VARCHAR2(255 BYTE));
+INSERT INTO HIS_CONFIG (KEY, VALUE, DEFAULT_VALUE, DESCRIPTION, CONFIG_CODE, MODULE_LINKS, IS_ACTIVE)
+SELECT 'MOS.HIS_TRACKING.ONLY_DOCTOR_CAN_CREATE',
+       '0',
+       '0',
+       'Chặn tài khoản không phải bác sĩ tạo mới tờ điều trị (khắc phục sai CCHN trên XML5 gửi BHXH).' || CHR(13) || CHR(10) ||
+       '- 1: Chỉ tài khoản được tích "Là bác sĩ" trong Tài khoản nhân viên mới được tạo mới tờ điều trị (kể cả sao chép, Lưu ký, tab tờ điều trị ở Xử lý khám). Tài khoản khác bị báo "Tài khoản của bạn không phải bác sĩ, không được phép tạo tờ điều trị. Vui lòng liên hệ bác sĩ điều trị.". Không chặn xem, in, sửa tờ điều trị có sẵn. Đồng thời XML5 (XML 130) chỉ lấy CCHN người sửa cuối tờ điều trị khi người đó là bác sĩ, không thì lấy CCHN người tạo.' || CHR(13) || CHR(10) ||
+       '- 0 hoặc để trống: Như hiện tại - mọi tài khoản tạo được tờ điều trị; XML5 lấy CCHN người sửa cuối, không có thì lấy người tạo.',
+       '01524',
+       NULL,
+       1
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_TRACKING.ONLY_DOCTOR_CAN_CREATE');
+COMMIT;
