@@ -1,4 +1,4 @@
-﻿-- TKT-63: hai khoa cau hinh cua chuc nang gach no tu dong khi BIDV ghi co (BV DK TW Can Tho).
+-- TKT-63: hai khoa cau hinh cua chuc nang gach no tu dong khi BIDV ghi co (BV DK TW Can Tho).
 -- Viec nay khong them cot nao: luong ghi co dung cac cot san co cua HIS_TRANS_REQ.
 -- Ca hai khoa mac dinh tat: vien khong khai thi giu nguyen hanh vi hien nay,
 -- khong anh huong vien khac.
