@@ -9,6 +9,10 @@
 --
 -- Thu tu chay: script nay -> deploy MOS.EFMODEL.dll -> deploy MOS.MANAGER.dll, MOS.API.dll,
 -- MOS.LibraryMessage.dll. Chay script TRUOC khi cap nhat ung dung.
+--
+-- Script chay MOT LAN. Chay lai se bao ORA-01430 (cot da ton tai) hoac ORA-00955 (index da
+-- ton tai) o buoc (1) va (2) -- bo qua loi do neu chac chan script da chay truoc day; buoc
+-- (3) va (4) chay lai duoc nhieu lan.
 
 -- ---------- (1) Them cot vao HIS_TRANS_REQ ----------
 ALTER TABLE HIS_TRANS_REQ ADD (CREDIT_TIME NUMBER(14,0));
