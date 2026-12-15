@@ -1,6 +1,7 @@
--- TKT-63: hai khoa cau hinh cua chuc nang gach no tu dong khi BIDV ghi co (BV DK TW Can Tho).
--- Cac cot va view cua viec nay o 47.sql. Ca hai khoa mac dinh tat: vien khong khai thi giu
--- nguyen hanh vi hien nay, khong anh huong vien khac.
+﻿-- TKT-63: hai khoa cau hinh cua chuc nang gach no tu dong khi BIDV ghi co (BV DK TW Can Tho).
+-- Viec nay khong them cot nao: luong ghi co dung cac cot san co cua HIS_TRANS_REQ.
+-- Ca hai khoa mac dinh tat: vien khong khai thi giu nguyen hanh vi hien nay,
+-- khong anh huong vien khac.
 INSERT INTO HIS_CONFIG (KEY, DEFAULT_VALUE, DESCRIPTION, CONFIG_CODE, MODULE_LINKS)
 SELECT 'MOS.HIS_TRANSACTION.QR_PAYMENT.AUTO_CREDIT_MODE', '',
 'Gạch nợ tự động khi ngân hàng báo đã ghi có tiền quét mã QR (BIDV).' || CHR(13) || CHR(10) ||
