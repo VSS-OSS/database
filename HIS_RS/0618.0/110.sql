@@ -1,11 +1,19 @@
 -- TN-101 (V+ 63007): dich vu ky thuat "Bat buoc co may can lam sang". HIS_SERVICE.IS_REQUIRE_MACHINE = 1 thi
 -- khong cho ket thuc thuc hien / ket thuc dieu tri khi dich vu chua co may (frontend HisService, Library.CheckRequireMediMate).
--- Cot da co thi bao ORA-01430, bo qua.
+-- Cot da co thi bo qua (chay lai nhieu lan duoc).
 -- V_HIS_SERVICE tao bang SERV.* nen phai tao lai view de lay cot moi (giong 0612.0_20260926/8.sql).
 -- Khoa chinh ao cua view: tao lai view khong lam mat rang buoc da co, nen chi them khi chua co.
 
-ALTER TABLE HIS_SERVICE
-ADD (IS_REQUIRE_MACHINE NUMBER(2));
+DECLARE
+  V_EXISTS NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO V_EXISTS FROM USER_TAB_COLUMNS
+   WHERE TABLE_NAME = 'HIS_SERVICE' AND COLUMN_NAME = 'IS_REQUIRE_MACHINE';
+  IF V_EXISTS = 0 THEN
+    EXECUTE IMMEDIATE 'ALTER TABLE HIS_SERVICE ADD (IS_REQUIRE_MACHINE NUMBER(2))';
+  END IF;
+END;
+/
 
 CREATE OR REPLACE VIEW V_HIS_SERVICE
 AS SELECT
@@ -55,7 +63,8 @@ LEFT JOIN HIS_FUEX_TYPE FTE
 LEFT JOIN HIS_TEST_TYPE TTE
     ON TTE.ID = SERV.TEST_TYPE_ID
 LEFT JOIN HIS_SUIM_INDEX SIX
-    ON SIX.ID = SERV.SUIM_INDEX_ID;
+    ON SIX.ID = SERV.SUIM_INDEX_ID
+/
 
 BEGIN
   EXECUTE IMMEDIATE 'ALTER VIEW V_HIS_SERVICE ADD CONSTRAINT V_HIS_SERVICE_ PRIMARY KEY (ID) DISABLE';
