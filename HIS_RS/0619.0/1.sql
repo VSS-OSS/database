@@ -3,7 +3,7 @@
 -- 2. Them thuoc tinh BED_AMOUNT_GROUP vao kieu T_HIS_SERVICE va package PKG_INSERT_SERVICE
 --    de Import dich vu ghi duoc cot moi.
 -- 3. Them khoa cau hinh MOS.HIS_SERE_SERV.BED_GROUP_AMOUNT_PER_12H (mac dinh 1;0.5;0.5).
--- Chay lai nhieu lan duoc.
+-- Chay lai nhieu lan duoc. Moi cau mot khoi ket thuc bang dau / de chay bang DUTools.
 
 DECLARE
   V_EXISTS NUMBER;
@@ -17,7 +17,8 @@ BEGIN
 END;
 /
 
-COMMENT ON COLUMN HIS_SERVICE.BED_AMOUNT_GROUP IS 'Nhóm tính số lượng dịch vụ giường theo block 12 giờ (1, 2, 3); null là không áp dụng. Hệ số của từng nhóm khai ở khóa MOS.HIS_SERE_SERV.BED_GROUP_AMOUNT_PER_12H';
+COMMENT ON COLUMN HIS_SERVICE.BED_AMOUNT_GROUP IS 'Nhóm tính số lượng dịch vụ giường theo block 12 giờ (1, 2, 3); null là không áp dụng. Hệ số của từng nhóm khai ở khóa MOS.HIS_SERE_SERV.BED_GROUP_AMOUNT_PER_12H'
+/
 
 CREATE OR REPLACE VIEW V_HIS_SERVICE
 AS SELECT
@@ -66,7 +67,8 @@ ON FTE.ID = SERV.FUEX_TYPE_ID
 LEFT JOIN HIS_TEST_TYPE TTE
 ON TTE.ID = SERV.TEST_TYPE_ID
 LEFT JOIN HIS_SUIM_INDEX SIX
-ON SIX.ID = SERV.SUIM_INDEX_ID;
+ON SIX.ID = SERV.SUIM_INDEX_ID
+/
 
 DECLARE
   V_EXISTS NUMBER;
@@ -351,6 +353,8 @@ SELECT 'MOS.HIS_SERE_SERV.BED_GROUP_AMOUNT_PER_12H',
        LPAD(TO_CHAR(NVL((SELECT MAX(TO_NUMBER(TRIM(CONFIG_CODE))) FROM HIS_CONFIG WHERE REGEXP_LIKE(TRIM(CONFIG_CODE), '^[0-9]+$')), 0) + 1), 5, '0'),
        1
 FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_SERE_SERV.BED_GROUP_AMOUNT_PER_12H');
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'MOS.HIS_SERE_SERV.BED_GROUP_AMOUNT_PER_12H')
+/
 
-COMMIT;
+COMMIT
+/
