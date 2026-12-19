@@ -7,9 +7,9 @@ INSERT INTO HIS_CONFIG (KEY, VALUE, DEFAULT_VALUE, DESCRIPTION, CONFIG_CODE, MOD
 SELECT 'MOS.HIS_SERE_SERV.AUTO_EXPEND_PRES_PATIENT_TYPE_OPTION',
        '0',
        '0',
-       'Đối tượng thanh toán của thuốc/vật tư khi tự động kê tiêu hao lúc xử lý dịch vụ, trong trường hợp dịch vụ là BHYT mà thuốc/vật tư thiếu thông tin BHYT (không có nhóm BHYT, sai nhóm, thuốc thiếu mã hoạt chất BHYT).' || CHR(13) || CHR(10) ||
-       '- 1: Thuốc/vật tư đó lấy đối tượng viện phí (MOS.HIS_PATIENT_TYPE.PATIENT_TYPE_CODE.HOSPITAL_FEE), các thuốc/vật tư đủ thông tin BHYT vẫn là BHYT.' || CHR(13) || CHR(10) ||
-       '- 2: Thuốc/vật tư đó lấy đối tượng dịch vụ (MOS.HIS_PATIENT_TYPE.PATIENT_TYPE_CODE.SERVICE), các thuốc/vật tư đủ thông tin BHYT vẫn là BHYT.' || CHR(13) || CHR(10) ||
+       'Đối tượng thanh toán của thuốc/vật tư khi tự động kê tiêu hao lúc xử lý dịch vụ.' || CHR(13) || CHR(10) ||
+       '- 1: Xét theo đối tượng bệnh nhân như kê tủ trực. Bệnh nhân BHYT: thuốc/vật tư đủ thông tin BHYT là BHYT (kể cả khi dịch vụ không phải BHYT, nếu thẻ còn hạn); thuốc/vật tư thiếu thông tin BHYT (không có nhóm BHYT, sai nhóm, thuốc thiếu mã hoạt chất BHYT) của dịch vụ BHYT lấy đối tượng viện phí (MOS.HIS_PATIENT_TYPE.PATIENT_TYPE_CODE.HOSPITAL_FEE). Bệnh nhân không phải BHYT: theo đối tượng của dịch vụ.' || CHR(13) || CHR(10) ||
+       '- 2: Như 1, nhưng thuốc/vật tư thiếu thông tin BHYT lấy đối tượng dịch vụ (MOS.HIS_PATIENT_TYPE.PATIENT_TYPE_CODE.SERVICE).' || CHR(13) || CHR(10) ||
        '- Khác 1, 2: Mọi thuốc/vật tư lấy đối tượng của dịch vụ (như hiện tại; thuốc/vật tư thiếu thông tin BHYT làm phiếu tiêu hao không tạo được).',
        LPAD(TO_CHAR(NVL((SELECT MAX(TO_NUMBER(TRIM(CONFIG_CODE))) FROM HIS_CONFIG WHERE REGEXP_LIKE(TRIM(CONFIG_CODE), '^[0-9]+$')), 0) + 1), 5, '0'),
        'HIS.Desktop.Plugins.ServiceExecute',
