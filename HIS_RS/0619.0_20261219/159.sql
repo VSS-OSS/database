@@ -7,8 +7,6 @@ UPDATE HIS_CONFIG
                      '- 1: Xét theo đối tượng bệnh nhân như kê tủ trực. Bệnh nhân BHYT: thuốc/vật tư đủ thông tin BHYT là BHYT (kể cả khi dịch vụ không phải BHYT, nếu thẻ còn hạn); thuốc/vật tư thiếu thông tin BHYT (không có nhóm BHYT, sai nhóm, thuốc thiếu mã hoạt chất BHYT) của dịch vụ BHYT lấy đối tượng viện phí (MOS.HIS_PATIENT_TYPE.PATIENT_TYPE_CODE.HOSPITAL_FEE). Bệnh nhân không phải BHYT: theo đối tượng của dịch vụ.' || CHR(13) || CHR(10) ||
                      '- 2: Như 1, nhưng thuốc/vật tư thiếu thông tin BHYT lấy đối tượng dịch vụ (MOS.HIS_PATIENT_TYPE.PATIENT_TYPE_CODE.SERVICE).' || CHR(13) || CHR(10) ||
                      '- Khác 1, 2: Mọi thuốc/vật tư lấy đối tượng của dịch vụ (như hiện tại; thuốc/vật tư thiếu thông tin BHYT làm phiếu tiêu hao không tạo được).'
- WHERE KEY = 'MOS.HIS_SERE_SERV.AUTO_EXPEND_PRES_PATIENT_TYPE_OPTION'
-/
+ WHERE KEY = 'MOS.HIS_SERE_SERV.AUTO_EXPEND_PRES_PATIENT_TYPE_OPTION';
 
-COMMIT
-/
+COMMIT;

@@ -13,8 +13,6 @@ SELECT 'HIS.Desktop.Plugins.ExamServiceReqExecute.IsAutoSetExamInforByPreviousEx
        'HIS.Desktop.Plugins.ExamServiceReqExecute',
        1
 FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'HIS.Desktop.Plugins.ExamServiceReqExecute.IsAutoSetExamInforByPreviousExam')
-/
+WHERE NOT EXISTS (SELECT 1 FROM HIS_CONFIG WHERE KEY = 'HIS.Desktop.Plugins.ExamServiceReqExecute.IsAutoSetExamInforByPreviousExam');
 
-COMMIT
-/
+COMMIT;
