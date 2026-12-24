@@ -1,0 +1,37 @@
+-- TK-653: khai bao cao TKB00139 "Danh sach dang ky kham duoi 16 tuoi" (loai TKB, khong can DLL).
+-- Bao cao de khoa san (IS_ACTIVE = 0), vien nao can thi mo khoa. Chay lai khong tao trung va khong khoa lai bao cao da mo.
+-- Mau Excel: repo report/mrs, MRS.Processor/TKB00139_DanhSachDangKyKhamDuoi16Tuoi.xlsx,
+-- chep vao thu muc Upload/SAR/ReportTemplate cua may chu tep (FSS) truoc khi mo khoa.
+
+INSERT INTO SAR_REPORT_TYPE (REPORT_TYPE_CODE, REPORT_TYPE_NAME, DESCRIPTION, IS_ACTIVE)
+SELECT 'TKB00139',
+       UNISTR('Danh s\00E1ch \0111\0103ng k\00FD kh\00E1m d\01B0\1EDBi 16 tu\1ED5i'),
+       UNISTR('Ng\01B0\1EDDi b\1EC7nh d\01B0\1EDBi ng\01B0\1EE1ng tu\1ED5i c\1EA3nh b\00E1o t\1EA1i l\00FAc v\00E0o vi\1EC7n. Ng\01B0\1EE1ng tu\1ED5i v\00E0 c\00E1ch t\00EDnh l\1EA5y theo c\1EA5u h\00ECnh HIS'),
+       0
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM SAR_REPORT_TYPE WHERE REPORT_TYPE_CODE = 'TKB00139');
+
+INSERT INTO SAR_REPORT_TEMPLATE (REPORT_TYPE_ID, REPORT_TEMPLATE_CODE, REPORT_TEMPLATE_NAME, REPORT_TEMPLATE_URL, IS_ACTIVE)
+SELECT T.ID,
+       'TKB0013901',
+       UNISTR('Danh s\00E1ch \0111\0103ng k\00FD kh\00E1m d\01B0\1EDBi 16 tu\1ED5i'),
+       '{"FILE_NAME":"TKB00139_DanhSachDangKyKhamDuoi16Tuoi.xlsx","URL":"\\\\Upload\\\\SAR\\\\ReportTemplate\\\\TKB00139_DanhSachDangKyKhamDuoi16Tuoi.xlsx","EXTENSION":""}',
+       1
+FROM SAR_REPORT_TYPE T
+WHERE T.REPORT_TYPE_CODE = 'TKB00139'
+  AND NOT EXISTS (SELECT 1 FROM SAR_REPORT_TEMPLATE WHERE REPORT_TEMPLATE_CODE = 'TKB0013901');
+
+INSERT INTO SAR_RETY_FOFI (REPORT_TYPE_ID, FORM_FIELD_ID, NUM_ORDER, DESCRIPTION, JSON_OUTPUT, IS_REQUIRE, IS_ACTIVE)
+SELECT T.ID,
+       F.ID,
+       1,
+       UNISTR('Th\1EDDi gian v\00E0o vi\1EC7n'),
+       '"TIME_FROM":{0},"TIME_TO":{1}',
+       1,
+       1
+FROM SAR_REPORT_TYPE T
+JOIN SAR_FORM_FIELD F ON F.FORM_FIELD_CODE = 'FTHIS000001'
+WHERE T.REPORT_TYPE_CODE = 'TKB00139'
+  AND NOT EXISTS (SELECT 1 FROM SAR_RETY_FOFI R WHERE R.REPORT_TYPE_ID = T.ID AND R.FORM_FIELD_ID = F.ID);
+
+COMMIT;
